@@ -1,0 +1,353 @@
+﻿game_id;date;adversaire;camp;period;minute;player;x;y;xg;but;zone;situation;type_action;partie_corps
+1984061;2026-08-30;Monaco;contre;FirstHalf;7;Stanis Idumbo;78,8;62,9;0,03772884779761574;False;Entrée de surface;Jeu placé;Sur centre;Pied gauche
+1984061;2026-08-30;Monaco;contre;FirstHalf;12;Eric Dier;90,6;49,5;0,06799262299530025;False;Axe de la surface;Autre CPA;Sur coup franc;Tête
+1984061;2026-08-30;Monaco;contre;FirstHalf;12;Paris Brunner;93,3;52,8;0,12808839627165716;True;Axe de la surface;Autre CPA;Sur centre;Tête
+1984061;2026-08-30;Monaco;contre;FirstHalf;21;Paris Brunner;90,1;40,0;0,12997466314065964;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984061;2026-08-30;Monaco;contre;FirstHalf;21;Paris Brunner;90,4;38,7;0,12340958105073399;False;Axe de la surface;Jeu placé;Sur centre;Pied droit
+1984061;2026-08-30;Monaco;contre;FirstHalf;22;Denis Zakaria;79,1;62,2;0,0392314770484643;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984061;2026-08-30;Monaco;pour;FirstHalf;24;Amine Harit;84,7;39,1;0,06734377160363593;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;contre;FirstHalf;26;Stanis Idumbo;92,1;68,1;0,08478063118385433;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;pour;FirstHalf;27;Amine Harit;73,6;48,8;0,04786330224558492;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984061;2026-08-30;Monaco;pour;FirstHalf;31;Angel Gomes;88,0;54,6;0,1245997365042322;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984061;2026-08-30;Monaco;contre;FirstHalf;37;Stanis Idumbo;81,2;53,0;0,05504792524405862;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;pour;SecondHalf;46;Keyliane Abdallah;94,2;50,7;0,4535530669484009;False;Surface de but;Jeu placé;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;contre;SecondHalf;47;Paris Brunner;82,5;36,8;0,05075363177018186;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984061;2026-08-30;Monaco;pour;SecondHalf;47;Angel Gomes;86,1;43,5;0,09102246234893022;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984061;2026-08-30;Monaco;pour;SecondHalf;52;Timothy Weah;95,2;23,8;0,051783992233412145;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984061;2026-08-30;Monaco;contre;SecondHalf;52;Paris Brunner;92,6;43,5;0,24049532834008178;True;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;pour;SecondHalf;70;Keyliane Abdallah;74,3;37,3;0,045572456560881346;False;Entrée de surface;Contre-attaque;Action individuelle;Pied gauche
+1984061;2026-08-30;Monaco;contre;SecondHalf;71;Stanis Idumbo;94,9;61,0;0,20499672132437485;False;Surface de but;Jeu placé;Sur centre;Pied gauche
+1984061;2026-08-30;Monaco;pour;SecondHalf;78;Emerson;81,3;75,0;0,014946756403044848;False;Entrée de surface;Corner;Sur passe;Pied gauche
+1984061;2026-08-30;Monaco;pour;SecondHalf;79;Amine Gouiri;90,4;64,2;0,10038899507725002;False;Surface côté G;Jeu placé;Sur centre;Pied droit
+1984061;2026-08-30;Monaco;pour;SecondHalf;88;Neal Maupay;82,7;54,3;0,05406415586892855;False;Entrée de surface;Autre CPA;Sur coup franc;Pied droit
+1984061;2026-08-30;Monaco;pour;SecondHalf;89;Keyliane Abdallah;79,7;39,5;0,02066350070580103;False;Entrée de surface;Corner;Action individuelle;Pied gauche
+1984061;2026-08-30;Monaco;pour;SecondHalf;89;Timothy Weah;74,3;37,2;0,013089203962162706;False;Entrée de surface;Corner;Action individuelle;Pied droit
+1984061;2026-08-30;Monaco;pour;SecondHalf;93;Faris Moumbagna;97,7;55,8;0,5902642917578034;False;Surface de but;Jeu placé;Sur centre;Pied gauche
+1984072;2026-09-06;Paris FC;contre;FirstHalf;0;Lassine Sinayoko;92,5;46,4;0,4022452354964925;True;Axe de la surface;Contre-attaque;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;pour;FirstHalf;7;Amine Gouiri;91,8;60,7;0,1520816953506464;True;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984072;2026-09-06;Paris FC;pour;FirstHalf;8;Amine Gouiri;90,7;50,9;0,21304122476320939;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;FirstHalf;9;Angel Gomes;75,3;71,4;0,011759489185006645;False;Entrée de surface;Corner;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;FirstHalf;13;Angel Gomes;79,0;76,9;0,025888626821049636;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;contre;FirstHalf;18;Ilan Kebbal;78,4;31,8;0,03218961166326851;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;FirstHalf;18;Pablo Pagis;74,6;54,0;0,030662817744288574;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;contre;FirstHalf;18;Lassine Sinayoko;93,8;50,4;0,09889163479454434;True;Axe de la surface;Corner;Sur centre;Tête
+1984072;2026-09-06;Paris FC;pour;FirstHalf;22;Timothy Weah;96,0;34,4;0,19823158801006227;False;Surface côté D;Contre-attaque;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;FirstHalf;26;Emerson;90,1;66,2;0,08506195950546348;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;pour;FirstHalf;28;Pierre-Emile Højbjerg;92,6;52,8;0,12302091884028644;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984072;2026-09-06;Paris FC;contre;FirstHalf;33;Luca Koleosho;70,9;47,0;0,023723169201132627;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;FirstHalf;39;Igor Paixão;77,2;31,8;0,058329451195089824;False;Entrée de surface;Coup franc direct;Coup franc direct;Pied droit
+1984072;2026-09-06;Paris FC;contre;FirstHalf;43;Luca Koleosho;87,1;65,2;0,0596760935051997;False;Surface côté G;Autre CPA;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;FirstHalf;43;Adama Camara;85,9;40,5;0,08050800793082366;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;pour;FirstHalf;44;Himad Abdelli;75,6;62,2;0,0301477400349603;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984072;2026-09-06;Paris FC;contre;FirstHalf;45;Lassine Sinayoko;86,2;40,3;0,08264774273853068;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;SecondHalf;45;Ilan Kebbal;95,7;50,7;0,6355342030610123;False;Surface de but;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;SecondHalf;45;Luca Koleosho;87,5;48,9;0,12264621043653864;False;Axe de la surface;Jeu placé;Passe en profondeur;Pied droit
+1984072;2026-09-06;Paris FC;contre;SecondHalf;46;Pablo Pagis;47,0;61,5;0,012610735954249663;False;Loin / excentré;Contre-attaque;Action individuelle;Pied droit
+1984072;2026-09-06;Paris FC;pour;SecondHalf;52;Amine Gouiri;95,7;39,7;0,2395383455722308;True;Surface de but;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;contre;SecondHalf;63;Ilan Kebbal;85,9;37,4;0,07106759171945148;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;SecondHalf;68;Luca Koleosho;76,8;46,4;0,06057152361898481;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;SecondHalf;75;Amine Gouiri;91,4;35,6;0,1080228931253534;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;contre;SecondHalf;77;Moses Simon;88,7;67,5;0,07030014453055829;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;SecondHalf;80;Pierre Lees-Melou;71,6;43,8;0,024466662500373392;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984072;2026-09-06;Paris FC;pour;SecondHalf;81;Tadjidine Mmadi;91,4;55,4;0,08001455442833108;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984072;2026-09-06;Paris FC;contre;SecondHalf;82;Moses Simon;88,3;65,2;0,12567007493208046;False;Surface côté G;Contre-attaque;Sur passe;Pied gauche
+1984072;2026-09-06;Paris FC;contre;SecondHalf;85;Lassine Sinayoko;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied droit
+1984072;2026-09-06;Paris FC;contre;SecondHalf;89;Moses Simon;90,8;64,2;0,16481656443739476;False;Surface côté G;Contre-attaque;Action individuelle;Pied gauche
+1984072;2026-09-06;Paris FC;pour;SecondHalf;93;Keyliane Abdallah;90,5;33,8;0,0305367918788876;False;Surface côté D;Jeu placé;Sur passe;Tête
+1984072;2026-09-06;Paris FC;pour;SecondHalf;95;Amine Gouiri;89,2;53,2;0,15618049808921702;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;FirstHalf;1;Amine Harit;77,9;36,2;0,03455457008818805;True;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;FirstHalf;2;Timothy Weah;80,9;29,7;0,03567892291290768;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;contre;FirstHalf;4;Jacen Russell-Rowe;84,0;28,5;0,041660751404140675;False;Surface côté D;Jeu placé;Sur passe;Pied gauche
+1984088;2026-11-01;Toulouse;contre;FirstHalf;11;Thomas Jørgensen;89,7;49,5;0,17726983307152244;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;contre;FirstHalf;11;Casper Tengstedt;86,2;52,1;0,10062978882148418;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984088;2026-11-01;Toulouse;contre;FirstHalf;11;Cristian Cásseres;75,7;51,7;0,033708410208656864;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984088;2026-11-01;Toulouse;contre;FirstHalf;15;Niko Sigur;76,0;51,7;0,03452941373604214;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;FirstHalf;23;Nayef Aguerd;89,1;50,7;0,02850417390939358;False;Axe de la surface;Corner;Sur corner;Tête
+1984088;2026-11-01;Toulouse;pour;FirstHalf;24;Amine Gouiri;88,3;35,4;0,08077329691973789;True;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;FirstHalf;27;Himad Abdelli;76,1;51,0;0,034861569245993144;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984088;2026-11-01;Toulouse;contre;FirstHalf;32;Jacen Russell-Rowe;89,1;36,3;0,09188662743061381;False;Surface côté D;Jeu placé;Passe en profondeur;Pied droit
+1984088;2026-11-01;Toulouse;contre;FirstHalf;38;Jacen Russell-Rowe;94,3;56,6;0,3185856331803465;False;Surface de but;Jeu placé;Action individuelle;Pied gauche
+1984088;2026-11-01;Toulouse;pour;FirstHalf;39;Igor Paixão;77,3;70,2;0,028478034466046808;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;FirstHalf;41;Nayef Aguerd;93,3;48,9;0,08233639081140408;False;Axe de la surface;Corner;Sur corner;Tête
+1984088;2026-11-01;Toulouse;pour;FirstHalf;46;Tochukwu Nnadi;94,1;34,5;0,11886767751564876;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;contre;SecondHalf;47;Jacen Russell-Rowe;90,9;41,9;0,1640637153614721;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;contre;SecondHalf;56;Cristian Cásseres;86,7;47,0;0,10671009640456093;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984088;2026-11-01;Toulouse;contre;SecondHalf;59;Casper Tengstedt;92,0;51,9;0,3884178453149633;False;Axe de la surface;Contre-attaque;Action individuelle;Pied droit
+1984088;2026-11-01;Toulouse;pour;SecondHalf;59;Amine Gouiri;89,9;44,0;0,15856285338569195;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;SecondHalf;59;Igor Paixão;95,7;55,8;0,20606414227529274;False;Surface de but;Jeu placé;Action individuelle;Tête
+1984088;2026-11-01;Toulouse;pour;SecondHalf;60;Amine Gouiri;82,0;57,7;0,055914788015088916;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;contre;SecondHalf;63;Thomas Jørgensen;90,2;57,7;0,1518413552107092;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984088;2026-11-01;Toulouse;contre;SecondHalf;71;Sion Oppong;96,0;71,8;0,07185893659560284;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984088;2026-11-01;Toulouse;pour;SecondHalf;75;Timothy Weah;69,7;46,4;0,018476505974319664;False;Loin / excentré;Autre CPA;Sur coup franc;Pied droit
+1984088;2026-11-01;Toulouse;contre;SecondHalf;79;Cristian Cásseres;73,7;63,8;0,02583061455164802;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984088;2026-11-01;Toulouse;pour;SecondHalf;82;Timothy Weah;89,8;66,4;0,08197395471186864;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984088;2026-11-01;Toulouse;contre;SecondHalf;91;Cristian Cásseres;76,8;64,8;0,03126118292380662;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;7;Désiré Doué;85,2;37,8;0,10942309174218844;False;Axe de la surface;Contre-attaque;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;9;Nuno Mendes;97,6;66,0;0,1932303881707205;False;Surface côté G;Contre-attaque;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;11;Fabián Ruiz;80,8;67,1;0,03925815714931098;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;11;Désiré Doué;88,7;34,6;0,07981242145429163;False;Surface côté D;Jeu placé;Action individuelle;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;11;Ousmane Dembélé;88,9;63,4;0,09179627170212229;False;Surface côté G;Jeu placé;Action individuelle;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;pour;FirstHalf;23;Pierre-Emile Højbjerg;72,1;48,1;0,025799204242225628;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;34;Vitinha;71,3;51,3;0,02445682879886392;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;FirstHalf;37;Neal Maupay;87,8;57,5;0,1096540072440507;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;pour;FirstHalf;39;Angel Gomes;84,9;70,5;0,04609060188539529;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;41;Warren Zaïre-Emery;95,7;56,8;0,17261607171136617;False;Surface de but;Jeu placé;Sur passe;Tête
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;41;Ousmane Dembélé;97,0;43,0;0,20877448409614013;False;Surface de but;Jeu placé;Action individuelle;Tête
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;42;Fabián Ruiz;81,6;31,8;0,040135313383755256;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;42;Ousmane Dembélé;75,7;27,2;0,02430124977722674;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;46;Désiré Doué;87,0;27,4;0,04747081957286329;False;Surface côté D;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;47;João Neves;89,5;51,7;0,06253173134412783;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;47;Vitinha;87,1;44,4;0,10651260899991714;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;FirstHalf;48;Ousmane Dembélé;74,1;39,5;0,0278214044569427;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;48;Khvicha Kvaratskhelia;81,3;43,6;0,08745393914337722;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;49;Timothy Weah;75,0;32,3;0,026151431998819433;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;51;Khvicha Kvaratskhelia;92,4;48,1;0,29598356838596795;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;52;Ousmane Dembélé;96,6;39,0;0,22894724162003494;False;Surface de but;Jeu placé;Sur centre;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;54;Vitinha;87,7;32,3;0,06447732673079816;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;55;João Neves;95,7;50,1;0,3668617464394643;False;Surface de but;Jeu placé;Sur passe;Tête
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;60;Ousmane Dembélé;88,9;31,1;0,06552656029983385;False;Surface côté D;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;60;Désiré Doué;84,2;62,8;0,05993305946138814;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;61;Neal Maupay;92,1;48,7;0,2813321979181793;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;65;Ferran Torres;92,7;51,9;0,13122022262816266;True;Axe de la surface;Jeu placé;Sur centre;Tête
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;66;Keyliane Abdallah;78,9;34,1;0,03537942871712931;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;67;Pierre-Emile Højbjerg;78,2;59,3;0,01859664536949834;False;Entrée de surface;Corner;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;69;Ferran Torres;87,0;42,6;0,09916299862015808;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;71;Angel Gomes;91,5;45,6;0,2249580056527104;True;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;73;Marquinhos;92,1;48,7;0,24750509593377318;False;Axe de la surface;Autre CPA;Sur centre;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;73;Marquinhos;97,4;49,1;0,8345983353718129;True;Surface de but;Autre CPA;Action individuelle;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;75;Pierre-Emile Højbjerg;72,5;63,6;0,023996435813641876;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;77;Ousmane Dembélé;90,3;57,0;0,13827566829812044;False;Axe de la surface;Autre CPA;Sur coup franc;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;81;Nuno Mendes;75,5;66,3;0,013321405536296037;False;Entrée de surface;Corner;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;82;Ferran Torres;82,2;45,8;0,060413163783088523;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;85;Maghnes Akliouche;95,4;52,8;0,5500990108745458;False;Surface de but;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;89;Maghnes Akliouche;89,6;53,0;0,16796098884542598;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984103;2026-09-20;Paris Saint-Germain;contre;SecondHalf;90;João Neves;74,4;47,4;0,059562089213968425;False;Entrée de surface;Coup franc direct;Coup franc direct;Pied droit
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;92;Nayef Aguerd;91,7;40,9;0,030918444930129352;False;Axe de la surface;Corner;Sur passe;Tête
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;92;Ulisses Garcia;95,6;52,1;0,1858013610573536;False;Surface de but;Corner;Action individuelle;Tête
+1984103;2026-09-20;Paris Saint-Germain;pour;SecondHalf;95;Nayef Aguerd;96,0;53,8;0,30917605861325875;False;Surface de but;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;contre;FirstHalf;4;Adrien Monfray;92,1;42,4;0,03807485931944285;False;Axe de la surface;Corner;Sur centre;Tête
+1984138;2026-10-11;Troyes;contre;FirstHalf;4;Adrien Monfray;87,4;42,1;0,017357884143654075;False;Axe de la surface;Corner;Action individuelle;Tête
+1984138;2026-10-11;Troyes;contre;FirstHalf;15;Adrien Monfray;83,3;49,7;0,03443755211767338;False;Axe de la surface;Corner;Sur passe;Pied gauche
+1984138;2026-10-11;Troyes;contre;FirstHalf;22;Jérémy Le Douaron;89,8;47,4;0,06518369893457983;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;pour;FirstHalf;36;Himad Abdelli;89,3;40,9;0,06262546560394884;False;Axe de la surface;Corner;Sur passe;Pied droit
+1984138;2026-10-11;Troyes;contre;FirstHalf;41;Jérémy Le Douaron;87,5;53,8;0,0419834049324406;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;pour;SecondHalf;47;Igor Paixão;86,7;73,8;0,04397078570695547;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984138;2026-10-11;Troyes;pour;SecondHalf;49;Amine Harit;93,4;41,7;0,23298317819264933;True;Axe de la surface;Jeu placé;Sur centre;Pied droit
+1984138;2026-10-11;Troyes;contre;SecondHalf;51;Antoine Mille;75,9;35,8;0,029719873937527144;False;Entrée de surface;Jeu placé;Action individuelle;Pied gauche
+1984138;2026-10-11;Troyes;contre;SecondHalf;55;Dermane Karim;84,2;61,5;0,030672724055025132;False;Axe de la surface;Corner;Action individuelle;Pied droit
+1984138;2026-10-11;Troyes;contre;SecondHalf;60;Jérémy Le Douaron;90,8;47,7;0,04004204856680145;False;Axe de la surface;Corner;Sur centre;Tête
+1984138;2026-10-11;Troyes;contre;SecondHalf;71;Renaud Ripart;90,6;58,1;0,05751815284184719;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;contre;SecondHalf;75;Renaud Ripart;86,4;61,6;0,07808050010685748;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984138;2026-10-11;Troyes;contre;SecondHalf;79;Christ Batola;87,0;58,4;0,03343343820860876;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;contre;SecondHalf;80;Timothé Nkada;78,4;44,4;0,041223047726642474;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984138;2026-10-11;Troyes;contre;SecondHalf;83;Timothé Nkada;86,5;48,5;0,03144147623221877;False;Axe de la surface;Autre CPA;Sur coup franc;Tête
+1984138;2026-10-11;Troyes;contre;SecondHalf;90;Renaud Ripart;91,4;47,0;0,23362742155669286;False;Axe de la surface;Jeu placé;Sur centre;Pied droit
+1984138;2026-10-11;Troyes;contre;SecondHalf;91;Christ Batola;92,4;45,4;0,10503114751983345;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984138;2026-10-11;Troyes;pour;SecondHalf;94;Faris Moumbagna;87,0;40,6;0,07823009553517528;False;Axe de la surface;Autre CPA;Sur coup franc;Pied gauche
+1984138;2026-10-11;Troyes;pour;SecondHalf;97;Himad Abdelli;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied droit
+1984140;2026-11-08;Lens;pour;FirstHalf;0;Pierre-Emile Højbjerg;90,8;46,8;0,07879266180411353;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984140;2026-11-08;Lens;pour;FirstHalf;1;Amine Gouiri;98,2;57,1;0,4744124822123863;True;Surface de but;Jeu placé;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;5;Florian Thauvin;98,2;64,4;0,1468940351933095;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984140;2026-11-08;Lens;contre;FirstHalf;6;Florian Thauvin;86,4;52,8;0,03609226385983866;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984140;2026-11-08;Lens;contre;FirstHalf;8;Florian Thauvin;89,0;27,3;0,05266629844210336;False;Surface côté D;Jeu placé;Sur passe;Pied gauche
+1984140;2026-11-08;Lens;contre;FirstHalf;8;Jean-Clair Todibo;80,8;63,0;0,04418971918647928;False;Entrée de surface;Jeu placé;Action individuelle;Pied gauche
+1984140;2026-11-08;Lens;contre;FirstHalf;10;Matthieu Udol;90,9;54,6;0,07563131537043616;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984140;2026-11-08;Lens;pour;FirstHalf;17;Igor Paixão;84,5;46,2;0,07896001223229994;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;19;Florian Thauvin;95,5;47,7;0,30940846093215435;True;Surface de but;Jeu placé;Sur centre;Tête
+1984140;2026-11-08;Lens;pour;FirstHalf;22;Pierre-Emile Højbjerg;68,8;92,4;0,023326704239090265;False;Loin / excentré;Coup franc direct;Coup franc direct;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;23;Yacine Titraoui;80,8;48,1;0,053210179392709916;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;pour;FirstHalf;24;Amine Gouiri;94,3;55,0;0,3712373628520627;False;Surface de but;Jeu placé;Sur centre;Pied droit
+1984140;2026-11-08;Lens;pour;FirstHalf;34;Amine Gouiri;85,6;65,8;0,05999858722996797;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;pour;FirstHalf;36;Himad Abdelli;80,3;50,1;0,024685496271239074;False;Entrée de surface;Corner;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;pour;FirstHalf;38;Amine Harit;88,7;69,2;0,06350471237245826;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;40;Saud Abdulhamid;80,2;24,8;0,029103575431614678;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;45;Yacine Titraoui;85,8;51,3;0,09586137002961552;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;contre;SecondHalf;45;Yacine Titraoui;79,7;38,0;0,04136658446917629;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;contre;FirstHalf;46;Amadou Haidara;81,1;54,2;0,02621668922807325;False;Entrée de surface;Corner;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;pour;SecondHalf;52;Igor Paixão;72,6;55,2;0,02635153396976822;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;pour;SecondHalf;54;Tochukwu Nnadi;80,5;46,4;0,051059084228814146;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984140;2026-11-08;Lens;pour;SecondHalf;56;Igor Paixão;90,5;66,7;0,08468605847575307;False;Surface côté G;Jeu placé;Sur centre;Pied droit
+1984140;2026-11-08;Lens;contre;SecondHalf;60;Matthieu Udol;91,4;52,0;0,09385378297343334;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984140;2026-11-08;Lens;pour;SecondHalf;63;Amine Harit;79,3;30,1;0,0636839596699641;False;Entrée de surface;Coup franc direct;Coup franc direct;Pied droit
+1984140;2026-11-08;Lens;contre;SecondHalf;71;Matthieu Udol;91,4;53,0;0,09077234699533158;False;Axe de la surface;Jeu placé;Passe en profondeur;Tête
+1984140;2026-11-08;Lens;pour;SecondHalf;81;Amine Gouiri;92,7;51,9;0,3156333251603907;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984140;2026-11-08;Lens;pour;SecondHalf;81;Keyliane Abdallah;94,9;41,7;0,28686693161266136;True;Surface de but;Jeu placé;Action individuelle;Pied droit
+1984140;2026-11-08;Lens;pour;SecondHalf;88;Angel Gomes;92,0;67,5;0,08831548845844604;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984140;2026-11-08;Lens;pour;SecondHalf;90;Igor Paixão;80,1;71,4;0,06398178287424139;False;Entrée de surface;Coup franc direct;Coup franc direct;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;8;Igor Paixão;81,3;69,4;0,0377541335406681;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;11;Tochukwu Nnadi;79,9;49,1;0,04883349008642375;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;contre;FirstHalf;13;Lilian Raolisoa;96,2;54,0;0,3195414650181614;True;Surface de but;Jeu placé;Action individuelle;Tête
+1984143;2026-10-18;Angers;pour;FirstHalf;15;Himad Abdelli;84,5;69,9;0,0460629640704366;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;contre;FirstHalf;16;Lilian Raolisoa;79,7;75,1;0,04733563322469001;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;25;Igor Paixão;86,0;71,4;0,07802210918228321;False;Surface côté G;Contre-attaque;Sur passe;Pied droit
+1984143;2026-10-18;Angers;contre;FirstHalf;28;Amine El Ouazzani;78,7;44,9;0,07018773135238494;False;Entrée de surface;Contre-attaque;Sur passe;Pied gauche
+1984143;2026-10-18;Angers;pour;FirstHalf;30;Igor Paixão;81,8;29,3;0,01798795532596596;False;Entrée de surface;Corner;Action individuelle;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;31;Igor Paixão;90,7;52,0;0,07992676346811908;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984143;2026-10-18;Angers;pour;FirstHalf;33;Amine Gouiri;83,8;62,0;0,05937016929637568;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;contre;FirstHalf;34;Louis Mouton;86,1;56,8;0,09023276747201703;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984143;2026-10-18;Angers;contre;FirstHalf;34;Lilian Raolisoa;73,1;62,8;0,02521811311362697;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;34;Igor Paixão;81,8;70,3;0,037843910898451946;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;36;Himad Abdelli;94,4;50,4;0,22960566418411013;True;Surface de but;Jeu placé;Sur centre;Tête
+1984143;2026-10-18;Angers;pour;FirstHalf;40;Timothy Weah;88,0;40,1;0,1010019020274306;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;41;Amine Gouiri;83,9;35,4;0,054583952079791276;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;FirstHalf;42;Nouhoum Kamissoko;93,9;51,5;0,09954979157134504;True;Axe de la surface;Corner;Sur corner;Tête
+1984143;2026-10-18;Angers;pour;SecondHalf;45;Igor Paixão;87,4;63,2;0,08007863865372437;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;SecondHalf;45;Emerson;76,0;73,8;0,0241017113400625;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984143;2026-10-18;Angers;pour;SecondHalf;56;Igor Paixão;91,2;54,4;0,08136776878991721;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984143;2026-10-18;Angers;pour;SecondHalf;58;Amine Gouiri;88,5;50,0;0,76;False;Axe de la surface;Penalty;Penalty;Pied droit
+1984143;2026-10-18;Angers;pour;SecondHalf;59;Amine Gouiri;93,0;47,1;0,28800352445817934;True;Axe de la surface;Autre CPA;Action individuelle;Pied droit
+1984143;2026-10-18;Angers;contre;SecondHalf;64;Prosper Peter;91,3;57,4;0,06813765115922622;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984143;2026-10-18;Angers;contre;SecondHalf;65;Prosper Peter;89,5;46,3;0,16206578624663057;False;Axe de la surface;Jeu placé;Sur centre;Pied droit
+1984143;2026-10-18;Angers;contre;SecondHalf;74;Amine El Ouazzani;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied gauche
+1984143;2026-10-18;Angers;contre;SecondHalf;77;Harouna Djibirin;92,4;34,5;0,03183353579671574;False;Surface côté D;Autre CPA;Sur centre;Tête
+1984143;2026-10-18;Angers;pour;SecondHalf;82;Amine Harit;81,2;50,6;0,05566564288724087;True;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;SecondHalf;84;Igor Paixão;85,1;45,0;0,08328356148397739;True;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984143;2026-10-18;Angers;pour;SecondHalf;86;Keyliane Abdallah;87,2;27,4;0,048012954066343844;False;Surface côté D;Jeu placé;Sur passe;Pied gauche
+1984143;2026-10-18;Angers;contre;SecondHalf;87;Prosper Peter;97,4;61,5;0,2168757890334197;False;Surface de but;Jeu placé;Sur passe;Pied gauche
+1984143;2026-10-18;Angers;pour;SecondHalf;87;Keyliane Abdallah;73,5;48,0;0,0474462343985877;False;Entrée de surface;Contre-attaque;Action individuelle;Pied gauche
+1984143;2026-10-18;Angers;contre;SecondHalf;91;Bané Diatta;81,2;44,7;0,05373103246275787;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984154;2026-11-22;Le Mans;contre;FirstHalf;8;Daouda Traoré;80,3;68,4;0,060316773723679794;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;FirstHalf;11;Louis Mafouta;86,6;44,3;0,1577347749675959;False;Axe de la surface;Contre-attaque;Sur passe;Pied gauche
+1984154;2026-11-22;Le Mans;pour;FirstHalf;19;Amine Gouiri;85,3;48,5;0,08954768289434333;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984154;2026-11-22;Le Mans;pour;FirstHalf;20;Igor Paixão;86,7;47,2;0,1070292438197097;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;pour;FirstHalf;20;Geoffrey Kondogbia;76,2;55,4;0,03437971418368609;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984154;2026-11-22;Le Mans;contre;FirstHalf;21;Daouda Traoré;84,6;65,4;0,056131747249176224;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984154;2026-11-22;Le Mans;pour;FirstHalf;25;Amine Harit;81,5;37,8;0,07875145843103283;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;FirstHalf;26;Dame Gueye;89,9;53,3;0,06518907468684122;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984154;2026-11-22;Le Mans;pour;FirstHalf;29;Timothy Weah;76,8;31,6;0,02885135122002886;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;pour;FirstHalf;32;Amine Gouiri;87,0;51,3;0,11362056122766498;True;Axe de la surface;Jeu placé;Passe en profondeur;Pied droit
+1984154;2026-11-22;Le Mans;contre;FirstHalf;36;Dame Gueye;91,9;56,4;0,07012333569362356;False;Axe de la surface;Autre CPA;Sur centre;Tête
+1984154;2026-11-22;Le Mans;pour;FirstHalf;39;Igor Paixão;92,4;60,9;0,16029022043334804;True;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;FirstHalf;45;Dame Gueye;94,3;50,3;0,4658999871916281;False;Surface de but;Jeu placé;Sur passe;Pied gauche
+1984154;2026-11-22;Le Mans;contre;FirstHalf;45;Dame Gueye;98,3;50,5;0,9457858768838941;False;Surface de but;Jeu placé;Action individuelle;Pied gauche
+1984154;2026-11-22;Le Mans;pour;SecondHalf;48;Tochukwu Nnadi;75,7;40,7;0,015238442506638332;False;Entrée de surface;Corner;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;51;Antoine Rabillard;81,7;46,7;0,028193338292340837;False;Entrée de surface;Corner;Sur corner;Pied droit
+1984154;2026-11-22;Le Mans;pour;SecondHalf;55;Amine Gouiri;83,6;58,9;0,06397625460368493;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;64;Erwan Colas;91,2;63,8;0,11125016605983744;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;64;Erwan Colas;93,6;66,0;0,11028483780688166;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;65;Louis Mafouta;80,8;38,5;0,04591440045304845;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984154;2026-11-22;Le Mans;contre;SecondHalf;67;Louis Mafouta;83,2;62,5;0,05523414968993044;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984154;2026-11-22;Le Mans;contre;SecondHalf;69;Louis Mafouta;79,9;34,4;0,07461287509532734;True;Entrée de surface;Coup franc direct;Coup franc direct;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;77;Daouda Traoré;83,7;28,0;0,04005377358156209;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;78;Louis Mafouta;88,5;50,0;0,76;False;Axe de la surface;Penalty;Penalty;Pied droit
+1984154;2026-11-22;Le Mans;pour;SecondHalf;82;Igor Paixão;76,5;71,4;0,02633057122548845;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;83;Erwan Colas;90,8;48,9;0,2167614192077328;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;83;Erwan Colas;97,0;54,0;0,6785848111949592;True;Surface de but;Jeu placé;Action individuelle;Pied gauche
+1984154;2026-11-22;Le Mans;pour;SecondHalf;85;Nouhoum Kamissoko;91,8;45,5;0,0786289917253006;False;Axe de la surface;Autre CPA;Sur coup franc;Tête
+1984154;2026-11-22;Le Mans;contre;SecondHalf;87;Rayan Bamba;77,5;31,5;0,03010796550440206;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984154;2026-11-22;Le Mans;contre;SecondHalf;94;Jean Vercruysse;88,0;43,6;0,11755267550913878;True;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;contre;FirstHalf;1;Fredrik Oppegård;85,7;69,9;0,08202983393223476;False;Surface côté G;Contre-attaque;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;pour;FirstHalf;4;Amine Gouiri;93,1;32,5;0,09403722447722629;True;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;pour;FirstHalf;11;Himad Abdelli;81,3;52,2;0,05591901097321088;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;pour;FirstHalf;13;Nayef Aguerd;89,9;47,2;0,03239658399223883;False;Axe de la surface;Corner;Sur corner;Tête
+1984181;2026-11-29;Auxerre;contre;FirstHalf;20;Naouirou Ahamada;77,2;64,0;0,015723723763637433;False;Entrée de surface;Corner;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;contre;FirstHalf;30;Naouirou Ahamada;84,3;73,2;0,039495974856696724;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;contre;FirstHalf;36;Pierre Ekwah;75,0;33,1;0,007456360481192991;False;Entrée de surface;Autre CPA;Sur passe;Tête
+1984181;2026-11-29;Auxerre;contre;FirstHalf;36;Naouirou Ahamada;72,3;49,7;0,02621251079470903;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;contre;FirstHalf;40;Telli Siwe;95,1;50,1;0,29419331720911107;False;Surface de but;Jeu placé;Sur centre;Tête
+1984181;2026-11-29;Auxerre;contre;FirstHalf;40;Marvin Senaya;92,3;37,5;0,13747671927507324;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;contre;FirstHalf;41;Naouirou Ahamada;84,9;60,7;0,06922292260270978;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;contre;FirstHalf;42;Marvin Senaya;79,9;30,3;0,034065146724567785;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;contre;FirstHalf;42;Telli Siwe;89,8;60,9;0,11825353460681522;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;pour;SecondHalf;46;Amine Gouiri;79,7;66,1;0,03729808626287098;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;contre;SecondHalf;47;Rayan Mandengue;91,2;69,3;0,11905810058762584;False;Surface côté G;Contre-attaque;Action individuelle;Pied gauche
+1984181;2026-11-29;Auxerre;contre;SecondHalf;47;Romain Faivre;89,9;54,0;0,10348233799714394;False;Axe de la surface;Contre-attaque;Action individuelle;Tête
+1984181;2026-11-29;Auxerre;contre;SecondHalf;48;Cameron Archer;76,2;59,7;0,03273637290538463;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;pour;FirstHalf;48;Igor Paixão;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;50;Pierre-Emile Højbjerg;85,2;38,3;0,03372721878363978;False;Axe de la surface;Corner;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;50;Nayef Aguerd;90,6;52,6;0,10741669122100886;False;Axe de la surface;Corner;Action individuelle;Pied gauche
+1984181;2026-11-29;Auxerre;contre;SecondHalf;51;Romain Faivre;81,1;35,6;0,0435553389923281;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984181;2026-11-29;Auxerre;contre;SecondHalf;62;Romain Faivre;55,2;36,1;0,008451553502478493;False;Loin / excentré;Autre CPA;Sur coup franc;Pied gauche
+1984181;2026-11-29;Auxerre;pour;SecondHalf;65;Igor Paixão;86,8;51,3;0,11034072009957441;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;65;Pierre-Emile Højbjerg;91,2;62,5;0,06223764301903098;False;Axe de la surface;Corner;Action individuelle;Pied gauche
+1984181;2026-11-29;Auxerre;pour;SecondHalf;68;Amine Gouiri;91,7;62,8;0,12637168813777352;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;68;Amine Gouiri;96,9;66,0;0,12349980762899801;False;Surface côté G;Jeu placé;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;contre;SecondHalf;72;Rémy Labeau Lascary;78,0;63,3;0,05833992158153491;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;73;Amine Gouiri;90,6;44,8;0,1846078134480812;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984181;2026-11-29;Auxerre;pour;SecondHalf;79;Nayef Aguerd;91,6;51,0;0,05021050356386654;False;Axe de la surface;Corner;Sur corner;Tête
+1984181;2026-11-29;Auxerre;contre;SecondHalf;85;Naouirou Ahamada;72,4;72,0;0,020649905957892865;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;pour;FirstHalf;4;Nayef Aguerd;89,9;52,1;0,032965989493102636;False;Axe de la surface;Corner;Sur corner;Tête
+1984197;2026-10-25;Le Havre;pour;FirstHalf;4;CJ Egan-Riley;92,4;48,7;0,062177528049332284;True;Axe de la surface;Corner;Sur centre;Tête
+1984197;2026-10-25;Le Havre;contre;FirstHalf;8;Enzo Koffi;78,5;59,5;0,01900677059906177;False;Entrée de surface;Corner;Action individuelle;Pied gauche
+1984197;2026-10-25;Le Havre;contre;FirstHalf;11;Mbwana Samatta;91,7;51,9;0,10119569575766416;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984197;2026-10-25;Le Havre;contre;FirstHalf;14;Amir Richardson;77,4;58,1;0,036766510854574073;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;pour;FirstHalf;18;Emerson;75,5;53,1;0,027884555867406007;False;Entrée de surface;Autre CPA;Sur coup franc;Pied gauche
+1984197;2026-10-25;Le Havre;pour;FirstHalf;19;Pierre-Emile Højbjerg;85,5;58,7;0,03902481251671388;False;Axe de la surface;Corner;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;pour;FirstHalf;19;Himad Abdelli;78,1;42,3;0,039162602282517625;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;contre;FirstHalf;20;Djibril Ouziad;88,8;38,8;0,08840159106552005;False;Axe de la surface;Autre CPA;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;pour;FirstHalf;21;Pierre-Emile Højbjerg;86,2;54,4;0,09711602696849281;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;contre;FirstHalf;22;Rayan Fofana;77,5;55,2;0,03830958270784959;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;contre;FirstHalf;31;Rayan Fofana;85,5;47,1;0,09071948622146879;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;pour;FirstHalf;32;Timothy Weah;90,2;42,7;0,15533592082367825;True;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;contre;FirstHalf;36;Djibril Ouziad;89,8;31,0;0,06909216837277023;False;Surface côté D;Jeu placé;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;contre;FirstHalf;40;Djibril Ouziad;88,6;42,8;0,12382474570925578;False;Axe de la surface;Jeu placé;Sur centre;Pied droit
+1984197;2026-10-25;Le Havre;pour;FirstHalf;46;Himad Abdelli;80,9;71,4;0,03439617769262397;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;46;Ayumu Seko;77,2;38,3;0,03418555900688673;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;pour;SecondHalf;49;Igor Paixão;93,3;47,7;0,3163572740298757;True;Axe de la surface;Autre CPA;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;pour;SecondHalf;54;Himad Abdelli;90,3;53,0;0,1646957402043282;True;Axe de la surface;Autre CPA;Action individuelle;Pied droit
+1984197;2026-10-25;Le Havre;pour;SecondHalf;59;Igor Paixão;77,4;73,0;0,026603499894065193;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;62;Josh Maja;91,7;51,5;0,25794175062710833;False;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;contre;SecondHalf;68;Simon Ebonog;70,1;68,1;0,01950457616781488;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;69;Sota Nakamura;90,3;65,2;0,09268615800775758;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;contre;SecondHalf;76;Josh Maja;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;79;Rayan Fofana;96,5;35,2;0,140295890279762;False;Surface côté D;Jeu placé;Sur centre;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;81;Lamine N'Diaye;86,0;80,4;0,03136922952425718;False;Loin / excentré;Jeu placé;Sur passe;Pied gauche
+1984197;2026-10-25;Le Havre;contre;SecondHalf;85;Sota Nakamura;95,5;66,7;0,11192890439374142;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;85;Lamine N'Diaye;94,5;53,4;0,20252903898856445;True;Surface de but;Jeu placé;Action individuelle;Tête
+1984197;2026-10-25;Le Havre;contre;SecondHalf;88;Josh Maja;91,4;47,0;0,0773905870063511;True;Axe de la surface;Autre CPA;Sur coup franc;Tête
+1984197;2026-10-25;Le Havre;contre;SecondHalf;94;Kaito Mizuta;88,6;56,3;0,1285508120590026;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984197;2026-10-25;Le Havre;contre;SecondHalf;100;Ayumu Seko;73,8;35,6;0,025749795548903155;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984197;2026-10-25;Le Havre;contre;SecondHalf;101;Simon Ebonog;92,5;50,1;0,12830141927074282;False;Axe de la surface;Jeu placé;Action individuelle;Tête
+1984197;2026-10-25;Le Havre;contre;SecondHalf;102;Kaito Mizuta;81,8;46,2;0,058165414275720445;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;3;Angel Gomes;85,2;42,2;0,07863046756242488;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;7;Angel Gomes;83,4;50,9;0,11477617094863406;False;Axe de la surface;Contre-attaque;Action individuelle;Pied gauche
+1984273;2026-08-21;Strasbourg;contre;FirstHalf;11;Guéla Doué;92,1;56,0;0,04387639398824545;False;Axe de la surface;Corner;Sur centre;Tête
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;18;Angel Gomes;90,7;49,8;0,21387476180818635;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984273;2026-08-21;Strasbourg;contre;FirstHalf;20;Diogo Sousa;73,7;39,1;0,026928565366170033;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;23;Amine Gouiri;77,3;59,3;0,030297132741129437;False;Entrée de surface;Autre CPA;Action individuelle;Pied droit
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;26;Igor Paixão;84,2;67,3;0,05028381096589504;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;30;Pierre-Emile Højbjerg;75,6;41,7;0,031864423210049724;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;contre;FirstHalf;31;Gessime Yassine;96,7;70,6;0,07973879201226003;False;Surface côté G;Jeu placé;Sur passe;Pied gauche
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;33;Amine Gouiri;88,4;59,9;0,10597886802387234;False;Axe de la surface;Jeu placé;Action individuelle;Pied droit
+1984273;2026-08-21;Strasbourg;contre;FirstHalf;38;Sam Amo-Ameyaw;81,5;26,4;0,03305227292498956;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;40;Pierre-Emile Højbjerg;73,4;43,4;0,02759680051442662;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;pour;FirstHalf;42;Amine Harit;84,8;28,0;0,020724180658686014;False;Surface côté D;Corner;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;pour;SecondHalf;45;Amine Gouiri;91,4;51,3;0,24346150287298163;True;Axe de la surface;Jeu placé;Sur passe;Pied gauche
+1984273;2026-08-21;Strasbourg;pour;SecondHalf;55;Amine Gouiri;75,2;42,3;0,03113228516631319;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984273;2026-08-21;Strasbourg;pour;SecondHalf;67;Amine Gouiri;88,5;50,0;0,76;True;Axe de la surface;Penalty;Penalty;Pied droit
+1984273;2026-08-21;Strasbourg;contre;SecondHalf;81;Gessime Yassine;93,6;33,0;0,10076552645551036;False;Surface côté D;Jeu placé;Action individuelle;Pied droit
+1984273;2026-08-21;Strasbourg;pour;SecondHalf;88;Keyliane Abdallah;86,9;32,8;0,062286417349918397;True;Surface côté D;Jeu placé;Action individuelle;Pied gauche
+1984273;2026-08-21;Strasbourg;pour;SecondHalf;95;Pierre-Emile Højbjerg;81,6;54,2;0,05672062020563539;True;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;pour;FirstHalf;8;Emerson;79,1;70,3;0,031781072961967076;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984275;2026-09-11;Rennes;pour;FirstHalf;10;Igor Paixão;85,9;57,9;0,0851029917879447;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;19;Valentin Rongier;79,1;40,9;0,04170396117040597;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;pour;FirstHalf;23;Amine Gouiri;80,6;47,7;0,08530758473483868;False;Entrée de surface;Contre-attaque;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;24;Issa Soumaré;90,5;58,7;0,054249918817339565;False;Axe de la surface;Jeu placé;Action individuelle;Tête
+1984275;2026-09-11;Rennes;pour;FirstHalf;28;Pierre-Emile Højbjerg;70,0;44,0;0,022088196478102864;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;29;Ludovic Blas;74,6;66,2;0,026261816239050686;False;Entrée de surface;Jeu placé;Sur passe;Pied gauche
+1984275;2026-09-11;Rennes;pour;FirstHalf;31;Timothy Weah;69,7;46,8;0,010491037683895529;False;Loin / excentré;Corner;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;pour;FirstHalf;31;Amine Gouiri;91,4;41,3;0,030517402467670502;False;Axe de la surface;Corner;Sur corner;Tête
+1984275;2026-09-11;Rennes;pour;FirstHalf;34;Pierre-Emile Højbjerg;86,9;32,7;0,10089632999587067;False;Surface côté D;Contre-attaque;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;35;Przemyslaw Frankowski;90,9;31,2;0,07500876639936158;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;41;Issa Soumaré;76,9;66,7;0,02550230942492806;False;Entrée de surface;Autre CPA;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;43;Valentin Rongier;81,2;49,6;0,05568010778797605;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;contre;FirstHalf;45;Ludovic Blas;73,8;50,9;0,024631404011595474;False;Entrée de surface;Autre CPA;Sur coup franc;Pied gauche
+1984275;2026-09-11;Rennes;pour;SecondHalf;50;Amine Harit;96,0;33,1;0,17510455269173236;False;Surface côté D;Contre-attaque;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;pour;SecondHalf;50;Angel Gomes;87,4;46,2;0,1827252042814037;False;Axe de la surface;Contre-attaque;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;51;Adrien Thomasson;84,7;47,7;0,08237907720379586;False;Axe de la surface;Jeu placé;Action individuelle;Pied gauche
+1984275;2026-09-11;Rennes;contre;SecondHalf;51;Mousa Al Tamari;96,0;58,9;0,12287349320406404;False;Surface de but;Jeu placé;Sur centre;Tête
+1984275;2026-09-11;Rennes;contre;SecondHalf;51;Adrien Thomasson;95,7;46,8;0,5703896837341547;True;Surface de but;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;55;Ludovic Blas;88,9;43,2;0,047242013083205865;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984275;2026-09-11;Rennes;pour;SecondHalf;57;Pierre-Emile Højbjerg;89,2;50,7;0,16213565975933367;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;58;Mousa Al Tamari;91,7;68,5;0,08037095097543946;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;61;Estéban Lepaul;92,3;56,2;0,09072803941375537;False;Axe de la surface;Jeu placé;Sur centre;Tête
+1984275;2026-09-11;Rennes;contre;SecondHalf;63;Estéban Lepaul;85,6;72,0;0,0741223133146951;False;Surface côté G;Contre-attaque;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;67;Mousa Al Tamari;94,1;31,0;0,08659284345262167;False;Surface côté D;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;70;Mahdi Camara;86,1;35,1;0,0652778442140471;False;Surface côté D;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;71;Adrien Thomasson;91,5;53,6;0,2329954866340479;False;Axe de la surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;pour;SecondHalf;71;Amine Harit;75,0;59,5;0,03003625137566271;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;pour;SecondHalf;72;Igor Paixão;96,7;43,8;0,2384926404772241;False;Surface de but;Jeu placé;Sur centre;Tête
+1984275;2026-09-11;Rennes;contre;SecondHalf;76;Mahdi Camara;74,9;58,9;0,03003996324994199;False;Entrée de surface;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;86;Eliezer Mayenda;81,7;49,6;0,058688459675121665;False;Entrée de surface;Jeu placé;Action individuelle;Pied droit
+1984275;2026-09-11;Rennes;contre;SecondHalf;89;Eliezer Mayenda;88,1;67,5;0,06720235888569479;False;Surface côté G;Jeu placé;Sur passe;Pied droit
+1984275;2026-09-11;Rennes;pour;SecondHalf;92;Derek Cornelius;90,3;52,8;0,03526944411196024;False;Axe de la surface;Corner;Sur corner;Tête

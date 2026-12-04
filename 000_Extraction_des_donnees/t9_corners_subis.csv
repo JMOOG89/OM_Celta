@@ -1,0 +1,62 @@
+﻿game_id;date;adversaire;cote;trajectoire;zone_chute;x;y;end_x;end_y;premier_ballon;premier_ballon_joueur
+1993899;2026-08-27;Osasuna;Droit;Rentrant;Premier poteau;99,5;0,5;96,4;43,2;Défense;Carl Starfelt
+1993899;2026-08-27;Osasuna;Droit;Rentrant;Point de penalty;99,7;0,6;90,3;44,0;Attaque;Ante Budimir
+1993899;2026-08-27;Osasuna;Gauche;Sortant;Point de penalty;99,5;99,5;93,9;55,8;Défense;Carl Starfelt
+1993916;2026-08-22;Valencia;Droit;Non renseigné;Retrait / entrée de surface;99,4;0,7;80,3;14,6;Défense;Marcos Alonso
+1993918;2026-08-30;Athletic Club;Gauche;Rentrant;Second poteau;99,5;99,5;97,4;45,0;Défense;Ionut Radu
+1993918;2026-08-30;Athletic Club;Gauche;Rentrant;Premier poteau;99,5;99,5;96,0;50,9;Attaque;Aymeric Laporte
+1993918;2026-08-30;Athletic Club;Gauche;Rentrant;Second poteau;99,5;99,5;98,1;42,6;Défense;Ionut Radu
+1993918;2026-08-30;Athletic Club;Droit;Rentrant;Second poteau;99,5;0,5;97,1;55,8;Attaque;Aymeric Laporte
+1993918;2026-08-30;Athletic Club;Droit;Sortant;Point de penalty;99,5;0,5;90,5;60,7;Défense;Javi Rodríguez
+1993918;2026-08-30;Athletic Club;Gauche;Rentrant;Premier poteau;99,5;99,5;95,8;60,4;Défense;Javi Rueda
+1993918;2026-08-30;Athletic Club;Gauche;Rentrant;Côté opposé de la surface;99,5;99,5;100,0;27,6;Indéterminé;
+1993932;2026-10-25;Real Betis;Gauche;Rentrant;Premier poteau;99,5;99,5;96,0;55,4;Attaque;Natan
+1993932;2026-10-25;Real Betis;Droit;Rentrant;Côté de la surface (même côté);99,5;0,5;94,2;32,0;Indéterminé;
+1993932;2026-10-25;Real Betis;Gauche;Sortant;Premier poteau;99,5;99,5;95,9;60,8;Défense;Ferran Jutglà
+1993932;2026-10-25;Real Betis;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;92,2;88,7;Indéterminé;
+1993935;2026-09-13;Malaga;Gauche;Rentrant;Second poteau;99,4;99,8;96,2;49,7;Défense;Ionut Radu
+1993935;2026-09-13;Malaga;Droit;Sortant;Point de penalty;99,5;0,5;91,2;50,9;Attaque;Ángel Recio
+1993935;2026-09-13;Malaga;Gauche;Rentrant;Point de penalty;99,5;99,5;93,6;52,8;Défense;Marcos Alonso
+1993935;2026-09-13;Malaga;Gauche;Rentrant;Point de penalty;99,5;99,5;91,7;53,2;Attaque;Adrián Niño
+1993935;2026-09-13;Malaga;Droit;Sortant;Point de penalty;99,5;0,5;91,4;43,6;Attaque;Chupe
+1993936;2026-09-07;Getafe;Droit;Rentrant;Point de penalty;99,5;0,5;93,4;50,6;Attaque;Martín Satriano
+1993936;2026-09-07;Getafe;Droit;Rentrant;Premier poteau;99,5;0,5;96,1;38,2;Défense;Pablo Durán
+1993936;2026-09-07;Getafe;Droit;Rentrant;Point de penalty;99,5;0,5;88,8;51,7;Attaque;Nemanja Gudelj
+1993958;2026-11-21;Real Madrid;Droit;Non renseigné;Retrait / entrée de surface;99,5;0,5;79,5;30,7;Attaque;Trent Alexander-Arnold
+1993958;2026-11-21;Real Madrid;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;83,9;80,8;Attaque;Arda Güler
+1993958;2026-11-21;Real Madrid;Gauche;Sortant;Point de penalty;99,5;99,5;89,9;48,5;Attaque;Dean Huijsen
+1993958;2026-11-21;Real Madrid;Gauche;Sortant;Point de penalty;99,5;99,5;90,8;50,8;Défense;Marcos Alonso
+1993958;2026-11-21;Real Madrid;Droit;Sortant;Premier poteau;99,5;0,5;96,1;37,3;Défense;Ferran Jutglà
+1993958;2026-11-21;Real Madrid;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;97,0;89,4;Indéterminé;
+1993958;2026-11-21;Real Madrid;Droit;Non renseigné;Côté de la surface (même côté);99,5;0,5;88,5;3,2;Indéterminé;
+1993958;2026-11-21;Real Madrid;Gauche;Sortant;Point de penalty;99,5;99,5;89,2;58,5;Défense;Aleix Febas
+1993970;2026-11-29;Villarreal;Droit;Sortant;Point de penalty;99,5;0,5;93,0;39,5;Attaque;Pape Gueye
+1993970;2026-11-29;Villarreal;Droit;Sortant;Point de penalty;99,5;0,5;91,9;44,2;Défense;Borja Iglesias
+1993987;2026-10-31;Rayo Vallecano;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;88,0;78,1;Indéterminé;
+1993987;2026-10-31;Rayo Vallecano;Gauche;Rentrant;Premier poteau;99,5;99,5;97,9;56,7;Défense;Javi Rueda
+1993987;2026-10-31;Rayo Vallecano;Gauche;Non renseigné;Retrait / entrée de surface;99,5;99,5;82,6;35,8;Attaque;Pedro Díaz
+1993987;2026-10-31;Rayo Vallecano;Droit;Non renseigné;Côté de la surface (même côté);99,5;0,5;90,6;15,7;Indéterminé;
+1993999;2026-11-08;Levante;Gauche;Rentrant;Premier poteau;99,5;99,5;94,7;56,0;Défense;Javi Rueda
+1994148;2026-09-03;Real Sociedad;Droit;Non renseigné;Côté de la surface (même côté);99,5;0,5;85,0;5,9;Indéterminé;
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Second poteau;99,6;0,6;95,4;52,7;Défense;Ionut Radu
+1994148;2026-09-03;Real Sociedad;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;87,7;90,3;Attaque;Jon Martín
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Premier poteau;99,5;0,5;96,7;48,2;Indéterminé;
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Côté opposé de la surface;99,5;0,5;100,0;73,8;Indéterminé;
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Second poteau;99,5;0,5;96,0;54,5;Défense;Ionut Radu
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Point de penalty;99,5;0,5;92,1;47,1;Défense;Javi Rueda
+1994148;2026-09-03;Real Sociedad;Gauche;Rentrant;Point de penalty;99,5;99,5;91,5;49,4;Défense;Marcos Alonso
+1994148;2026-09-03;Real Sociedad;Gauche;Non renseigné;Retrait / entrée de surface;99,5;99,5;74,8;79,9;Attaque;Gonçalo Guedes
+1994148;2026-09-03;Real Sociedad;Droit;Rentrant;Point de penalty;99,5;0,5;89,2;50,9;Défense;Marcos Alonso
+1994148;2026-09-03;Real Sociedad;Gauche;Rentrant;Premier poteau;99,5;99,5;96,4;52,1;Défense;Ionut Radu
+1994151;2026-09-19;Racing Santander;Droit;Rentrant;Premier poteau;99,5;0,5;95,0;44,8;Défense;Javi Rueda
+1994151;2026-09-19;Racing Santander;Droit;Rentrant;Premier poteau;99,4;0,2;96,0;37,8;Défense;Ferran Jutglà
+1994151;2026-09-19;Racing Santander;Droit;Rentrant;Second poteau;99,5;0,5;99,3;50,5;Indéterminé;
+1994163;2026-10-11;Elche;Gauche;Rentrant;Second poteau;99,5;99,5;95,1;46,1;Défense;Ionut Radu
+1994163;2026-10-11;Elche;Gauche;Rentrant;Premier poteau;99,5;99,5;96,3;51,3;Défense;Ionut Radu
+1994163;2026-10-11;Elche;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;84,0;83,6;Indéterminé;
+1994163;2026-10-11;Elche;Droit;Rentrant;Côté opposé de la surface;99,5;0,5;100,0;75,4;Indéterminé;
+1994163;2026-10-11;Elche;Droit;Non renseigné;Retrait / entrée de surface;99,7;0,5;81,9;21,3;Défense;Borja Iglesias
+1994180;2026-10-18;Deportivo Alaves;Gauche;Rentrant;Premier poteau;99,5;99,5;96,3;56,2;Défense;Javi Rueda
+1994180;2026-10-18;Deportivo Alaves;Droit;Non renseigné;Côté de la surface (même côté);99,5;0,5;85,2;35,8;Attaque;Pablo Ibáñez
+1994180;2026-10-18;Deportivo Alaves;Droit;Sortant;Point de penalty;99,4;0,2;91,7;46,8;Défense;Marcos Alonso
+1994180;2026-10-18;Deportivo Alaves;Gauche;Rentrant;Second poteau;99,5;99,5;96,1;47,4;Indéterminé;

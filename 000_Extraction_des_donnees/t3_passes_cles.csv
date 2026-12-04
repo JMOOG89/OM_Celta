@@ -1,0 +1,86 @@
+﻿game_id;date;player;x;y;end_x;end_y;type_passe;avant_derniere_joueur;avant_derniere_x;avant_derniere_y
+1993899;2026-08-27;Miguel Román;54,1;58,3;63,8;36,9;Passe;Williot Swedberg;52,6;84,3
+1993899;2026-08-27;Yoel Lago;25,2;67,0;22,7;76,5;Passe;;;
+1993899;2026-08-27;Hugo Álvarez;76,3;91,3;86,2;50,7;Centre;Sergio Carreira;66,0;87,0
+1993916;2026-08-22;Javi Rodríguez;58,7;24,2;62,5;28,2;Passe;Sergio Carreira;69,4;13,9
+1993916;2026-08-22;Hugo Álvarez;65,2;43,8;84,2;33,1;Passe;;;
+1993916;2026-08-22;Marcos Alonso;34,6;78,3;74,0;83,8;Passe;;;
+1993916;2026-08-22;Miguel Román;70,5;42,6;74,6;23,5;Passe;Aleix Febas;72,7;65,8
+1993916;2026-08-22;Marcos Alonso;55,7;84,1;70,3;82,6;Passe;Yoel Lago;43,7;46,5
+1993916;2026-08-22;Iago Aspas;66,5;33,1;76,1;42,1;Passe;Aleix Febas;67,4;39,7
+1993916;2026-08-22;Williot Swedberg;94,8;77,3;84,6;62,4;Passe;Marcos Alonso;78,1;68,9
+1993918;2026-08-30;Carl Starfelt;29,8;46,4;29,7;74,4;Passe;Javi Rodríguez;37,2;25,2
+1993918;2026-08-30;Sergio Carreira;71,9;92,1;85,2;95,4;Passe;Abdoulaye Faye;63,6;76,3
+1993918;2026-08-30;Javi Rodríguez;11,5;18,8;9,6;4,0;Passe;Álvaro Núñez;15,3;9,1
+1993918;2026-08-30;Carl Starfelt;23,1;43,9;28,5;75,7;Passe;Ilaix Moriba;34,1;44,5
+1993918;2026-08-30;Miguel Román;99,5;0,5;91,8;46,6;Corner;;;
+1993918;2026-08-30;Iago Aspas;92,0;31,2;82,4;47,8;Passe;Javi Rueda;82,1;4,6
+1993918;2026-08-30;Álvaro Núñez;34,0;23,7;55,2;3,8;Passe;Yoel Lago;28,6;80,5
+1993918;2026-08-30;Miguel Román;99,5;99,5;96,5;60,5;Corner;;;
+1993932;2026-10-25;Javi Rodríguez;33,3;24,3;54,3;4,5;Passe;Yoel Lago;27,5;43,2
+1993932;2026-10-25;Ilaix Moriba;46,0;60,4;37,1;37,9;Passe;Yoel Lago;32,7;31,0
+1993932;2026-10-25;Hugo González;89,5;85,5;91,2;51,6;Centre;Yoel Lago;97,7;60,3
+1993932;2026-10-25;Marcos Alonso;57,3;72,6;72,3;95,4;Passe;Javi Galán;73,9;96,7
+1993932;2026-10-25;Ilaix Moriba;67,3;39,4;72,6;43,6;Passe;;;
+1993932;2026-10-25;Javi Galán;64,1;96,1;89,2;63,9;Passe en profondeur;Ilaix Moriba;41,4;81,1
+1993932;2026-10-25;Javi Rodríguez;70,2;25,8;84,8;26,0;Passe;Ilaix Moriba;74,7;45,7
+1993932;2026-10-25;Hugo González;99,5;0,5;91,2;38,7;Corner;;;
+1993932;2026-10-25;Williot Swedberg;59,2;40,6;84,1;22,9;Passe;Ferran Jutglà;53,4;40,6
+1993932;2026-10-25;Javi Galán;99,5;0,5;94,5;41,7;Corner;;;
+1993935;2026-09-13;Marcos Alonso;12,5;72,7;28,0;95,3;Passe;Javi Rueda;23,8;15,7
+1993935;2026-09-13;Ferran Jutglà;77,6;41,1;75,4;33,6;Passe;Ilaix Moriba;71,0;53,0
+1993935;2026-09-13;Hugo González;62,3;37,8;65,0;50,9;Passe;;;
+1993935;2026-09-13;Miguel Román;50,1;69,4;76,9;3,0;Passe;Sergio Carreira;53,3;91,5
+1993935;2026-09-13;Javi Rueda;81,2;5,4;83,9;24,4;Passe;Sebastián Cáceres;60,4;26,0
+1993935;2026-09-13;Javi Rueda;73,6;35,4;75,9;63,3;Passe;;;
+1993935;2026-09-13;Ilaix Moriba;76,2;70,3;74,4;56,7;Passe;;;
+1993935;2026-09-13;Yoel Lago;53,0;35,3;45,5;64,9;Passe;Sebastián Cáceres;56,2;19,7
+1993935;2026-09-13;Hugo Álvarez;71,6;35,6;81,7;47,6;Passe;Ilaix Moriba;63,5;49,4
+1993935;2026-09-13;Sebastián Cáceres;23,2;10,0;23,7;46,7;Passe;Hugo Álvarez;49,7;6,9
+1993935;2026-09-13;Javi Galán;88,9;77,3;94,1;46,7;Centre;Williot Swedberg;72,4;60,9
+1993935;2026-09-13;Williot Swedberg;78,6;53,2;76,6;58,3;Passe;Hugo Burcio;69,5;45,8
+1993935;2026-09-13;Williot Swedberg;81,7;86,4;75,9;56,7;Passe;Javi Galán;81,4;95,8
+1993936;2026-09-07;Marcos Alonso;32,0;69,0;29,5;93,0;Passe;Carl Starfelt;29,1;38,9
+1993936;2026-09-07;Hugo González;70,2;60,5;55,2;63,7;Passe;Marcos Alonso;62,8;76,1
+1993936;2026-09-07;Pablo Durán;73,0;77,9;77,1;51,8;Passe;Miguel Román;76,8;66,9
+1993936;2026-09-07;Carl Starfelt;62,2;51,6;62,9;71,1;Passe;Iago Aspas;66,0;36,3
+1993936;2026-09-07;Pablo Durán;80,1;57,9;100,0;76,3;Passe;Miguel Román;72,1;69,3
+1993936;2026-09-07;Marcos Alonso;66,5;94,4;71,7;82,1;Passe;Carl Starfelt;37,6;47,5
+1993936;2026-09-07;Miguel Román;61,8;33,4;69,8;16,5;Passe;;;
+1993936;2026-09-07;Hugo González;79,2;9,8;68,2;23,3;Passe;Javi Rueda;96,4;0,0
+1993936;2026-09-07;Couhaib Driouech;75,9;64,8;69,1;44,0;Passe;Marcos Alonso;54,2;79,3
+1993936;2026-09-07;Javi Rueda;90,0;31,5;96,9;61,0;Passe;Sergio Carreira;63,9;63,4
+1993936;2026-09-07;Sergio Carreira;66,5;61,5;76,7;83,5;Passe;Yoel Lago;69,5;30,1
+1993958;2026-11-21;Hugo Burcio;62,7;18,6;67,1;13,7;Passe;;;
+1993958;2026-11-21;Yoel Lago;24,6;63,6;29,7;33,1;Passe;Ionut Radu;20,3;66,9
+1993970;2026-11-29;Javi Galán;88,2;93,3;88,2;63,2;Centre;Andrés Antañón;73,1;82,2
+1993970;2026-11-29;Sebastián Cáceres;63,3;15,1;65,4;8,6;Passe;Javi Rueda;67,3;10,4
+1993970;2026-11-29;Álvaro Núñez;28,2;26,0;59,6;32,0;Passe;Sebastián Cáceres;29,1;45,2
+1993970;2026-11-29;Álvaro Núñez;44,7;35,5;39,2;34,1;Passe;Ilaix Moriba;56,2;14,2
+1993970;2026-11-29;Álvaro Núñez;32,0;55,1;37,9;46,6;Passe;Marcos Alonso;46,4;68,7
+1993970;2026-11-29;Javi Galán;12,0;96,2;31,8;70,8;Passe;Marcos Alonso;6,7;75,0
+1993970;2026-11-29;Ionut Radu;7,4;45,8;14,8;28,9;Passe;Sebastián Cáceres;20,5;24,4
+1993970;2026-11-29;Marcos Alonso;59,0;76,4;54,1;65,0;Passe;Ilaix Moriba;57,1;34,1
+1993987;2026-10-31;Javi Rodríguez;60,8;30,3;72,5;85,2;Passe;Hugo Álvarez;47,7;14,8
+1993987;2026-10-31;Ionut Radu;9,1;61,0;54,6;15,7;Passe;Sebastián Cáceres;22,5;96,3
+1993987;2026-10-31;Sergio Carreira;39,9;75,1;57,9;93,9;Passe;Yoel Lago;37,6;47,8
+1993987;2026-10-31;Javi Rueda;47,2;0,0;28,0;17,5;Passe;;;
+1993987;2026-10-31;Yoel Lago;45,3;53,2;41,9;36,1;Passe;Sergio Carreira;45,0;80,7
+1993999;2026-11-08;Marcos Alonso;11,4;93,7;12,8;93,7;Passe;Sergio Carreira;29,2;100,0
+1993999;2026-11-08;Couhaib Driouech;80,2;90,7;64,8;82,7;Passe;Marcos Alonso;64,8;69,8
+1993999;2026-11-08;Sebastián Cáceres;23,6;51,0;34,8;33,0;Passe;Marcos Alonso;20,6;73,7
+1993999;2026-11-08;Javi Rodríguez;40,0;30,0;42,0;42,3;Passe;Sebastián Cáceres;53,1;4,8
+1993999;2026-11-08;Marcos Alonso;39,1;73,3;8,0;53,8;Passe;Sergio Carreira;48,5;81,2
+1993999;2026-11-08;Sebastián Cáceres;29,3;48,3;28,5;64,7;Passe;Sergio Carreira;42,0;85,2
+1993999;2026-11-08;Javi Rodríguez;56,6;27,3;64,8;40,3;Passe;Sebastián Cáceres;37,4;30,3
+1993999;2026-11-08;Javi Rueda;92,9;4,7;78,3;19,8;Passe;Iago Aspas;77,5;18,3
+1993999;2026-11-08;Andrés Antañón;71,1;42,8;65,9;67,3;Passe;Javi Rueda;73,0;8,5
+1993999;2026-11-08;Iago Aspas;69,5;17,2;59,5;6,3;Passe;Sergio Carreira;62,7;21,3
+1993999;2026-11-08;Sergio Carreira;86,3;25,7;87,3;34,8;Passe;Hugo Álvarez;87,3;15,0
+1993999;2026-11-08;Iago Aspas;91,5;36,8;90,8;50,5;Passe;Sergio Carreira;86,3;25,7
+1993999;2026-11-08;Andrés Antañón;63,2;67,5;71,9;93,8;Passe;Ilaix Moriba;53,0;43,8
+1993999;2026-11-08;Hugo Álvarez;56,6;9,3;42,4;19,8;Passe;Ionut Radu;8,9;46,8
+1993999;2026-11-08;Marcos Alonso;7,0;96,5;32,8;94,2;Passe;;;
+1993999;2026-11-08;Hugo Burcio;37,0;38,0;34,8;25,0;Passe;Sebastián Cáceres;30,5;42,3
+1993999;2026-11-08;Sergio Carreira;80,1;16,0;61,7;20,7;Passe;Hugo Álvarez;97,9;15,2
+1993999;2026-11-08;Iago Aspas;60,2;34,5;66,4;93,0;Passe;Sergio Carreira;56,4;37,8

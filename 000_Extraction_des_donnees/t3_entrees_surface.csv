@@ -1,0 +1,166 @@
+﻿game_id;date;adversaire;temps_s;player;mode;depart_x;depart_y;arrivee_x;arrivee_y;receveur;couloir;suivie_tir
+1993899;2026-08-27;Osasuna;4485,0;Hugo Álvarez;Passe;83,7;87,3;93,4;70,8;Sergio Carreira;Couloir G;False
+1993899;2026-08-27;Osasuna;4988,0;Hugo Álvarez;Passe;79,4;93,4;92,1;71,7;Miguel Román;Couloir G;False
+1993899;2026-08-27;Osasuna;5477,0;Hugo Álvarez;Centre;76,3;91,3;86,2;50,7;Carl Starfelt;Couloir G;True
+1993916;2026-08-22;Valencia;1472,0;Hugo Álvarez;Passe;65,2;43,8;84,2;33,1;Jones El Abdellaoui;Axe;True
+1993916;2026-08-22;Valencia;1739,0;Sergio Carreira;Passe;79,8;39,3;85,9;46,4;Ferran Jutglà;Axe;False
+1993916;2026-08-22;Valencia;3304,0;Miguel Román;Passe;69,1;53,0;84,9;52,9;Ferran Jutglà;Axe;False
+1993916;2026-08-22;Valencia;5073,0;Iago Aspas;Passe;73,4;35,0;87,4;25,4;Javi Rueda;Demi-esp. D;False
+1993916;2026-08-22;Valencia;5300,0;Marcos Alonso;Passe;78,1;68,9;90,6;77,9;Williot Swedberg;Demi-esp. G;True
+1993918;2026-08-30;Athletic Club;2746,0;Williot Swedberg;Passe;79,9;71,5;84,5;28,2;Javi Rueda;Demi-esp. G;False
+1993918;2026-08-30;Athletic Club;3722,0;Javi Rueda;Passe;82,1;4,6;94,2;29,7;Iago Aspas;Couloir D;True
+1993918;2026-08-30;Athletic Club;4961,0;Iago Aspas;Passe;77,8;35,1;94,2;22,1;Ferran Jutglà;Demi-esp. D;False
+1993918;2026-08-30;Athletic Club;5190,0;Hugo Álvarez;Passe;62,6;92,1;87,3;66,4;Ferran Jutglà;Couloir G;False
+1993932;2026-10-25;Real Betis;22,0;Javi Rodríguez;Passe;74,1;8,8;86,5;45,3;Hugo González;Couloir D;False
+1993932;2026-10-25;Real Betis;554,0;Javi Galán;Centre;90,5;93,0;89,0;52,6;Hugo González;Couloir G;True
+1993932;2026-10-25;Real Betis;792,0;Hugo González;Centre;89,5;85,5;91,2;51,6;Yoel Lago;Couloir G;False
+1993932;2026-10-25;Real Betis;1356,0;Javi Galán;Passe;64,1;96,1;89,2;63,9;Pablo Durán;Couloir G;True
+1993932;2026-10-25;Real Betis;1367,0;Ilaix Moriba;Passe;72,7;57,0;91,2;24,4;Javi Rueda;Axe;False
+1993932;2026-10-25;Real Betis;1373,0;Javi Rodríguez;Passe;70,2;25,8;84,8;26,0;Hugo González;Demi-esp. D;True
+1993932;2026-10-25;Real Betis;3325,0;Hugo González;Passe;73,5;28,3;94,1;33,4;Javi Rueda;Demi-esp. D;False
+1993932;2026-10-25;Real Betis;4944,0;Javi Galán;Centre;86,7;94,2;84,8;41,2;Ferran Jutglà;Couloir G;False
+1993932;2026-10-25;Real Betis;5134,0;Williot Swedberg;Passe;59,2;40,6;84,1;22,9;Iago Aspas;Axe;True
+1993932;2026-10-25;Real Betis;5492,0;Sergio Carreira;Centre;89,4;5,4;86,8;40,6;Williot Swedberg;Couloir D;True
+1993935;2026-09-13;Malaga;1165,0;Miguel Román;Passe;71,6;30,4;85,3;45,8;Ferran Jutglà;Demi-esp. D;False
+1993935;2026-09-13;Malaga;1181,0;Sergio Carreira;Passe;86,9;89,4;88,1;72,9;Hugo Álvarez;Couloir G;False
+1993935;2026-09-13;Malaga;1381,0;Hugo González;Passe;73,2;41,2;90,2;25,6;Javi Rueda;Axe;False
+1993935;2026-09-13;Malaga;1524,0;Hugo González;Passe;71,1;30,9;95,5;26,0;Javi Rueda;Demi-esp. D;False
+1993935;2026-09-13;Malaga;1629,0;Sergio Carreira;Passe;74,1;96,7;91,5;75,3;Ilaix Moriba;Couloir G;False
+1993935;2026-09-13;Malaga;1715,0;Ilaix Moriba;Passe;68,9;59,9;85,6;72,7;Hugo Álvarez;Axe;True
+1993935;2026-09-13;Malaga;3357,0;Javi Rueda;Passe;81,2;5,4;83,9;24,4;Hugo González;Couloir D;True
+1993935;2026-09-13;Malaga;4193,0;Williot Swedberg;Passe;74,1;31,7;91,3;27,4;Javi Rueda;Demi-esp. D;False
+1993936;2026-09-07;Getafe;1523,0;Iago Aspas;Passe;69,4;20,4;97,6;25,3;Pablo Durán;Couloir D;False
+1993936;2026-09-07;Getafe;1567,0;Marcos Alonso;Passe;63,4;71,8;86,9;65,7;Pablo Durán;Demi-esp. G;False
+1993936;2026-09-07;Getafe;2761,0;Javi Galán;Centre;73,2;85,9;88,5;46,1;Iago Aspas;Couloir G;True
+1993936;2026-09-07;Getafe;2823,0;Javi Galán;Centre;87,0;86,9;88,7;53,0;;Couloir G;True
+1993936;2026-09-07;Getafe;3314,0;Javi Galán;Centre;67,7;92,4;93,2;27,2;Jones El Abdellaoui;Couloir G;False
+1993936;2026-09-07;Getafe;4186,0;Javi Rueda;Centre;96,8;11,9;92,1;49,6;Hugo González;Couloir D;True
+1993936;2026-09-07;Getafe;4375,0;Couhaib Driouech;Centre;94,6;83,4;91,8;47,2;Borja Iglesias;Couloir G;True
+1993936;2026-09-07;Getafe;5310,0;Sergio Carreira;Passe;63,9;63,4;88,6;34,6;Javi Rueda;Demi-esp. G;True
+1993936;2026-09-07;Getafe;5507,0;Marcos Alonso;Passe;70,4;73,2;91,4;73,0;Sergio Carreira;Demi-esp. G;False
+1993958;2026-11-21;Real Madrid;312,0;Javi Galán;Passe;78,6;69,9;92,0;69,1;Williot Swedberg;Demi-esp. G;True
+1993958;2026-11-21;Real Madrid;1908,0;Sergio Carreira;Passe;91,0;18,0;87,3;42,5;Williot Swedberg;Couloir D;True
+1993958;2026-11-21;Real Madrid;3815,0;Javi Galán;Passe;85,8;79,9;83,9;49,9;Ferran Jutglà;Couloir G;True
+1993958;2026-11-21;Real Madrid;5415,0;Marcos Alonso;Passe;67,8;71,1;85,0;59,7;Ferran Jutglà;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;360,0;Hugo Álvarez;Passe;77,3;31,3;91,5;24,1;Javi Rueda;Demi-esp. D;False
+1993970;2026-11-29;Villarreal;434,0;Marcos Alonso;Passe;68,0;79,1;93,1;75,3;Williot Swedberg;Couloir G;False
+1993970;2026-11-29;Villarreal;1495,0;Javi Galán;Passe;71,8;67,7;88,0;65,4;Ferran Jutglà;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;1529,0;Ferran Jutglà;Passe;78,4;52,2;84,6;48,4;Williot Swedberg;Axe;True
+1993970;2026-11-29;Villarreal;1753,0;Ilaix Moriba;Passe;90,3;16,4;86,9;22,9;Hugo Álvarez;Couloir D;True
+1993970;2026-11-29;Villarreal;2626,0;Ferran Jutglà;Passe;76,0;66,5;84,9;71,0;Hugo Álvarez;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;2911,0;Hugo Álvarez;Passe;78,9;13,6;87,7;26,6;Javi Rueda;Couloir D;False
+1993970;2026-11-29;Villarreal;4324,0;Marcos Alonso;Passe;71,8;67,2;89,4;67,5;Pablo Durán;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;4579,0;Javi Galán;Passe;76,8;81,5;83,5;68,0;Pablo Durán;Couloir G;False
+1993970;2026-11-29;Villarreal;4717,0;Hugo Álvarez;Passe;82,8;7,6;86,5;21,5;Pablo Durán;Couloir D;False
+1993987;2026-10-31;Rayo Vallecano;358,0;Hugo Álvarez;Passe;63,2;55,2;84,0;22,9;Javi Rueda;Axe;False
+1993987;2026-10-31;Rayo Vallecano;2983,0;Javi Rodríguez;Passe;64,4;30,0;90,9;24,6;Hugo Álvarez;Demi-esp. D;False
+1993987;2026-10-31;Rayo Vallecano;3369,0;Javi Rueda;Passe;71,4;7,6;95,3;25,5;Hugo Álvarez;Couloir D;False
+1993987;2026-10-31;Rayo Vallecano;3435,0;Javi Rodríguez;Passe;78,4;43,2;85,5;49,1;Ferran Jutglà;Axe;True
+1993987;2026-10-31;Rayo Vallecano;4201,0;Javi Rodríguez;Passe;72,3;39,7;87,7;27,4;Javi Rueda;Axe;False
+1993987;2026-10-31;Rayo Vallecano;5102,0;Iago Aspas;Passe;71,7;48,3;84,2;41,7;Pablo Durán;Axe;True
+1993987;2026-10-31;Rayo Vallecano;5303,0;Pablo Durán;Passe;80,0;27,1;89,7;24,0;Javi Rueda;Demi-esp. D;True
+1993987;2026-10-31;Rayo Vallecano;5479,0;Williot Swedberg;Passe;87,8;79,1;85,3;45,2;Javi Rueda;Couloir G;True
+1993987;2026-10-31;Rayo Vallecano;5533,0;Javi Rodríguez;Passe;55,3;21,7;86,8;24,6;;Demi-esp. D;False
+1993999;2026-11-08;Levante;56,0;Iago Aspas;Passe;88,4;15,7;90,3;30,2;Andrés Antañón;Couloir D;False
+1993999;2026-11-08;Levante;134,0;Javi Rueda;Passe;74,9;20,2;90,3;39,7;Pablo Durán;Couloir D;True
+1993999;2026-11-08;Levante;190,0;Marcos Alonso;Passe;68,6;69,8;87,9;67,5;Sergio Carreira;Demi-esp. G;True
+1993999;2026-11-08;Levante;1363,0;Marcos Alonso;Centre;76,2;77,3;86,9;28,7;Javi Rueda;Demi-esp. G;True
+1993999;2026-11-08;Levante;1532,0;Andrés Antañón;Passe;69,7;45,5;84,4;29,8;Javi Rueda;Axe;False
+1993999;2026-11-08;Levante;1834,0;Javi Rodríguez;Passe;78,4;21,0;91,4;30,0;Andrés Antañón;Couloir D;True
+1993999;2026-11-08;Levante;2287,0;Couhaib Driouech;Passe;72,2;81,2;86,6;71,5;Sergio Carreira;Couloir G;True
+1993999;2026-11-08;Levante;2814,0;Javi Rodríguez;Passe;73,0;24,5;91,1;48,2;;Demi-esp. D;True
+1993999;2026-11-08;Levante;3073,0;Javi Galán;Passe;75,8;90,2;90,3;76,0;Couhaib Driouech;Couloir G;False
+1993999;2026-11-08;Levante;3128,0;Andrés Antañón;Passe;82,6;20,3;83,7;32,3;Iago Aspas;Couloir D;False
+1993999;2026-11-08;Levante;3307,0;Hugo Álvarez;Passe;87,3;15,0;86,3;25,7;Sergio Carreira;Couloir D;False
+1993999;2026-11-08;Levante;3937,0;Hugo Álvarez;Passe;83,2;16,8;91,2;33,0;Iago Aspas;Couloir D;False
+1993999;2026-11-08;Levante;4378,0;Hugo Álvarez;Passe;82,1;16,3;92,6;24,5;Hugo Burcio;Couloir D;False
+1993999;2026-11-08;Levante;4790,0;Williot Swedberg;Passe;81,5;60,5;89,4;68,8;Javi Galán;Axe;True
+1993999;2026-11-08;Levante;5482,0;Williot Swedberg;Passe;75,9;43,6;92,3;37,1;Pablo Durán;Axe;True
+1994148;2026-09-03;Real Sociedad;2189,0;Javi Rueda;Passe;75,2;40,8;94,8;73,8;Williot Swedberg;Axe;False
+1994148;2026-09-03;Real Sociedad;2883,0;Ferran Jutglà;Passe;81,3;30,4;86,9;48,7;Andrés Antañón;Demi-esp. D;True
+1994148;2026-09-03;Real Sociedad;3031,0;Sergio Carreira;Passe;95,1;87,6;96,9;59,4;Ferran Jutglà;Couloir G;False
+1994148;2026-09-03;Real Sociedad;4040,0;Iago Aspas;Passe;68,0;20,7;91,6;31,0;Sergio Carreira;Couloir D;False
+1994148;2026-09-03;Real Sociedad;4340,0;Sergio Carreira;Passe;72,3;84,1;96,0;73,9;Pablo Durán;Couloir G;False
+1994148;2026-09-03;Real Sociedad;4790,0;Sergio Carreira;Passe;79,1;63,0;85,3;46,6;Iago Aspas;Axe;True
+1994151;2026-09-19;Racing Santander;1636,0;Williot Swedberg;Passe;81,3;60,1;86,3;47,0;Ferran Jutglà;Axe;False
+1994151;2026-09-19;Racing Santander;2464,0;Hugo González;Centre;94,2;9,6;96,1;38,8;Yoel Lago;Couloir D;True
+1994151;2026-09-19;Racing Santander;3204,0;Pablo Durán;Passe;89,6;17,7;97,6;31,0;Miguel Román;Couloir D;False
+1994151;2026-09-19;Racing Santander;4098,0;Javi Galán;Passe;83,6;83,8;93,2;69,7;Borja Iglesias;Couloir G;True
+1994151;2026-09-19;Racing Santander;4638,0;Hugo Álvarez;Centre;88,9;12,5;92,7;49,0;Pablo Durán;Couloir D;True
+1994151;2026-09-19;Racing Santander;5299,0;Hugo Burcio;Passe;80,1;45,6;89,6;25,8;Sergio Carreira;Axe;True
+1994151;2026-09-19;Racing Santander;5495,0;Hugo Álvarez;Passe;80,2;29,8;89,6;37,3;Pablo Durán;Demi-esp. D;True
+1994163;2026-10-11;Elche;969,0;Aleix Febas;Passe;75,7;69,4;89,8;72,0;Ferran Jutglà;Demi-esp. G;False
+1994163;2026-10-11;Elche;1621,0;Ilaix Moriba;Passe;77,7;33,3;85,8;27,6;Ferran Jutglà;Demi-esp. D;True
+1994163;2026-10-11;Elche;1775,0;Hugo Álvarez;Passe;81,9;94,2;89,9;78,5;Javi Galán;Couloir G;False
+1994163;2026-10-11;Elche;3497,0;Ilaix Moriba;Passe;79,2;16,0;94,6;25,6;Ferran Jutglà;Couloir D;False
+1994180;2026-10-18;Deportivo Alaves;1621,0;Sergio Carreira;Passe;81,7;29,2;94,8;21,6;Couhaib Driouech;Demi-esp. D;True
+1994180;2026-10-18;Deportivo Alaves;3170,0;Javi Rodríguez;Passe;70,0;35,5;86,8;51,0;Ferran Jutglà;Demi-esp. D;True
+1994180;2026-10-18;Deportivo Alaves;3891,0;Sergio Carreira;Passe;71,4;67,9;88,8;64,5;Aleix Febas;Demi-esp. G;False
+1993899;2026-08-27;Osasuna;551,0;Javi Rodríguez;Conduite;71,5;22,8;83,1;24,1;Pablo Durán;Demi-esp. D;False
+1993899;2026-08-27;Osasuna;3120,0;Pablo Durán;Conduite;0,0;0,0;90,3;29,2;;Couloir D;False
+1993899;2026-08-27;Osasuna;4589,0;Jones El Abdellaoui;Conduite;80,7;7,3;84,0;24,4;Sergio Carreira;Couloir D;False
+1993899;2026-08-27;Osasuna;4847,0;Jones El Abdellaoui;Conduite;82,5;5,8;92,1;21,4;;Couloir D;False
+1993916;2026-08-22;Valencia;2668,0;Hugo Álvarez;Conduite;84,4;85,5;86,0;77,5;;Couloir G;False
+1993916;2026-08-22;Valencia;3360,0;Sergio Carreira;Conduite;77,2;27,1;83,4;30,6;Hugo Álvarez;Demi-esp. D;False
+1993916;2026-08-22;Valencia;4191,0;Williot Swedberg;Conduite;80,5;82,1;89,2;70,0;;Couloir G;False
+1993916;2026-08-22;Valencia;4843,0;Williot Swedberg;Conduite;67,2;95,8;91,0;76,1;;Couloir G;False
+1993918;2026-08-30;Athletic Club;2166,0;Ferran Jutglà;Conduite;75,5;22,7;97,4;26,3;;Demi-esp. D;False
+1993918;2026-08-30;Athletic Club;3236,0;Williot Swedberg;Conduite;83,6;84,2;87,7;65,0;;Couloir G;False
+1993918;2026-08-30;Athletic Club;5520,0;Iago Aspas;Conduite;50,6;72,4;87,0;64,3;;Demi-esp. G;False
+1993932;2026-10-25;Real Betis;434,0;Hugo González;Conduite;84,9;20,2;92,6;30,9;;Couloir D;False
+1993932;2026-10-25;Real Betis;2617,0;Javi Rueda;Conduite;96,1;9,9;91,4;22,5;Hugo González;Couloir D;False
+1993932;2026-10-25;Real Betis;5425,0;Iago Aspas;Conduite;70,2;31,5;84,9;69,6;;Demi-esp. D;False
+1993932;2026-10-25;Real Betis;5617,0;Iago Aspas;Conduite;71,6;9,4;95,9;26,6;;Couloir D;False
+1993935;2026-09-13;Malaga;1380,0;Ferran Jutglà;Conduite;73,2;41,2;92,3;55,2;;Axe;False
+1993935;2026-09-13;Malaga;3412,0;Ferran Jutglà;Conduite;75,9;63,3;85,5;59,1;;Demi-esp. G;False
+1993935;2026-09-13;Malaga;3950,0;Ferran Jutglà;Conduite;81,7;47,6;86,4;46,4;;Axe;False
+1993935;2026-09-13;Malaga;5393,0;Hugo Burcio;Conduite;76,6;58,3;87,1;62,1;;Axe;False
+1993936;2026-09-07;Getafe;539,0;Pablo Durán;Conduite;73,5;38,7;85,9;47,2;;Axe;False
+1993936;2026-09-07;Getafe;2586,0;Hugo González;Conduite;78,7;68,1;99,1;70,3;;Demi-esp. G;False
+1993936;2026-09-07;Getafe;4757,0;Couhaib Driouech;Conduite;75,2;72,4;93,9;70,7;;Demi-esp. G;False
+1993936;2026-09-07;Getafe;4860,0;Borja Iglesias;Conduite;29,0;62,1;89,5;55,0;;Axe;False
+1993936;2026-09-07;Getafe;5055,0;Ferran Jutglà;Conduite;74,6;73,6;87,4;73,5;Couhaib Driouech;Demi-esp. G;False
+1993936;2026-09-07;Getafe;5057,0;Couhaib Driouech;Conduite;81,6;64,8;87,4;63,0;;Demi-esp. G;False
+1993936;2026-09-07;Getafe;5471,0;Couhaib Driouech;Conduite;82,5;95,7;89,3;76,3;;Couloir G;False
+1993958;2026-11-21;Real Madrid;1338,0;Williot Swedberg;Conduite;74,5;80,1;93,1;64,9;;Couloir G;False
+1993958;2026-11-21;Real Madrid;2066,0;Ilaix Moriba;Conduite;79,3;71,8;87,8;69,3;Williot Swedberg;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;390,0;Javi Galán;Conduite;70,3;93,6;83,8;78,3;;Couloir G;False
+1993970;2026-11-29;Villarreal;947,0;Andrés Antañón;Conduite;74,6;31,6;84,4;21,4;Hugo Álvarez;Demi-esp. D;False
+1993970;2026-11-29;Villarreal;2458,0;Javi Galán;Conduite;75,2;69,8;84,3;68,5;;Demi-esp. G;False
+1993970;2026-11-29;Villarreal;3078,0;Javi Rueda;Conduite;76,0;22,0;84,2;38,3;;Demi-esp. D;False
+1993970;2026-11-29;Villarreal;4196,0;Andrés Antañón;Conduite;70,4;13,9;88,8;24,2;Williot Swedberg;Couloir D;True
+1993970;2026-11-29;Villarreal;4581,0;Pablo Durán;Conduite;80,8;79,2;85,2;67,8;;Couloir G;False
+1993987;2026-10-31;Rayo Vallecano;1567,0;Javi Rueda;Conduite;88,0;14,7;94,0;25,0;Hugo Álvarez;Couloir D;True
+1993987;2026-10-31;Rayo Vallecano;2832,0;Javi Rueda;Conduite;77,4;13,3;94,7;26,2;;Couloir D;False
+1993987;2026-10-31;Rayo Vallecano;4945,0;Couhaib Driouech;Conduite;65,6;94,5;88,0;76,3;;Couloir G;False
+1993987;2026-10-31;Rayo Vallecano;5320,0;Sergio Carreira;Conduite;78,4;90,9;93,6;76,1;Iago Aspas;Couloir G;True
+1993999;2026-11-08;Levante;180,0;Javi Rueda;Conduite;86,6;14,7;97,2;43,6;;Couloir D;False
+1993999;2026-11-08;Levante;1500,0;Pablo Durán;Conduite;38,9;67,3;88,0;55,2;;Demi-esp. G;False
+1993999;2026-11-08;Levante;2160,0;Couhaib Driouech;Conduite;80,5;68,8;83,6;76,7;;Demi-esp. G;False
+1993999;2026-11-08;Levante;2996,0;Ilaix Moriba;Conduite;63,6;74,8;85,8;68,8;Iago Aspas;Demi-esp. G;False
+1993999;2026-11-08;Levante;3213,0;Hugo Álvarez;Conduite;84,3;11,3;97,0;26,3;Iago Aspas;Couloir D;True
+1993999;2026-11-08;Levante;3321,0;Javi Galán;Conduite;84,1;81,0;86,6;78,3;;Couloir G;False
+1993999;2026-11-08;Levante;3360,0;Couhaib Driouech;Conduite;84,6;97,2;86,3;56,6;;Couloir G;False
+1993999;2026-11-08;Levante;3458,0;Couhaib Driouech;Conduite;71,9;93,8;93,0;76,5;;Couloir G;False
+1993999;2026-11-08;Levante;3567,0;Hugo Álvarez;Conduite;81,4;24,8;89,8;33,8;;Demi-esp. D;False
+1993999;2026-11-08;Levante;4490,0;Couhaib Driouech;Conduite;89,2;14,2;97,8;21,8;;Couloir D;False
+1993999;2026-11-08;Levante;4680,0;Hugo González;Conduite;94,2;12,0;86,8;33,0;Hugo Álvarez;Couloir D;False
+1993999;2026-11-08;Levante;4733,0;Pablo Durán;Conduite;64,4;92,8;87,5;63,4;;Couloir G;True
+1994148;2026-09-03;Real Sociedad;2350,0;Williot Swedberg;Conduite;83,8;85,3;91,8;77,5;;Couloir G;True
+1994148;2026-09-03;Real Sociedad;4071,0;Pablo Durán;Conduite;71,1;97,3;94,2;74,4;;Couloir G;False
+1994148;2026-09-03;Real Sociedad;4226,0;Couhaib Driouech;Conduite;89,7;83,4;98,6;72,4;;Couloir G;False
+1994148;2026-09-03;Real Sociedad;4879,0;Couhaib Driouech;Conduite;77,3;86,7;90,2;76,2;;Couloir G;False
+1994148;2026-09-03;Real Sociedad;5166,0;Iago Aspas;Conduite;66,7;6,0;86,2;31,1;;Couloir D;False
+1994151;2026-09-19;Racing Santander;2136,0;Ferran Jutglà;Conduite;72,2;27,6;85,6;27,3;;Demi-esp. D;False
+1994151;2026-09-19;Racing Santander;2337,0;Hugo Álvarez;Conduite;71,4;82,6;83,8;54,8;;Couloir G;False
+1994151;2026-09-19;Racing Santander;4955,0;Álvaro Núñez;Conduite;88,4;19,9;93,5;29,1;;Couloir D;False
+1994151;2026-09-19;Racing Santander;5431,0;Pablo Durán;Conduite;81,8;78,5;88,1;72,6;;Demi-esp. G;False
+1994163;2026-10-11;Elche;3059,0;Aleix Febas;Conduite;87,1;84,5;91,4;76,4;Hugo Álvarez;Couloir G;False
+1994163;2026-10-11;Elche;5302,0;Couhaib Driouech;Conduite;78,2;65,2;86,4;57,7;;Demi-esp. G;False
+1994180;2026-10-18;Deportivo Alaves;3810,0;Hugo Álvarez;Conduite;74,6;34,3;88,9;40,3;;Demi-esp. D;False
+1994180;2026-10-18;Deportivo Alaves;3941,0;Couhaib Driouech;Conduite;78,6;91,0;89,0;75,8;;Couloir G;False
+1994180;2026-10-18;Deportivo Alaves;4126,0;Couhaib Driouech;Conduite;94,4;82,0;93,7;73,6;;Couloir G;False
+1994180;2026-10-18;Deportivo Alaves;4211,0;Javi Rodríguez;Conduite;80,8;37,6;95,0;38,1;;Axe;False
+1994180;2026-10-18;Deportivo Alaves;4495,0;Javi Rueda;Conduite;60,1;5,4;86,8;26,2;;Couloir D;False
+1994180;2026-10-18;Deportivo Alaves;4685,0;Andrés Antañón;Conduite;67,5;9,3;91,5;26,2;;Couloir D;False
+1994180;2026-10-18;Deportivo Alaves;5353,0;Javi Rueda;Conduite;78,6;20,7;85,9;31,9;;Couloir D;False

@@ -1,0 +1,53 @@
+﻿game_id;date;adversaire;lieu;periode;minute;score_avant;recup_x;recup_y;recuperateur;tir_x;tir_y;tireur;but;tir_temps_s;xg;delai_s;joueurs;perdu_par
+1993899;2026-08-27;Osasuna;Dom.;1re MT;20;Mène;47,9;36,3;Raúl García;45,9;34,8;Raúl García;False;1242,0;0,011981552551610595;1,0;Raúl García;Marcos Alonso
+1993899;2026-08-27;Osasuna;Dom.;1re MT;24;Mène;59,0;88,5;Abel Bretones;75,4;70,9;Abel Bretones;False;1478,0;0,024988606623592514;2,0;Abel Bretones;Javi Rueda
+1993899;2026-08-27;Osasuna;Dom.;1re MT;40;Mène;70,1;38,4;Raúl García;76,8;40,7;Raúl García;False;2460,0;0,03447333085068804;3,0;Raúl García;Yoel Lago
+1993916;2026-08-22;Valencia;Ext.;1re MT;44;Égalité;28,0;60,5;Guido Rodríguez;87,5;33,6;Filip Ugrinic;False;2692,0;0,11052912094792534;9,0;Guido Rodríguez|Javi Guerra|Filip Ugrinic;Miguel Román
+1993916;2026-08-22;Valencia;Ext.;2e MT;69;Égalité;55,9;60,3;Arnaut Danjuma;90,8;63,0;Arnaut Danjuma;False;4201,0;0,17914052996893715;5,0;Arnaut Danjuma;Williot Swedberg
+1993918;2026-08-30;Athletic Club;Dom.;1re MT;14;Égalité;70,9;28,3;Oihan Sancet;81,1;48,1;Oihan Sancet;False;858,0;0,05486329645186207;2,0;Oihan Sancet;Sergio Carreira
+1993918;2026-08-30;Athletic Club;Dom.;1re MT;19;Égalité;67,5;28,9;Beñat Gerenabarrena;87,8;63,4;Alex Berenguer;True;1178,0;0,08240653358757064;6,0;Beñat Gerenabarrena|Iñaki Williams|Alex Berenguer;Sergio Carreira
+1993918;2026-08-30;Athletic Club;Dom.;1re MT;21;Mené;78,5;82,8;Iñaki Williams;90,5;50,7;Robert Navarro;True;1281,0;0,20535100089037533;4,0;Iñaki Williams|Iñigo Ruiz de Galarreta|Robert Navarro;Aleix Febas
+1993918;2026-08-30;Athletic Club;Dom.;2e MT;61;Mené;42,9;95,1;Yuri Berchiche;83,6;63,8;Iñaki Williams;False;3685,0;0,054763928275923586;6,0;Yuri Berchiche|Iñaki Williams;Aleix Febas
+1993918;2026-08-30;Athletic Club;Dom.;2e MT;88;Mené;56,5;79,5;Alex Berenguer;80,9;74,4;Yuri Berchiche;False;5290,0;0,031068035962942726;8,0;Alex Berenguer|Yuri Berchiche;Miguel Román
+1993918;2026-08-30;Athletic Club;Dom.;2e MT;88;Mené;28,4;70,6;Yuri Berchiche;85,2;56,4;Nico Williams;False;5336,0;0,13127882752195044;9,0;Yuri Berchiche|Alex Berenguer|Gorka Guruzeta|Nico Williams;Iago Aspas
+1993932;2026-10-25;Real Betis;Dom.;1re MT;5;Égalité;34,3;47,3;Diego Llorente;49,0;50,9;Nelson Deossa;False;361,0;0,013814122650020445;3,0;Diego Llorente|Nelson Deossa;Javi Rodríguez
+1993932;2026-10-25;Real Betis;Dom.;1re MT;31;Égalité;92,2;91,4;Isco;86,5;29,7;Ángel Ortiz;False;1924,0;0,05170201343186836;6,0;Isco|Ángel Ortiz;Javi Rueda
+1993932;2026-10-25;Real Betis;Dom.;1re MT;36;Égalité;40,7;48,8;Marc Roca;77,8;31,0;Nelson Deossa;False;2212,0;0,030309758679189176;11,0;Marc Roca|Nelson Deossa|Antony;Hugo Álvarez
+1993932;2026-10-25;Real Betis;Dom.;2e MT;52;Égalité;42,6;46,8;Marc Roca;88,1;57,9;Nelson Deossa;False;3144,0;0,1767655931223142;10,0;Marc Roca|Isco|Abde Ezzalzouli|Nelson Deossa;Aleix Febas
+1993932;2026-10-25;Real Betis;Dom.;2e MT;81;Égalité;78,5;26,7;Álvaro Fidalgo;74,9;58,3;Pablo Fornals;False;4874,0;0,030248918135989573;5,0;Álvaro Fidalgo|Marc Roca|Pablo Fornals;Sergio Carreira
+1993932;2026-10-25;Real Betis;Dom.;2e MT;86;Égalité;42,9;51,5;Álvaro Fidalgo;80,6;46,0;Troy Parrott;False;5202,0;0,05137840789648478;11,0;Álvaro Fidalgo|Giovani Lo Celso|Valentín Gómez|Troy Parrott;Marcos Alonso
+1993935;2026-09-13;Malaga;Dom.;2e MT;47;Mène;56,2;36,9;Dani Lorenzo;81,7;32,5;Pablo Martínez;False;2857,0;0,04138639194950341;8,0;Dani Lorenzo|David Larrubia|Pablo Martínez;Marcos Alonso
+1993935;2026-09-13;Malaga;Dom.;2e MT;51;Mène;42,8;16,8;Rafita;87,1;46,2;Chupe;False;3094,0;0,06517565275071169;8,0;Rafita|David Larrubia|Pablo Martínez|Chupe;Ilaix Moriba
+1993936;2026-09-07;Getafe;Ext.;1re MT;32;Mené;79,7;72,3;Martín Satriano;82,5;66,3;Martín Satriano;False;1955,0;0,045792430079291714;2,0;Martín Satriano;Jones El Abdellaoui
+1993936;2026-09-07;Getafe;Ext.;1re MT;41;Mené;29,5;33,6;Andrés García;76,2;53,5;Mario Martín;False;2485,0;0,05777172246463314;12,0;Andrés García|Martín Satriano|Mario Martín;Javi Galán
+1993936;2026-09-07;Getafe;Ext.;2e MT;58;Égalité;66,1;48,5;Mario Martín;91,4;53,6;Enes Ünal;False;3544,0;0,22858718142823817;11,0;Mario Martín|Andrés García|Enes Ünal;Yoel Lago
+1993936;2026-09-07;Getafe;Ext.;2e MT;61;Égalité;52,5;75,3;Zaid Romero;86,0;65,1;Zaid Romero;False;3699,0;0,10423524316570797;7,0;Zaid Romero;Ilaix Moriba
+1993958;2026-11-21;Real Madrid;Ext.;2e MT;69;Égalité;55,3;60,5;Eduardo Camavinga;86,9;64,9;Kylian Mbappé;False;4162,0;0,07006714468758611;8,0;Eduardo Camavinga|Vinícius Júnior|Kylian Mbappé;Javi Galán
+1993958;2026-11-21;Real Madrid;Ext.;2e MT;88;Mené;73,1;36,7;Endrick;92,0;50,2;Endrick;False;5295,0;0,27840356576203773;8,0;Endrick|Vinícius Júnior;Javi Rodríguez
+1993970;2026-11-29;Villarreal;Dom.;2e MT;53;Égalité;70,5;43,9;Santi Comesaña;87,9;43,7;Georges Mikautadze;True;3194,0;0,11633791132824242;2,0;Santi Comesaña|Georges Mikautadze;Ferran Jutglà
+1993970;2026-11-29;Villarreal;Dom.;2e MT;59;Mené;63,5;71,4;Logan Costa;80,0;37,8;Tajon Buchanan;False;3591,0;0,04220228769179648;4,0;Logan Costa|Tajon Buchanan;Álvaro Núñez
+1993987;2026-10-31;Rayo Vallecano;Ext.;1re MT;13;Égalité;80,0;94,6;Álvaro García;91,4;73,4;Sergio Camello;False;822,0;0,0563958136530125;12,0;Álvaro García|Sergio Camello|Óscar Valentín|Unai López;Ilaix Moriba
+1993987;2026-10-31;Rayo Vallecano;Ext.;1re MT;35;Égalité;56,5;73,5;Álvaro García;80,6;47,0;Jorge de Frutos;True;2135,0;0,0849399056577544;4,0;Álvaro García|Sergio Camello|Jorge de Frutos;Ilaix Moriba
+1993987;2026-10-31;Rayo Vallecano;Ext.;2e MT;48;Mené;61,0;55,8;Mujaid Sadick;84,6;39,6;Jorge de Frutos;False;2891,0;0,06781207831190784;4,0;Mujaid Sadick|Jorge de Frutos;Yoel Lago
+1993987;2026-10-31;Rayo Vallecano;Ext.;2e MT;72;Mené;58,6;70,9;Unai López;72,3;46,6;Unai López;True;4371,0;0,04344602291929661;4,0;Unai López;Iago Aspas
+1993999;2026-11-08;Levante;Dom.;1re MT;12;Égalité;36,5;29,2;Jon Ander Olasagasti;74,5;27,1;Roger Brugué;False;760,0;0,022694007236507906;10,0;Jon Ander Olasagasti|Roger Brugué;Marcos Alonso
+1993999;2026-11-08;Levante;Dom.;1re MT;39;Égalité;77,1;42,7;Karl Etta Eyong;76,8;49,3;Dani Requena;False;2361,0;0,03694867995776132;2,0;Karl Etta Eyong|Dani Requena;Ilaix Moriba
+1993999;2026-11-08;Levante;Dom.;2e MT;65;Égalité;79,2;4,9;Jon Ander Olasagasti;90,8;49,9;Roger Brugué;False;3912,0;0,08370588929440224;9,0;Jon Ander Olasagasti|Víctor García|Oriol Rey|Roger Brugué;Javi Galán
+1993999;2026-11-08;Levante;Dom.;2e MT;78;Égalité;42,2;88,9;Dani Requena;84,9;66,6;Iván Romero;False;4696,0;0,08949678273277173;7,0;Dani Requena|Iván Romero;Sergio Carreira
+1993999;2026-11-08;Levante;Dom.;2e MT;86;Égalité;67,3;26,7;Oriol Rey;75,6;24,6;Jon Ander Olasagasti;False;5167,0;0,022664065885808157;7,0;Oriol Rey|Jon Ander Olasagasti;Javi Galán
+1994148;2026-09-03;Real Sociedad;Ext.;1re MT;16;Égalité;95,1;75,6;Mikel Oyarzabal;80,2;37,7;Beñat Turrientes;False;1022,0;0,04280222237799878;8,0;Mikel Oyarzabal|Jon Aramburu|Beñat Turrientes;Javi Rueda
+1994148;2026-09-03;Real Sociedad;Ext.;1re MT;20;Égalité;79,7;65,2;Orri Óskarsson;89,4;67,3;Mikel Oyarzabal;False;1246,0;0,12103151281905501;1,0;Orri Óskarsson|Mikel Oyarzabal;Andrés Antañón
+1994148;2026-09-03;Real Sociedad;Ext.;2e MT;75;Égalité;86,8;69,6;Gonçalo Guedes;76,8;56,8;Luka Sucic;False;4564,0;0,0355880835396666;10,0;Gonçalo Guedes|Luka Sucic|Beñat Turrientes;Álvaro Núñez
+1994148;2026-09-03;Real Sociedad;Ext.;2e MT;87;Égalité;65,2;36,2;Gonçalo Guedes;77,1;33,2;Gonçalo Guedes;False;5234,0;0,03054370567438593;4,0;Gonçalo Guedes;Marcos Alonso
+1994151;2026-09-19;Racing Santander;Dom.;2e MT;76;Mène;69,2;44,8;Pablo Ramón;70,9;36,2;Pablo Ramón;False;4601,0;0,02169595720729755;1,0;Pablo Ramón;Ilaix Moriba
+1994163;2026-10-11;Elche;Ext.;1re MT;9;Égalité;76,8;22,9;Rubén Sánchez;82,8;35,9;Rubén Sánchez;False;550,0;0,050582632780519034;1,0;Rubén Sánchez;Javi Galán
+1994163;2026-10-11;Elche;Ext.;1re MT;9;Égalité;62,8;22,4;Marc Aguado;85,9;48,3;Thomas Lemar;False;584,0;0,09690766305311627;7,0;Marc Aguado|Gonzalo Villar|Rubén Sánchez|Thomas Lemar;Hugo Álvarez
+1994163;2026-10-11;Elche;Ext.;2e MT;90;Égalité;76,2;64,0;Germán Valera;85,0;50,6;Martim Neto;False;5419,0;0,08645091457447435;2,0;Germán Valera|Martim Neto;Ilaix Moriba
+1994180;2026-10-18;Deportivo Alaves;Dom.;1re MT;32;Égalité;60,5;15,0;Antonio Blanco;92,6;51,1;Lucas Boyé;False;1935,0;0,13047742639618629;14,0;Antonio Blanco|Pablo Ibáñez|Carles Aleñá|Lucas Boyé;Ilaix Moriba
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;46;Égalité;72,2;71,4;Pablo Ibáñez;95,1;35,0;Toni Martínez;False;2785,0;0,13133326817021054;10,0;Pablo Ibáñez|Carles Aleñá|Abde Rebbach|Toni Martínez;Javi Rodríguez
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;49;Égalité;95,2;85,5;Lucas Boyé;89,3;75,0;Abde Rebbach;False;2998,0;0,04689770863577494;11,0;Lucas Boyé|Antonio Blanco|Pablo Ibáñez|Abde Rebbach;Sebastián Cáceres
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;54;Mène;60,0;34,9;Antonio Blanco;72,2;53,4;Nicolás Valentini;False;3295,0;0,025861091670655815;11,0;Antonio Blanco|Carles Aleñá|Lucas Boyé|Nicolás Valentini;Ferran Jutglà
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;72;Mène;80,3;32,7;Lucas Boyé;85,4;40,7;Lucas Boyé;False;4378,0;0,07667970732905276;1,0;Lucas Boyé;Yoel Lago
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;83;Mène;69,8;71,5;Lucas Boyé;77,1;58,3;Lucas Boyé;False;4993,0;0,03579370980590652;1,0;Lucas Boyé;Javi Rodríguez
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;84;Mène;60,1;35,8;Pablo Ibáñez;79,0;31,1;Pablo Ibáñez;False;5089,0;0,032865559420383265;4,0;Pablo Ibáñez;Iago Aspas
+1994180;2026-10-18;Deportivo Alaves;Dom.;2e MT;85;Mène;28,5;31,5;Nahuel Tenaglia;86,2;31,9;Hugo Novoa;True;5165,0;0,09224901568470685;8,0;Nahuel Tenaglia|Antonio Blanco|Mariano Díaz|Hugo Novoa;Sergio Carreira

@@ -1,0 +1,40 @@
+﻿game_id;date;adversaire;type;minute;systeme;etat_score
+1993899;2026-08-27;Osasuna;FormationSet;0;3-4-3;Égalité
+1993899;2026-08-27;Osasuna;FormationChange;51;3-4-3;Mène
+1993899;2026-08-27;Osasuna;FormationChange;64;4-2-3-1;Mené
+1993899;2026-08-27;Osasuna;FormationChange;78;4-2-3-1;Mené
+1993916;2026-08-22;Valencia;FormationSet;0;3-4-3;Égalité
+1993916;2026-08-22;Valencia;FormationChange;63;3-4-3;Égalité
+1993918;2026-08-30;Athletic Club;FormationSet;0;3-4-3;Égalité
+1993918;2026-08-30;Athletic Club;FormationChange;22;3-4-3;Mené
+1993918;2026-08-30;Athletic Club;FormationChange;45;3-4-3;Mené
+1993932;2026-10-25;Real Betis;FormationSet;0;3-4-3;Égalité
+1993932;2026-10-25;Real Betis;FormationChange;57;3-4-3;Égalité
+1993932;2026-10-25;Real Betis;FormationChange;67;3-4-3;Égalité
+1993935;2026-09-13;Malaga;FormationSet;0;3-4-3;Égalité
+1993935;2026-09-13;Malaga;FormationChange;74;3-4-3;Mène
+1993935;2026-09-13;Malaga;FormationChange;83;3-4-3;Égalité
+1993936;2026-09-07;Getafe;FormationSet;0;3-4-3;Égalité
+1993936;2026-09-07;Getafe;FormationChange;63;3-4-3;Égalité
+1993958;2026-11-21;Real Madrid;FormationSet;0;3-4-3;Égalité
+1993958;2026-11-21;Real Madrid;FormationChange;45;3-4-3;Mène
+1993958;2026-11-21;Real Madrid;FormationChange;66;3-4-3;Égalité
+1993958;2026-11-21;Real Madrid;FormationChange;76;3-4-3;Égalité
+1993970;2026-11-29;Villarreal;FormationSet;0;3-4-3;Égalité
+1993970;2026-11-29;Villarreal;FormationChange;66;3-4-3;Mené
+1993970;2026-11-29;Villarreal;FormationChange;81;3-4-3;Mené
+1993987;2026-10-31;Rayo Vallecano;FormationSet;0;3-4-3;Égalité
+1993987;2026-10-31;Rayo Vallecano;FormationChange;60;3-4-3;Mené
+1993999;2026-11-08;Levante;FormationSet;0;3-4-3;Égalité
+1993999;2026-11-08;Levante;FormationChange;45;3-4-3;Égalité
+1993999;2026-11-08;Levante;FormationChange;75;3-4-3;Égalité
+1994148;2026-09-03;Real Sociedad;FormationSet;0;3-4-3;Égalité
+1994148;2026-09-03;Real Sociedad;FormationChange;62;3-4-3;Égalité
+1994148;2026-09-03;Real Sociedad;FormationChange;68;3-4-3;Égalité
+1994148;2026-09-03;Real Sociedad;FormationChange;83;3-4-3;Égalité
+1994151;2026-09-19;Racing Santander;FormationSet;0;3-4-3;Égalité
+1994151;2026-09-19;Racing Santander;FormationChange;63;3-4-3;Mène
+1994163;2026-10-11;Elche;FormationSet;0;3-4-3;Égalité
+1994180;2026-10-18;Deportivo Alaves;FormationSet;0;3-4-3;Égalité
+1994180;2026-10-18;Deportivo Alaves;FormationChange;45;3-4-3;Égalité
+1994180;2026-10-18;Deportivo Alaves;FormationChange;69;3-4-3;Mène
