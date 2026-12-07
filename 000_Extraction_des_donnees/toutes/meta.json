@@ -1,0 +1,17 @@
+{
+  "equipe_analysee": "Celta Vigo",
+  "adversaire_du_match": "Marseille",
+  "date_du_match": "2026-12-10",
+  "ligue": "ESP-La Liga",
+  "saison": "2627",
+  "extrait_le": "2026-12-07T20:50:20",
+  "nb_matchs": 20,
+  "nb_equipes_comparees": 38,
+  "xg_source": "maison",
+  "hauteur_centre_renseignee": true,
+  "ligues_comparees": [
+    "ESP-La Liga",
+    "FRA-Ligue 1"
+  ],
+  "perimetre": "toutes"
+}

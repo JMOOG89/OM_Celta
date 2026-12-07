@@ -1,0 +1,47 @@
+﻿game_id;date;adversaire;lieu;periode;minute;score_avant;recup_x;recup_y;recuperateur;tir_x;tir_y;tireur;but;tir_temps_s;xg;delai_s;joueurs;perdu_par
+1993899;2026-08-27;Osasuna;Dom.;1re MT;13;Égalité;52,8;84,3;Williot Swedberg;77,2;53,6;Iago Aspas;True;794,0;0,03781021642773713;9,0;Williot Swedberg|Miguel Román|Iago Aspas;Lucas Torró
+1993899;2026-08-27;Osasuna;Dom.;2e MT;78;Mené;71,7;72,1;Jones El Abdellaoui;72,6;52,1;Jones El Abdellaoui;False;4690,0;0,02670196259394027;3,0;Jones El Abdellaoui;Rubén García
+1993916;2026-08-22;Valencia;Ext.;1re MT;24;Égalité;54,6;49,7;Hugo Álvarez;84,2;33,1;Jones El Abdellaoui;False;1474,0;0,08383288393618758;3,0;Hugo Álvarez|Jones El Abdellaoui;Pepelu
+1993932;2026-10-25;Real Betis;Dom.;1re MT;3;Égalité;73,2;54,7;Hugo Álvarez;70,9;44,6;Ilaix Moriba;False;198,0;0,023478682645727257;3,0;Hugo Álvarez|Ilaix Moriba;Ángel Ortiz
+1993932;2026-10-25;Real Betis;Dom.;1re MT;22;Égalité;38,7;75,4;Ilaix Moriba;92,3;65,8;Pablo Durán;False;1359,0;0,10334468382626799;7,0;Ilaix Moriba|Javi Galán|Pablo Durán;Antony
+1993932;2026-10-25;Real Betis;Dom.;2e MT;85;Égalité;53,4;40,6;Ferran Jutglà;92,4;31,7;Iago Aspas;False;5140,0;0,13610275629604998;11,0;Ilaix Moriba|Ferran Jutglà|Williot Swedberg|Iago Aspas;Marc Roca
+1993935;2026-09-13;Malaga;Dom.;1re MT;17;Égalité;34,7;9,1;Javi Rueda;80,4;49,8;Ferran Jutglà;False;1067,0;0,08419131135805187;7,0;Javi Rueda|Ferran Jutglà;Einar Galilea
+1993935;2026-09-13;Malaga;Dom.;1re MT;24;Égalité;69,9;54,9;Ilaix Moriba;91,1;65,0;Sergio Carreira;False;1452,0;0,100540049604357;5,0;Ilaix Moriba|Sergio Carreira;Pablo Martínez
+1993935;2026-09-13;Malaga;Dom.;1re MT;28;Égalité;43,6;62,6;Ilaix Moriba;83,4;32,9;Hugo González;False;1722,0;0,07837282218391403;11,0;Ilaix Moriba|Hugo Álvarez|Hugo González;Dani Lorenzo
+1993935;2026-09-13;Malaga;Dom.;1re MT;40;Égalité;62,1;38,3;Hugo González;82,5;51,7;Ferran Jutglà;True;2407,0;0,06377731927544575;5,0;Hugo González|Ferran Jutglà;Dani Lorenzo
+1993935;2026-09-13;Malaga;Dom.;2e MT;65;Mène;33,0;38,5;Yoel Lago;86,4;46,4;Ferran Jutglà;False;3950,0;0,10132323823712709;10,0;Yoel Lago|Miguel Román|Ilaix Moriba|Hugo Álvarez|Ferran Jutglà;Alfonso Herrero
+1993935;2026-09-13;Malaga;Dom.;2e MT;91;Égalité;65,8;34,7;Couhaib Driouech;81,5;28,6;Couhaib Driouech;False;5514,0;0,03571465072492128;4,0;Couhaib Driouech;Pablo Martínez
+1993958;2026-11-21;Real Madrid;Ext.;1re MT;6;Mène;78,9;69,1;Ilaix Moriba;82,2;53,8;Hugo Álvarez;False;409,0;0,060688701061614926;3,0;Ilaix Moriba|Javi Galán|Hugo Álvarez;Ibrahima Konaté
+1993958;2026-11-21;Real Madrid;Ext.;1re MT;22;Mène;33,0;93,3;Javi Galán;93,1;64,9;Williot Swedberg;False;1338,0;0,1855080998195813;7,0;Javi Galán|Williot Swedberg;Jude Bellingham
+1993970;2026-11-29;Villarreal;Dom.;1re MT;29;Mené;83,9;11,6;Ilaix Moriba;84,7;48,1;Ferran Jutglà;True;1756,0;0,08265195988007361;6,0;Ilaix Moriba|Hugo Álvarez|Williot Swedberg|Ferran Jutglà;Carlos Romero
+1993970;2026-11-29;Villarreal;Dom.;1re MT;40;Égalité;25,7;26,5;Javi Rueda;84,3;68,5;Javi Galán;False;2458,0;0,07921580246332882;11,0;Javi Rueda|Hugo Álvarez|Javi Galán;Georges Mikautadze
+1993970;2026-11-29;Villarreal;Dom.;2e MT;69;Mené;60,0;21,1;Hugo Álvarez;90,8;46,4;Williot Swedberg;False;4198,0;0,20432546529168563;14,0;Hugo Álvarez|Álvaro Núñez|Andrés Antañón|Williot Swedberg;Georges Mikautadze
+1993970;2026-11-29;Villarreal;Dom.;2e MT;72;Mené;87,4;63,3;Ilaix Moriba;81,5;68,5;Pablo Durán;False;4373,0;0,03945291925365673;2,0;Ilaix Moriba|Pablo Durán;Alex Freeman
+1993987;2026-10-31;Rayo Vallecano;Ext.;2e MT;46;Mené;22,7;76,6;Aleix Febas;86,5;58,7;Pablo Durán;False;2775,0;0,14218088002377022;9,0;Aleix Febas|Javi Galán|Pablo Durán;Pedro Díaz
+1993999;2026-11-08;Levante;Dom.;2e MT;91;Égalité;69,8;21,5;Hugo González;92,3;37,1;Pablo Durán;False;5484,0;0,13269902341603454;5,0;Hugo González|Hugo Burcio|Williot Swedberg|Pablo Durán;Oriol Rey
+1994017;2026-12-05;Barcelona;Ext.;2e MT;61;Mené;57,7;30,0;Ilaix Moriba;85,5;57,2;Pablo Durán;False;3702,0;0,08288495354841167;4,0;Ilaix Moriba|Williot Swedberg|Pablo Durán;Fermín López
+1994017;2026-12-05;Barcelona;Ext.;2e MT;73;Mené;63,9;26,4;Javi Rueda;72,5;31,7;Javi Rueda;False;4424,0;0,022252536122768524;3,0;Javi Rueda;Joan García
+1994148;2026-09-03;Real Sociedad;Ext.;2e MT;47;Égalité;40,3;31,6;Williot Swedberg;86,5;52,8;Andrés Antañón;False;2885,0;0,16477452963019795;9,0;Williot Swedberg|Ferran Jutglà|Andrés Antañón;Igor Zubeldia
+1994148;2026-09-03;Real Sociedad;Ext.;2e MT;85;Égalité;26,8;47,7;Pablo Durán;86,2;31,1;Iago Aspas;False;5166,0;0,088842244583281;11,0;Pablo Durán|Iago Aspas;Jon Aramburu
+1994151;2026-09-19;Racing Santander;Dom.;1re MT;42;Mène;61,4;25,2;Ilaix Moriba;81,3;48,2;Ilaix Moriba;True;2536,0;0,05603606831232736;4,0;Ilaix Moriba;André Almeida
+1994151;2026-09-19;Racing Santander;Dom.;2e MT;59;Mène;49,1;35,2;Ferran Jutglà;47,9;35,4;Ferran Jutglà;False;3584,0;0,012857864016959113;2,0;Ferran Jutglà;Iván Martín
+1994151;2026-09-19;Racing Santander;Dom.;2e MT;91;Mène;36,0;13,2;Borja Iglesias;89,6;37,3;Pablo Durán;True;5497,0;0,1631313790951294;12,0;Borja Iglesias|Hugo Burcio|Hugo Álvarez|Pablo Durán;Iñigo Vicente
+1994163;2026-10-11;Elche;Ext.;1re MT;31;Égalité;77,9;26,8;Javi Rueda;81,9;30,1;Javi Rueda;False;1902,0;0,038637884793452044;1,0;Javi Rueda;Germán Valera
+1994163;2026-10-11;Elche;Ext.;2e MT;74;Égalité;44,3;47,0;Couhaib Driouech;62,0;32,7;Couhaib Driouech;False;4497,0;0,02209846629711013;1,0;Couhaib Driouech;Javi Morcillo
+2029531;2026-10-22;Celtic;Ext.;1re MT;5;Égalité;73,2;29,4;Javi Rodríguez;85,7;59,5;Ferran Jutglà;False;372,0;0,07872586876633372;14,0;Javi Rodríguez|Ferran Jutglà|Hugo Álvarez|Iago Aspas|Hugo Burcio;Callum Osmand
+2029531;2026-10-22;Celtic;Ext.;1re MT;13;Égalité;37,6;11,7;Javi Rodríguez;82,2;55,8;Iago Aspas;False;849,0;0,05907243988135632;14,0;Javi Rodríguez|Hugo Álvarez|Aleix Febas|Iago Aspas|Sergio Carreira|Ferran Jutglà;Kieran Tierney
+2029531;2026-10-22;Celtic;Ext.;1re MT;43;Égalité;75,6;22,0;Iago Aspas;75,1;56,2;Ferran Jutglà;False;2594,0;0,031352130800942825;3,0;Iago Aspas|Ferran Jutglà;Liam Scales
+2029531;2026-10-22;Celtic;Ext.;2e MT;81;Mène;68,0;13,9;Hugo Álvarez;75,4;52,0;Williot Swedberg;False;4866,0;0,03288997223991759;4,0;Hugo Álvarez|Aleix Febas|Williot Swedberg;Benjamin Nygren
+2029531;2026-10-22;Celtic;Ext.;2e MT;87;Mène;73,1;71,8;Williot Swedberg;76,8;44,8;Andrés Antañón;False;5232,0;0,03614637260308597;3,0;Williot Swedberg|Andrés Antañón;Colby Donovan
+2029599;2026-09-16;Omonia Nicosia;Ext.;1re MT;33;Égalité;66,9;75,7;Couhaib Driouech;80,1;41,7;Miguel Román;False;2002,0;0,04617406601147495;13,0;Couhaib Driouech|Hugo Burcio|Álvaro Núñez|Miguel Román;Muamer Tankovic
+2029604;2026-10-15;Juventus;Dom.;1re MT;5;Égalité;88,6;12,4;Ferran Jutglà;91,2;43,6;Williot Swedberg;False;351,0;0,07196199233050725;3,0;Ferran Jutglà|Williot Swedberg;Kerim Alajbegovic
+2029604;2026-10-15;Juventus;Dom.;1re MT;42;Mène;36,4;10,9;Javi Rodríguez;91,0;30,6;Hugo Álvarez;False;2574,0;0,0723507983345574;10,0;Javi Rodríguez|Aleix Febas|Williot Swedberg|Hugo Álvarez;Federico Gatti
+2029604;2026-10-15;Juventus;Dom.;2e MT;77;Égalité;63,5;62,4;Hugo Álvarez;86,0;62,8;Sergio Carreira;False;4678,0;0,07114557730393324;10,0;Hugo Álvarez|Iago Aspas|Couhaib Driouech|Sergio Carreira;Teun Koopmeiners
+2029604;2026-10-15;Juventus;Dom.;2e MT;85;Égalité;76,2;36,6;Hugo Burcio;80,0;50,1;Hugo Burcio;False;5141,0;0,049355571847064884;6,0;Hugo Burcio|Álvaro Núñez;Douglas Luiz
+2029606;2026-11-05;Union St.Gilloise;Dom.;2e MT;56;Mené;56,0;32,4;Hugo Burcio;83,1;33,1;Pablo Durán;False;3367,0;0,04694110920512496;3,0;Hugo Burcio|Pablo Durán|Williot Swedberg;Kevin Rodríguez
+2029606;2026-11-05;Union St.Gilloise;Dom.;2e MT;91;Mené;20,9;26,6;Ilaix Moriba;78,2;40,7;Couhaib Driouech;False;5484,0;0,038549411715100776;15,0;Ilaix Moriba|Ferran Jutglà|Iago Aspas|Couhaib Driouech;Dylan Aquino
+2029607;2026-11-26;Bournemouth;Dom.;1re MT;27;Mène;32,4;76,2;Marcos Alonso;84,9;69,1;Couhaib Driouech;False;1664,0;0,04903775404593095;14,0;Marcos Alonso|Sergio Carreira|Couhaib Driouech;Michele Di Gregorio
+2029607;2026-11-26;Bournemouth;Dom.;1re MT;30;Mène;69,2;91,4;Couhaib Driouech;85,9;58,3;Iago Aspas;False;1852,0;0,0839874483891422;4,0;Couhaib Driouech|Iago Aspas;Alex Scott
+2029607;2026-11-26;Bournemouth;Dom.;2e MT;66;Égalité;65,7;45,9;Hugo Burcio;85,2;55,6;Couhaib Driouech;False;3969,0;0,08325432511636853;4,0;Hugo Burcio|Pablo Durán|Aleix Febas|Couhaib Driouech;James Hill
+2029607;2026-11-26;Bournemouth;Dom.;2e MT;71;Égalité;68,3;80,0;Marcos Alonso;79,0;47,7;Iago Aspas;False;4313,0;0,04463284559273815;7,0;Marcos Alonso|Sergio Carreira|Pablo Durán|Hugo Álvarez|Iago Aspas;Rayan
+2029607;2026-11-26;Bournemouth;Dom.;2e MT;75;Égalité;47,5;54,2;Iago Aspas;93,4;50,1;Williot Swedberg;False;4524,0;0,1666235573008786;10,0;Iago Aspas|Álvaro Núñez|Williot Swedberg;Rayan

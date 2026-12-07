@@ -1,11 +1,11 @@
 {
- "matchs": 249,
- "tirs": 6640,
- "buts": 646,
- "xg": 617.9,
- "corr_equipes": 0.9,
+ "matchs": 267,
+ "tirs": 7160,
+ "buts": 697,
+ "xg": 664.5,
+ "corr_equipes": 0.91,
  "ecart_equipe_buts": 3.0,
- "grosses_occasions_opta": 1140,
+ "grosses_occasions_opta": 1231,
  "taux_but_grosses": 35,
  "ligues": "ESP-La Liga + FRA-Ligue 1 2627"
 }

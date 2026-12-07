@@ -1,0 +1,19 @@
+﻿game_id;date;adversaire;cote;trajectoire;zone_chute;x;y;end_x;end_y;premier_ballon;premier_ballon_joueur
+2029531;2026-10-22;Celtic;Droit;Non renseigné;Côté de la surface (même côté);99,5;0,5;91,0;2,9;Indéterminé;
+2029531;2026-10-22;Celtic;Gauche;Rentrant;Point de penalty;99,5;99,5;93,3;49,0;Défense;Marcos Alonso
+2029599;2026-09-16;Omonia Nicosia;Gauche;Rentrant;Point de penalty;99,5;99,5;93,0;55,5;Défense;Marcos Alonso
+2029599;2026-09-16;Omonia Nicosia;Droit;Rentrant;Premier poteau;99,5;0,5;94,9;49,0;Défense;Ionut Radu
+2029599;2026-09-16;Omonia Nicosia;Droit;Rentrant;Point de penalty;99,5;0,5;92,9;59,5;Attaque;Senou Coulibaly
+2029604;2026-10-15;Juventus;Droit;Rentrant;Point de penalty;99,5;0,5;93,5;41,7;Défense;Javi Rueda
+2029604;2026-10-15;Juventus;Droit;Sortant;Point de penalty;99,5;0,5;92,5;42,1;Défense;Marcos Alonso
+2029604;2026-10-15;Juventus;Droit;Sortant;Point de penalty;99,5;0,5;91,9;37,7;Défense;Ferran Jutglà
+2029604;2026-10-15;Juventus;Gauche;Non renseigné;Côté de la surface (même côté);99,5;99,5;89,5;92,6;Indéterminé;
+2029604;2026-10-15;Juventus;Gauche;Rentrant;Premier poteau;99,5;99,5;96,2;50,2;Indéterminé;
+2029604;2026-10-15;Juventus;Droit;Rentrant;Point de penalty;99,5;0,5;93,4;47,4;Défense;Javi Rueda
+2029604;2026-10-15;Juventus;Gauche;Sortant;Point de penalty;99,5;99,5;90,5;52,0;Attaque;Bremer
+2029606;2026-11-05;Union St.Gilloise;Droit;Sortant;Point de penalty;99,5;0,5;89,5;56,3;Attaque;Massiré Sylla
+2029607;2026-11-26;Bournemouth;Gauche;Rentrant;Premier poteau;99,5;99,5;96,6;52,7;Indéterminé;
+2029607;2026-11-26;Bournemouth;Droit;Rentrant;Côté de la surface (même côté);99,5;0,5;97,7;30,1;Défense;Iago Aspas
+2029607;2026-11-26;Bournemouth;Droit;Rentrant;Premier poteau;99,5;0,5;98,1;40,3;Défense;Pablo Durán
+2029607;2026-11-26;Bournemouth;Gauche;Rentrant;Point de penalty;99,5;99,5;92,8;54,9;Défense;Javi Rodríguez
+2029607;2026-11-26;Bournemouth;Droit;Rentrant;Second poteau;99,5;0,5;95,0;53,7;Indéterminé;

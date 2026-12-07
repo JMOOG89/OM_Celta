@@ -1,0 +1,53 @@
+﻿game_id;date;player;x;y;end_x;end_y;type_passe;avant_derniere_joueur;avant_derniere_x;avant_derniere_y
+2029531;2026-10-22;Javi Rueda;75,5;6,9;69,2;17,4;Passe;Aleix Febas;68,7;25,0
+2029531;2026-10-22;Hugo Burcio;74,4;60,9;85,2;59,5;Passe;Iago Aspas;93,0;27,4
+2029531;2026-10-22;Iago Aspas;44,0;18,7;49,6;24,9;Passe;Javi Rueda;33,1;13,9
+2029531;2026-10-22;Ferran Jutglà;88,0;54,0;82,2;55,8;Passe;Sergio Carreira;91,1;79,5
+2029531;2026-10-22;Aleix Febas;71,8;40,5;71,4;59,7;Passe;Ferran Jutglà;79,2;35,4
+2029531;2026-10-22;Iago Aspas;74,0;49,0;86,3;27,0;Passe;Hugo Álvarez;70,7;71,8
+2029531;2026-10-22;Hugo Álvarez;58,1;66,0;47,3;71,4;Passe;Marcos Alonso;46,3;86,7
+2029531;2026-10-22;Javi Rueda;73,0;7,8;79,0;28,0;Passe;Javi Rodríguez;65,2;21,4
+2029531;2026-10-22;Marcos Alonso;66,6;72,7;80,3;12,1;Passe;Hugo Álvarez;91,9;85,9
+2029531;2026-10-22;Ferran Jutglà;76,0;47,5;71,3;47,5;Passe;Aleix Febas;71,1;34,8
+2029531;2026-10-22;Hugo Burcio;70,4;61,0;73,2;52,3;Passe;Marcos Alonso;73,0;77,1
+2029531;2026-10-22;Iago Aspas;74,9;24,4;73,8;47,2;Passe;;;
+2029531;2026-10-22;Ferran Jutglà;65,6;54,1;69,1;40,8;Passe;Hugo Burcio;52,9;65,7
+2029531;2026-10-22;Iago Aspas;99,5;0,5;90,9;50,2;Corner;;;
+2029531;2026-10-22;Sergio Carreira;92,0;75,8;95,5;58,9;Passe;Hugo Álvarez;76,1;72,4
+2029531;2026-10-22;Hugo Álvarez;84,4;62,8;80,9;48,7;Passe;Sergio Carreira;77,1;65,4
+2029531;2026-10-22;Hugo Álvarez;70,6;9,6;92,3;52,6;Coup franc;;;
+2029531;2026-10-22;Hugo Álvarez;73,2;77,4;77,1;51,6;Passe;Sergio Carreira;36,3;96,6
+2029531;2026-10-22;Aleix Febas;67,3;22,0;72,0;40,5;Passe;Hugo Álvarez;68,0;13,9
+2029531;2026-10-22;Williot Swedberg;73,1;71,8;76,3;46,9;Passe;;;
+2029599;2026-09-16;Sergio Carreira;48,5;64,3;41,7;44,8;Passe;Couhaib Driouech;61,5;100,0
+2029599;2026-09-16;Miguel Román;68,4;39,5;68,9;60,9;Passe;Hugo Burcio;75,6;25,6
+2029599;2026-09-16;Couhaib Driouech;46,8;87,3;45,4;71,5;Passe;Marcos Alonso;22,2;78,8
+2029599;2026-09-16;Marcos Alonso;66,0;71,1;82,8;83,2;Passe;Sergio Carreira;65,2;47,6
+2029599;2026-09-16;Javi Rodríguez;71,3;16,4;80,7;4,7;Passe;Carl Starfelt;58,6;31,8
+2029599;2026-09-16;Hugo Burcio;68,4;65,2;75,0;50,3;Passe;Marcos Alonso;65,0;78,8
+2029599;2026-09-16;Hugo Burcio;59,5;72,9;69,5;70,3;Passe;Carl Starfelt;45,6;51,8
+2029599;2026-09-16;Marcos Alonso;10,2;95,7;44,4;89,0;Passe;;;
+2029599;2026-09-16;Hugo Álvarez;67,4;67,5;86,6;80,3;Passe;Aleix Febas;65,8;43,6
+2029599;2026-09-16;Williot Swedberg;91,5;63,4;89,9;52,1;Passe;Sergio Carreira;91,7;81,1
+2029599;2026-09-16;Borja Iglesias;86,1;26,9;79,2;55,0;Passe;;;
+2029599;2026-09-16;Hugo González;99,7;0,5;93,4;41,9;Corner;;;
+2029599;2026-09-16;Javi Rodríguez;72,8;23,3;80,3;35,4;Passe;Carl Starfelt;54,8;60,7
+2029599;2026-09-16;Hugo González;99,5;99,5;92,0;63,7;Corner;;;
+2029599;2026-09-16;Hugo González;99,5;0,5;86,1;61,3;Corner;;;
+2029604;2026-10-15;Ionut Radu;3,8;48,7;67,9;29,8;Passe;;;
+2029604;2026-10-15;Javi Rueda;54,5;17,5;37,0;20,2;Passe;Hugo Álvarez;44,8;33,7
+2029604;2026-10-15;Ilaix Moriba;54,8;5,5;65,1;9,9;Passe;;;
+2029604;2026-10-15;Iago Aspas;50,2;49,9;26,0;49,5;Passe;;;
+2029606;2026-11-05;Aleix Febas;61,8;42,9;68,6;2,5;Passe;Hugo Burcio;61,7;65,4
+2029606;2026-11-05;Yoel Lago;43,3;46,8;44,7;26,4;Passe;Javi Rodríguez;55,2;28,3
+2029606;2026-11-05;Marcos Alonso;36,4;82,3;69,4;69,6;Coup franc;;;
+2029606;2026-11-05;Marcos Alonso;63,1;69,3;68,4;83,5;Passe;;;
+2029606;2026-11-05;Javi Rueda;31,1;12,3;20,6;26,1;Passe;;;
+2029606;2026-11-05;Yoel Lago;28,7;37,9;34,8;65,8;Passe;;;
+2029606;2026-11-05;Ferran Jutglà;69,6;64,9;76,5;29,2;Passe;Iago Aspas;63,9;86,1
+2029607;2026-11-26;Hugo Burcio;73,1;42,5;79,5;31,2;Passe;Iago Aspas;77,0;30,6
+2029607;2026-11-26;Hugo Álvarez;81,4;70,0;78,7;47,7;Passe;Pablo Durán;86,6;89,6
+2029607;2026-11-26;Iago Aspas;75,1;30,7;93,4;50,1;Passe;Álvaro Núñez;81,7;14,0
+2029607;2026-11-26;Álvaro Núñez;88,5;25,0;77,3;44,7;Passe;Ángel Arcos;91,7;83,8
+2029607;2026-11-26;Marcos Alonso;93,1;70,2;89,7;53,8;Passe;;;
+2029607;2026-11-26;Aleix Febas;81,1;49,2;91,7;58,3;Passe;;;

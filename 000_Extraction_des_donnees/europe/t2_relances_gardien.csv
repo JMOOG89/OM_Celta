@@ -1,0 +1,132 @@
+﻿game_id;date;player;x;y;end_x;end_y;longueur_m;type_relance;couloir_arrivee;tiers_arrivee;six_metres;receveur;outcome_type
+2029531;2026-10-22;Ionut Radu;25,1;30,9;70,1;8,2;49,70747022329742;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029531;2026-10-22;Ionut Radu;15,0;27,4;16,1;69,0;28,311569525549093;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;4,7;53,6;14,1;97,9;31,699720440407674;Courte;Couloir G;Tiers déf.;False;Sergio Carreira;Successful
+2029531;2026-10-22;Ionut Radu;5,0;50,2;5,4;73,3;15,713613970057935;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;4,8;50,2;4,2;70,6;13,88629842686667;Courte;Demi-esp. G;Tiers déf.;True;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;10,4;55,5;11,9;19,2;24,734196590954795;Courte;Couloir D;Tiers déf.;False;Sebastián Cáceres;Successful
+2029531;2026-10-22;Ionut Radu;14,4;56,5;24,5;83,4;21,14387119238102;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;10,8;38,5;23,1;62,0;20,546474758459176;Courte;Axe;Tiers déf.;False;Sebastián Cáceres;Successful
+2029531;2026-10-22;Ionut Radu;4,9;49,8;11,2;76,2;19,131976609853986;Courte;Demi-esp. G;Tiers déf.;False;;Successful
+2029531;2026-10-22;Ionut Radu;9,7;48,1;17,7;73,3;19,08409012764297;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;5,4;54,3;34,9;92,4;40,38161820680296;Longue;Couloir G;Tiers médian;False;Hugo Álvarez;Successful
+2029531;2026-10-22;Ionut Radu;9,5;54,3;18,8;82,3;21,398056570632765;Courte;Couloir G;Tiers déf.;False;;Successful
+2029531;2026-10-22;Ionut Radu;9,7;52,8;28,4;76,9;25,575374269011203;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;14,1;53,7;20,8;82,5;20,809235473702536;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;8,5;45,4;14,0;70,8;18,211880984675908;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;22,3;47,4;70,7;35,5;51,46020660665871;Longue;Demi-esp. D;Tiers off.;False;;Unsuccessful
+2029531;2026-10-22;Ionut Radu;8,4;48,1;61,9;33,4;57,05743282868587;Longue;Demi-esp. D;Tiers médian;False;;Unsuccessful
+2029531;2026-10-22;Ionut Radu;8,9;46,5;13,6;67,9;15,366031660776965;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;7,8;52,0;13,1;21,6;21,40796134619081;Courte;Demi-esp. D;Tiers déf.;False;Sebastián Cáceres;Successful
+2029531;2026-10-22;Ionut Radu;14,8;48,9;17,5;69,6;14,3586559607785;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;7,0;59,7;12,9;94,0;24,132695684485807;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;7,1;52,9;8,2;76,8;16,29299017982887;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;7,4;49,3;13,4;26,5;16,735113265227692;Courte;Demi-esp. D;Tiers déf.;False;Sebastián Cáceres;Successful
+2029531;2026-10-22;Ionut Radu;15,0;47,2;16,0;64,6;11,87849838994811;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;4,7;51,0;6,1;29,4;14,761376765058198;Courte;Demi-esp. D;Tiers déf.;True;Sebastián Cáceres;Successful
+2029531;2026-10-22;Ionut Radu;13,7;42,1;62,6;63,4;53,348807681146916;Longue;Demi-esp. G;Tiers médian;False;;Successful
+2029531;2026-10-22;Ionut Radu;9,3;42,9;13,0;67,9;17,43826897946009;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;14,4;50,7;38,5;33,3;27,934552958656777;Courte;Demi-esp. D;Tiers médian;False;Hugo Álvarez;Successful
+2029531;2026-10-22;Ionut Radu;5,0;50,8;88,8;27,9;89,35730123498583;Longue;Demi-esp. D;Tiers off.;True;;Unsuccessful
+2029531;2026-10-22;Ionut Radu;18,5;52,0;12,0;83,1;22,22202801276247;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029531;2026-10-22;Ionut Radu;17,5;44,5;72,5;100,0;68,9881881194165;Longue;Couloir G;Tiers off.;False;;Unsuccessful
+2029599;2026-09-16;Ionut Radu;26,8;36,9;62,0;6,2;42,44819166937504;Longue;Couloir D;Tiers médian;False;Pablo Durán;Successful
+2029599;2026-09-16;Ionut Radu;10,3;15,6;66,7;16,6;59,223903957777054;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029599;2026-09-16;Ionut Radu;8,9;50,1;10,5;42,4;5,49891771169564;Courte;Axe;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;7,1;48,0;10,6;38,9;7,197011115734087;Courte;Axe;Tiers déf.;False;Carl Starfelt;Successful
+2029599;2026-09-16;Ionut Radu;4,1;44,5;6,3;38,9;4,4538706761647235;Courte;Axe;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;2,5;51,8;65,4;35,0;67,02573983925879;Longue;Demi-esp. D;Tiers médian;True;Ferran Jutglà;Successful
+2029599;2026-09-16;Ionut Radu;7,8;47,8;6,4;81,5;22,963099877847508;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029599;2026-09-16;Ionut Radu;14,4;49,7;31,6;31,1;22,04848076398916;Courte;Demi-esp. D;Tiers déf.;False;Miguel Román;Successful
+2029599;2026-09-16;Ionut Radu;6,2;47,3;24,8;47,8;19,532959325202107;Courte;Axe;Tiers déf.;False;Miguel Román;Successful
+2029599;2026-09-16;Ionut Radu;7,5;53,9;10,8;79,4;17,682811569430925;Courte;Couloir G;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;5,3;71,7;32,6;72,0;28,665725893477735;Courte;Demi-esp. G;Tiers déf.;False;Hugo Burcio;Successful
+2029599;2026-09-16;Ionut Radu;15,4;42,5;27,1;42,0;12,289704024100825;Courte;Axe;Tiers déf.;False;Miguel Román;Successful
+2029599;2026-09-16;Ionut Radu;15,3;38,0;85,8;27,5;74,36854324914533;Longue;Demi-esp. D;Tiers off.;False;;Unsuccessful
+2029599;2026-09-16;Ionut Radu;10,2;50,1;28,1;70,1;23,19939708268299;Courte;Demi-esp. G;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;3,5;53,9;11,3;39,4;12,81778842078461;Courte;Axe;Tiers déf.;True;Carl Starfelt;Successful
+2029599;2026-09-16;Ionut Radu;11,5;46,4;14,0;73,1;18,344780211275353;Courte;Demi-esp. G;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;7,1;60,8;12,8;0,0;41,77495135843966;Longue;Couloir D;Tiers déf.;False;;Unsuccessful
+2029599;2026-09-16;Ionut Radu;11,8;43,2;26,3;24,0;20,05641446021696;Courte;Demi-esp. D;Tiers déf.;False;;Successful
+2029599;2026-09-16;Ionut Radu;39,0;71,7;68,7;77,6;31,442015981803717;Courte;Demi-esp. G;Tiers off.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;14,7;43,6;15,6;58,6;10,24368219928752;Courte;Axe;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;4,8;50,4;58,7;17,8;60,78169337061942;Longue;Couloir D;Tiers médian;True;Javi Rueda;Successful
+2029604;2026-10-15;Ionut Radu;5,2;46,9;8,6;24,9;15,380068270329623;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;22,9;19,6;77,3;18,9;57,12198329890166;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;7,2;56,1;6,0;27,3;19,62449122907394;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;4,8;49,5;68,6;70,0;68,42502246985381;Longue;Demi-esp. G;Tiers off.;False;Ferran Jutglà;Successful
+2029604;2026-10-15;Ionut Radu;8,3;48,4;80,1;16,3;78,48639171219429;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;12,3;41,4;61,5;20,4;53,59733202315204;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;13,7;48,1;24,4;45,0;11,43104933940887;Courte;Axe;Tiers déf.;False;Aleix Febas;Successful
+2029604;2026-10-15;Ionut Radu;12,3;28,5;79,5;28,6;70,5600327664323;Longue;Demi-esp. D;Tiers off.;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;4,6;49,0;69,5;48,4;68,14622138460797;Longue;Axe;Tiers off.;True;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;10,5;52,5;56,3;26,1;51,331495244148115;Longue;Demi-esp. D;Tiers médian;False;Javi Rueda;Successful
+2029604;2026-10-15;Ionut Radu;24,8;28,3;69,6;5,5;49,52913905974946;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;20,0;51,3;16,6;72,7;14,98351107050681;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;5,8;52,3;5,9;76,2;16,25233918548343;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;13,5;55,9;62,2;18,9;56,98959400627451;Longue;Couloir D;Tiers médian;False;Javi Rueda;Successful
+2029604;2026-10-15;Ionut Radu;6,6;48,6;9,7;25,3;16,174899103240183;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;25,4;46,5;88,4;12,6;70,05153248859015;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;3,8;48,7;67,9;29,8;68,52106923421438;Longue;Demi-esp. D;Tiers off.;True;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;11,4;37,9;14,1;65,1;18,71200793608211;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;8,3;50,7;13,1;26,1;17,470763692523576;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;17,7;51,7;23,0;25,2;18,85973554957757;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;8,8;48,0;52,7;9,6;52,97721745241062;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;5,9;51,7;9,5;21,1;21,148552290877976;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029604;2026-10-15;Ionut Radu;2,9;52,9;60,4;19,9;64,41035805675979;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;9,7;43,3;24,0;73,0;25,166021556853202;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;7,9;44,7;10,1;81,3;24,994972374459625;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029604;2026-10-15;Ionut Radu;5,0;43,9;60,2;17,7;60,63638722747258;Longue;Couloir D;Tiers médian;True;;Unsuccessful
+2029604;2026-10-15;Ionut Radu;11,1;54,0;14,3;28,3;17,796071926130214;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029606;2026-11-05;Ionut Radu;29,5;24,6;67,1;10,3;40,659889030837256;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;11,3;32,7;21,0;69,4;26,954334734880774;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029606;2026-11-05;Ionut Radu;4,4;47,2;69,6;17,4;71,39608739980083;Longue;Couloir D;Tiers off.;True;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;3,6;45,6;12,5;19,8;19,877649785626065;Courte;Couloir D;Tiers déf.;True;Javi Rodríguez;Successful
+2029606;2026-11-05;Ionut Radu;7,6;50,2;63,7;10,3;64,85325318748475;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;9,9;48,1;69,0;5,5;68,48334139774431;Longue;Couloir D;Tiers off.;False;Javi Rueda;Successful
+2029606;2026-11-05;Ionut Radu;31,1;57,9;39,8;64,9;10,300768175238193;Courte;Demi-esp. G;Tiers médian;False;Sergio Carreira;Successful
+2029606;2026-11-05;Ionut Radu;6,8;30,7;46,4;0,0;46,526377206913494;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;3,0;49,8;14,7;47,8;12,360049554916841;Courte;Axe;Tiers déf.;False;Aleix Febas;Successful
+2029606;2026-11-05;Ionut Radu;6,0;39,0;8,3;66,0;18,5181485305632;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029606;2026-11-05;Ionut Radu;6,8;53,1;13,0;88,6;25,00239388538625;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029606;2026-11-05;Ionut Radu;10,7;41,7;13,7;11,8;20,574564977175097;Courte;Couloir D;Tiers déf.;False;Yoel Lago;Successful
+2029606;2026-11-05;Ionut Radu;32,9;33,0;70,6;1,9;44,87995241753271;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;12,0;50,4;14,7;43,5;5,481978566174806;Courte;Axe;Tiers déf.;False;Yoel Lago;Successful
+2029606;2026-11-05;Ionut Radu;3,8;49,1;34,9;38,9;33,383485752689154;Longue;Axe;Tiers médian;True;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;3,6;44,8;68,2;20,2;69,86225650521175;Longue;Couloir D;Tiers off.;True;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;26,6;41,1;65,7;38,5;41,09305110356251;Longue;Axe;Tiers médian;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;14,5;49,6;15,5;15,9;22,940042632915926;Courte;Couloir D;Tiers déf.;False;Yoel Lago;Successful
+2029606;2026-11-05;Ionut Radu;6,4;35,1;60,0;33,3;56,29330844780754;Longue;Demi-esp. D;Tiers médian;False;;Unsuccessful
+2029606;2026-11-05;Ionut Radu;10,5;43,9;22,1;39,6;12,526059875315942;Courte;Axe;Tiers déf.;False;Yoel Lago;Successful
+2029606;2026-11-05;Ionut Radu;4,6;50,3;9,8;25,2;17,92005089278487;Courte;Demi-esp. D;Tiers déf.;True;Javi Rodríguez;Successful
+2029606;2026-11-05;Ionut Radu;7,9;55,6;12,1;21,9;23,3364769406181;Courte;Demi-esp. D;Tiers déf.;False;Javi Rodríguez;Successful
+2029606;2026-11-05;Ionut Radu;13,9;48,3;27,5;47,2;14,29957705668248;Courte;Axe;Tiers déf.;False;Yoel Lago;Successful
+2029606;2026-11-05;Ionut Radu;2,0;49,7;15,4;76,9;23,239339835718226;Courte;Demi-esp. G;Tiers déf.;False;;Successful
+2029606;2026-11-05;Ionut Radu;12,5;42,9;22,3;27,4;14,730095043820999;Courte;Demi-esp. D;Tiers déf.;False;Andrés Antañón;Successful
+2029607;2026-11-26;Ionut Radu;13,1;40,5;23,4;82,4;30,47553590997212;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;2,8;41,9;8,0;85,9;30,414108568228663;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;7,7;49,7;7,8;6,8;29,1721889648343;Courte;Couloir D;Tiers déf.;False;Yoel Lago;Successful
+2029607;2026-11-26;Ionut Radu;4,5;31,6;37,0;30,4;34,13475473765705;Longue;Demi-esp. D;Tiers médian;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;24,9;12,5;73,6;28,4;52,26554858604279;Longue;Demi-esp. D;Tiers off.;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;10,4;47,4;23,1;76,7;23,97473672431045;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;4,5;57,4;11,7;17,7;28,034578933880923;Courte;Couloir D;Tiers déf.;False;Javi Rodríguez;Successful
+2029607;2026-11-26;Ionut Radu;22,5;29,8;70,0;6,7;52,29012228901363;Longue;Couloir D;Tiers off.;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;8,1;54,4;14,1;84,8;21,61068217340674;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;3,1;48,9;26,6;39,5;25,489474082452155;Courte;Axe;Tiers déf.;False;Javi Rodríguez;Successful
+2029607;2026-11-26;Ionut Radu;7,5;27,5;20,3;33,7;14,085746554584887;Courte;Demi-esp. D;Tiers déf.;False;Hugo Burcio;Successful
+2029607;2026-11-26;Ionut Radu;6,0;34,0;24,0;37,3;19,032749039484546;Courte;Axe;Tiers déf.;False;Hugo Burcio;Successful
+2029607;2026-11-26;Ionut Radu;5,7;47,1;20,9;36,1;17,625890048448618;Courte;Demi-esp. D;Tiers déf.;False;Aleix Febas;Successful
+2029607;2026-11-26;Ionut Radu;11,8;53,0;20,1;86,9;24,644389402052553;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;3,7;36,1;54,0;11,9;55,31929284616715;Longue;Couloir D;Tiers médian;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;4,4;59,5;11,2;79,8;15,54123598688341;Courte;Couloir G;Tiers déf.;True;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;27,3;28,3;65,0;27,1;39,59340956522942;Longue;Demi-esp. D;Tiers médian;False;Javi Rueda;Successful
+2029607;2026-11-26;Ionut Radu;5,0;55,0;7,7;41,7;9,477930206537712;Courte;Axe;Tiers déf.;False;Yoel Lago;Successful
+2029607;2026-11-26;Ionut Radu;13,1;49,4;47,7;24,7;40,024673840020235;Longue;Demi-esp. D;Tiers médian;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;5,6;41,6;30,4;100,0;47,48815161700863;Longue;Couloir G;Tiers déf.;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;6,9;49,4;20,3;57,7;15,15980329687691;Courte;Axe;Tiers déf.;False;Hugo Burcio;Successful
+2029607;2026-11-26;Ionut Radu;5,8;49,8;23,0;72,6;23,802050667957158;Courte;Demi-esp. G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;8,3;66,0;24,4;84,1;20,910903591188973;Courte;Couloir G;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;30,6;38,1;67,1;69,3;43,80552797307663;Longue;Demi-esp. G;Tiers off.;False;;Unsuccessful
+2029607;2026-11-26;Ionut Radu;16,1;45,8;25,0;59,3;13,099672705835056;Courte;Axe;Tiers déf.;False;Marcos Alonso;Successful
+2029607;2026-11-26;Ionut Radu;4,4;47,4;14,1;69,4;18,09795085085602;Courte;Demi-esp. G;Tiers déf.;True;;Successful
+2029607;2026-11-26;Ionut Radu;11,9;43,4;28,4;74,3;27,23343109121581;Courte;Demi-esp. G;Tiers déf.;False;Sergio Carreira;Successful

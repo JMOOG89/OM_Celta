@@ -1,0 +1,17 @@
+﻿game_id;date;adversaire;lieu;periode;minute;score_avant;recup_x;recup_y;recuperateur;tir_x;tir_y;tireur;but;tir_temps_s;xg;delai_s;joueurs;perdu_par
+2029531;2026-10-22;Celtic;Ext.;1re MT;42;Égalité;76,5;60,5;Callum Osmand;75,4;62,0;Callum Osmand;False;2528,0;0,029820280480964537;1,0;Callum Osmand;Hugo Burcio
+2029531;2026-10-22;Celtic;Ext.;2e MT;45;Égalité;44,1;50,6;Mika Baur;86,4;55,7;Mika Baur;True;2767,0;0,0967112646830221;11,0;Mika Baur|Haissem Hassan;Sebastián Cáceres
+2029599;2026-09-16;Omonia Nicosia;Ext.;1re MT;8;Égalité;77,4;24,1;Ewandro;78,0;32,2;Ewandro;False;510,0;0,03166758849004035;3,0;Ewandro;Couhaib Driouech
+2029599;2026-09-16;Omonia Nicosia;Ext.;1re MT;29;Égalité;47,4;2,6;Jean-Kévin Duverne;74,1;64,2;Mateo Maric;False;1777,0;0,026341832644134883;14,0;Jean-Kévin Duverne|Panagiotis Andreou|Jure Balkovec|Mateo Maric;Miguel Román
+2029599;2026-09-16;Omonia Nicosia;Ext.;1re MT;30;Égalité;19,2;57,2;Mateo Maric;80,5;29,8;Jean-Kévin Duverne;False;1838,0;0,05783651687717883;15,0;Mateo Maric|Ewandro|Jean-Kévin Duverne;Ferran Jutglà
+2029599;2026-09-16;Omonia Nicosia;Ext.;2e MT;48;Égalité;81,6;13,7;Jean-Kévin Duverne;79,1;36,7;Loïs Diony;False;2926,0;0,03826979695375756;2,0;Jean-Kévin Duverne|Loïs Diony;Marcos Alonso
+2029599;2026-09-16;Omonia Nicosia;Ext.;2e MT;87;Égalité;70,5;90,6;Jure Balkovec;76,3;78,9;Jure Balkovec;True;5258,0;0,021416385244265323;2,0;Jure Balkovec;Hugo Álvarez
+2029604;2026-10-15;Juventus;Dom.;1re MT;31;Mène;71,4;56,2;Teun Koopmeiners;91,3;70,3;Kerim Alajbegovic;False;1864,0;0,0690741605834114;4,0;Teun Koopmeiners|Kerim Alajbegovic;Ferran Jutglà
+2029604;2026-10-15;Juventus;Dom.;1re MT;41;Mène;73,6;68,5;Nick Woltemade;89,3;68,5;Kerim Alajbegovic;False;2470,0;0,0690035898216802;4,0;Nick Woltemade|Kerim Alajbegovic;Ilaix Moriba
+2029604;2026-10-15;Juventus;Dom.;2e MT;45;Mène;54,3;25,6;Teun Koopmeiners;94,8;34,1;Nick Woltemade;False;2747,0;0,11822539498680282;12,0;Weston McKennie|Teun Koopmeiners|Pierre Kalulu|Federico Gatti|Francisco Conceição|Nick Woltemade;Ferran Jutglà
+2029604;2026-10-15;Juventus;Dom.;2e MT;52;Mène;73,8;15,1;Pierre Kalulu;89,0;68,7;Kerim Alajbegovic;False;3142,0;0,06677767079927345;5,0;Pierre Kalulu|Teun Koopmeiners|Nick Woltemade|Kerim Alajbegovic;Williot Swedberg
+2029606;2026-11-05;Union St.Gilloise;Dom.;2e MT;58;Mené;67,1;95,0;Besfort Zeneli;81,1;49,7;Louis Patris;False;3543,0;0,055111467677276156;8,0;Besfort Zeneli|Kamiel Van de Perre|Kevin Rodríguez|Louis Patris;Aleix Febas
+2029606;2026-11-05;Union St.Gilloise;Dom.;2e MT;69;Mené;63,5;11,8;Denzel De Roeve;73,6;50,9;Guilherme Smith;False;4199,0;0,028752787923351217;12,0;Denzel De Roeve|Dylan Aquino|Relebohile Mofokeng|Guilherme Smith;Hugo Burcio
+2029606;2026-11-05;Union St.Gilloise;Dom.;2e MT;75;Mené;16,4;69,1;Massiré Sylla;88,0;48,5;Relebohile Mofokeng;False;4525,0;0,07808528185923082;12,0;Massiré Sylla|Louis Patris|Dylan Aquino|Relebohile Mofokeng;Ilaix Moriba
+2029607;2026-11-26;Bournemouth;Dom.;1re MT;38;Mène;41,6;59,9;Alex Scott;94,0;43,0;Álvaro Rodríguez;False;2352,0;0,11847220299515891;13,0;Alex Scott|Justin Kluivert|Álvaro Rodríguez;Couhaib Driouech
+2029607;2026-11-26;Bournemouth;Dom.;2e MT;77;Égalité;29,9;92,6;Marcus Tavernier;88,3;37,4;Rayan;True;4642,0;0,14466655415407761;12,0;Marcus Tavernier|Adrien Truffert|Rayan;Iago Aspas

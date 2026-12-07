@@ -1,0 +1,31 @@
+﻿id;onglet;libelle;valeur;detail;cle;valeur_num;moyenne_ligue;rang;rang_num;nb_equipes;sens;statut;approx;source
+1.1;1;Forme sur 5 matchs;1 pts / 15;NDDDD · buts 0,8 pour, 2,0 contre;points_5;1,0;7,026315789473684;35e / 38;35,0;38;1;Point faible;False;WhoScored
+1.2;1;Écart buts − xG;-2,6 buts;positif = plus efficaces que leurs occasions;buts_moins_xg;-2,6208604226036556;0,9875575430067615;32e / 38;32,0;38;1;Point faible;False;xG estimé (modèle maison)
+1.3;1;Système de départ;3-4-3 · 95 %;2 systèmes utilisés · 2 changements en match;;;;;;0;0;;False;WhoScored
+2.1;2;Field tilt (territoire);54 %;possession estimée 51 %;field_tilt;53,822681204777425;49,83419897569993;12e / 38;12,0;38;1;Point fort;False;WhoScored
+2.2;2;Relances courtes du gardien;64 %;649 relances analysées;relances_courtes_pct;64,09861325115563;58,69706738590097;15e / 38;15,0;38;0;Style;False;WhoScored
+2.3;2;Passes progressives;35 / match;G 37 % · Axe 24 % · D 39 %;passes_prog_match;34,85;33,04503928089455;14e / 38;14,0;38;1;Dans la moyenne;False;WhoScored
+3.1;3;Couloir dominant;Couloir G · 23 %;moyenne de la ligue sur ce couloir : 27 %;pct_Couloir G;22,720422004521478;27,240012122510525;33e / 38;33,0;38;0;Style;False;WhoScored
+3.2;3;Entrées dans la surface;14 / match;31 % suivies d'un tir en moins de 10 s;entrees_surface_match;13,6;13,237695199537304;17e / 38;17,0;38;1;Dans la moyenne;True;WhoScored
+3.3;3;Centres;9 / match;19 % réussis;centres_match;9,35;12,057399508386352;34e / 38;34,0;38;0;Style;False;WhoScored
+4.1;4;xG hors penalty;0,99 / match;0,08 xG par tir;xg_match;0,9930430211301827;1,239140883671783;31e / 38;31,0;38;1;Point faible;False;xG estimé (modèle maison)
+4.2;4;Tirs dans la surface;59 %;12,1 tirs / match;pct_tirs_surface;59,33609958506224;64,13322218522396;33e / 38;33,0;38;1;Point faible;False;WhoScored
+4.3;4;Part des xG sur CPA;15 %;11 % des buts;pct_xg_cpa;14,675681240212041;19,123946634882163;33e / 38;33,0;38;0;Style;False;xG estimé (modèle maison)
+5.1;5;Contres jusqu'au tir;0,7 / match;1 but(s) en contre;contres_tir_match;0,65;1,1253277424330055;32e / 38;32,0;38;1;Point faible;False;WhoScored
+5.2;5;Récupération → tir ≤ 15 s;2,3 / match;;recup_tir_match;2,3;3,3856938018122227;35e / 38;35,0;38;1;Point faible;False;WhoScored
+5.3;5;Tirs concédés en contre;0,9 / match;4 but(s) encaissé(s);tirs_concedes_contre_match;0,9;1,1351648351648354;12e / 38;12,0;38;-1;Point fort;False;WhoScored
+6.1;6;PPDA (intensité du pressing);16,0;plus c'est bas, plus ils pressent;ppda;15,955032119914346;15,375527651799883;28e / 38;28,0;38;-1;Point faible;False;WhoScored
+6.2;6;Récupérations hautes;9,2 / match;dans les 40 derniers mètres;recup_hautes_match;9,2;9,71574730094467;24e / 38;24,0;38;1;Dans la moyenne;False;WhoScored
+6.3;6;Hauteur des actions défensives;44 m;depuis leur but;hauteur_def_m;44,43821243523316;43,175236600881476;11e / 38;11,0;38;0;Style;True;WhoScored
+7.1;7;xG concédés hors penalty;1,14 / match;13,5 tirs concédés / match;xg_concede_match;1,1350495752648118;1,2521815574806463;10e / 38;10,0;38;-1;Point fort;False;xG estimé (modèle maison)
+7.2;7;Zone la plus touchée;Axe de la surface · 38 %;des tirs concédés;;;;;;0;0;;False;WhoScored
+7.3;7;Côté faible;Leur côté gauche · 50 %;des xG concédés venant des côtés (départ de l'action);;;;;;0;0;;False;WhoScored + xG estimé (modèle maison)
+8.1;8;xG sur CPA;0,15 / match;11 % de leurs buts;xg_cpa_match;0,15131258723051771;0,261784270335896;35e / 38;35,0;38;1;Point faible;False;xG estimé (modèle maison)
+8.2;8;Corners;4,1 / match;59 % sortants (déduit du pied);corners_match;4,1;4,8224383073067285;28e / 38;28,0;38;0;Style;False;WhoScored
+8.3;8;Tireur principal;Hugo González;27 % des corners;;;;;;0;0;;False;WhoScored
+9.1;9;xG concédés sur CPA;0,18 / match;12 % des buts encaissés;xg_cpa_concede_match;0,178094097089445;0,26637794170277856;7e / 38;7,0;38;-1;Point fort;False;xG estimé (modèle maison)
+9.2;9;Zone visée par les adversaires;Point de penalty · 36 %;des corners subis;;;;;;0;0;;False;WhoScored
+9.3;9;Premier ballon gagné (corners subis);68 %;;premier_ballon_pct;67,74193548387096;69,85965997324232;24e / 38;24,0;38;1;Dans la moyenne;True;WhoScored
+10.1;10;Menace n° 1;Carl Starfelt;0,8 grosses occ. / 90 · 1,4 passes → tir / 90 · 1 but(s);;;;;;0;0;;False;WhoScored (Opta)
+10.2;10;Créateur;Marcos Alonso;90 ballons / 90 · 390 m gagnés / 90;;;;;;0;0;;False;WhoScored
+10.3;10;Maillon faible;Ferran Jutglà;7,1 pertes · 0,5 dribbles subis · 2,0 duels aériens perdus / 90;;;;;;0;0;;False;WhoScored

@@ -1,0 +1,80 @@
+{
+ "HighLeft": {
+  "cadres": 147,
+  "pct_arrets": 61.9
+ },
+ "HighCentre": {
+  "cadres": 245,
+  "pct_arrets": 80.0
+ },
+ "HighRight": {
+  "cadres": 133,
+  "pct_arrets": 54.1
+ },
+ "LowLeft": {
+  "cadres": 560,
+  "pct_arrets": 62.0
+ },
+ "LowCentre": {
+  "cadres": 786,
+  "pct_arrets": 83.2
+ },
+ "LowRight": {
+  "cadres": 501,
+  "pct_arrets": 62.9
+ },
+ "total": {
+  "cadres": 2372,
+  "pct_arrets": 70.6
+ },
+ "zone_tir": {
+  "Axe de la surface": {
+   "cadres": 901,
+   "pct_arrets": 60.5
+  },
+  "Entrée de surface": {
+   "cadres": 663,
+   "pct_arrets": 83.7
+  },
+  "Loin / excentré": {
+   "cadres": 43,
+   "pct_arrets": 97.7
+  },
+  "Surface côté D": {
+   "cadres": 246,
+   "pct_arrets": 80.5
+  },
+  "Surface côté G": {
+   "cadres": 266,
+   "pct_arrets": 86.1
+  },
+  "Surface de but": {
+   "cadres": 253,
+   "pct_arrets": 41.9
+  }
+ },
+ "corps": {
+  "Pied": {
+   "cadres": 2040,
+   "pct_arrets": 70.8
+  },
+  "Tête": {
+   "cadres": 332,
+   "pct_arrets": 69.3
+  }
+ },
+ "situation": {
+  "Contre-attaque": {
+   "cadres": 266,
+   "pct_arrets": 67.3
+  },
+  "Coup de pied arrêté": {
+   "cadres": 443,
+   "pct_arrets": 74.0
+  },
+  "Jeu placé": {
+   "cadres": 1663,
+   "pct_arrets": 70.2
+  }
+ }
+}

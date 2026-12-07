@@ -1,0 +1,15 @@
+﻿game_id;date;adversaire;type;minute;systeme;etat_score
+2029531;2026-10-22;Celtic;FormationSet;0;3-4-3;Égalité
+2029531;2026-10-22;Celtic;FormationChange;63;3-4-3;Mené
+2029531;2026-10-22;Celtic;FormationChange;84;3-4-3;Mène
+2029599;2026-09-16;Omonia Nicosia;FormationSet;0;3-4-1-2;Égalité
+2029599;2026-09-16;Omonia Nicosia;FormationChange;55;3-4-1-2;Égalité
+2029599;2026-09-16;Omonia Nicosia;FormationChange;77;3-4-1-2;Égalité
+2029604;2026-10-15;Juventus;FormationSet;0;3-4-3;Égalité
+2029606;2026-11-05;Union St.Gilloise;FormationSet;0;3-4-3;Égalité
+2029606;2026-11-05;Union St.Gilloise;FormationChange;59;3-4-3;Mené
+2029606;2026-11-05;Union St.Gilloise;FormationChange;80;3-4-3;Mené
+2029607;2026-11-26;Bournemouth;FormationSet;0;3-4-3;Égalité
+2029607;2026-11-26;Bournemouth;FormationChange;66;3-4-3;Égalité
+2029607;2026-11-26;Bournemouth;FormationChange;73;3-4-3;Égalité
+2029607;2026-11-26;Bournemouth;FormationChange;80;3-4-2-1;Mené

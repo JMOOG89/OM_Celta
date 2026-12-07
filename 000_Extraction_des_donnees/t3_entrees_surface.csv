@@ -76,6 +76,11 @@
 1993999;2026-11-08;Levante;4378,0;Hugo Álvarez;Passe;82,1;16,3;92,6;24,5;Hugo Burcio;Couloir D;False
 1993999;2026-11-08;Levante;4790,0;Williot Swedberg;Passe;81,5;60,5;89,4;68,8;Javi Galán;Axe;True
 1993999;2026-11-08;Levante;5482,0;Williot Swedberg;Passe;75,9;43,6;92,3;37,1;Pablo Durán;Axe;True
+1994017;2026-12-05;Barcelona;1515,0;Couhaib Driouech;Passe;66,0;90,7;92,2;78,1;Andrés Antañón;Couloir G;False
+1994017;2026-12-05;Barcelona;2184,0;Sergio Carreira;Passe;81,9;74,5;92,7;65,0;Ilaix Moriba;Demi-esp. G;True
+1994017;2026-12-05;Barcelona;3920,0;Pablo Durán;Passe;71,5;30,6;91,3;27,1;Javi Rueda;Demi-esp. D;False
+1994017;2026-12-05;Barcelona;4396,0;Javi Rueda;Passe;87,8;16,4;83,8;25,2;Hugo Álvarez;Couloir D;False
+1994017;2026-12-05;Barcelona;5424,0;Iago Aspas;Passe;80,1;72,9;96,0;75,0;Javi Galán;Demi-esp. G;False
 1994148;2026-09-03;Real Sociedad;2189,0;Javi Rueda;Passe;75,2;40,8;94,8;73,8;Williot Swedberg;Axe;False
 1994148;2026-09-03;Real Sociedad;2883,0;Ferran Jutglà;Passe;81,3;30,4;86,9;48,7;Andrés Antañón;Demi-esp. D;True
 1994148;2026-09-03;Real Sociedad;3031,0;Sergio Carreira;Passe;95,1;87,6;96,9;59,4;Ferran Jutglà;Couloir G;False
@@ -146,6 +151,11 @@
 1993999;2026-11-08;Levante;4490,0;Couhaib Driouech;Conduite;89,2;14,2;97,8;21,8;;Couloir D;False
 1993999;2026-11-08;Levante;4680,0;Hugo González;Conduite;94,2;12,0;86,8;33,0;Hugo Álvarez;Couloir D;False
 1993999;2026-11-08;Levante;4733,0;Pablo Durán;Conduite;64,4;92,8;87,5;63,4;;Couloir G;True
+1994017;2026-12-05;Barcelona;1142,0;Sergio Carreira;Conduite;73,7;56,8;86,2;78,3;Marcos Alonso;Axe;False
+1994017;2026-12-05;Barcelona;1418,0;Javi Rueda;Conduite;68,1;11,1;90,8;32,7;;Couloir D;False
+1994017;2026-12-05;Barcelona;3702,0;Pablo Durán;Conduite;80,8;56,1;85,5;57,2;;Axe;False
+1994017;2026-12-05;Barcelona;4360,0;Ilaix Moriba;Conduite;75,2;78,1;94,9;72,9;;Demi-esp. G;False
+1994017;2026-12-05;Barcelona;5307,0;Javi Rueda;Conduite;73,2;23,3;93,9;36,6;;Demi-esp. D;True
 1994148;2026-09-03;Real Sociedad;2350,0;Williot Swedberg;Conduite;83,8;85,3;91,8;77,5;;Couloir G;True
 1994148;2026-09-03;Real Sociedad;4071,0;Pablo Durán;Conduite;71,1;97,3;94,2;74,4;;Couloir G;False
 1994148;2026-09-03;Real Sociedad;4226,0;Couhaib Driouech;Conduite;89,7;83,4;98,6;72,4;;Couloir G;False

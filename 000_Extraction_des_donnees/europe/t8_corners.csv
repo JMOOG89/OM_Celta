@@ -1,0 +1,37 @@
+﻿game_id;date;player;cote;trajectoire;zone_chute;pied;x;y;end_x;end_y;premier_ballon;premier_ballon_joueur
+2029531;2026-10-22;Iago Aspas;Gauche;Sortant;Côté de la surface (même côté);Gauche;99,5;99,5;91,3;64,3;Défense;Callum McGregor
+2029531;2026-10-22;Iago Aspas;Droit;Rentrant;Premier poteau;Gauche;99,5;0,5;95,9;44,5;Défense;Sam Johnstone
+2029531;2026-10-22;Iago Aspas;Droit;Rentrant;Point de penalty;Gauche;99,5;0,5;90,9;50,2;Attaque;Ferran Jutglà
+2029531;2026-10-22;Hugo Álvarez;Droit;Sortant;Premier poteau;Droit;99,4;0,7;94,9;46,0;Défense;Liam Scales
+2029531;2026-10-22;Hugo Álvarez;Gauche;Rentrant;Premier poteau;Droit;99,5;99,5;95,4;60,0;Défense;Callum McGregor
+2029531;2026-10-22;Javi Galán;Droit;Rentrant;Point de penalty;Gauche;99,5;0,5;93,1;59,1;Défense;Dane Murray
+2029599;2026-09-16;Miguel Román;Gauche;Rentrant;Point de penalty;Droit;99,5;99,5;90,5;58,9;Défense;Jaden Montnor
+2029599;2026-09-16;Miguel Román;Gauche;Rentrant;Point de penalty;Droit;99,6;99,4;94,0;46,4;Défense;Fabiano Ribeiro de Freitas
+2029599;2026-09-16;Miguel Román;Gauche;Rentrant;Point de penalty;Droit;99,5;99,5;92,3;49,7;Indéterminé;
+2029599;2026-09-16;Miguel Román;Droit;Sortant;Point de penalty;Droit;99,5;0,5;93,1;37,3;Défense;Jaden Montnor
+2029599;2026-09-16;Hugo González;Droit;Sortant;Point de penalty;Droit;99,5;0,5;91,1;52,2;Défense;Loïs Diony
+2029599;2026-09-16;Hugo González;Gauche;Rentrant;Point de penalty;Droit;99,5;99,5;93,8;56,6;Défense;Loïs Diony
+2029599;2026-09-16;Hugo González;Gauche;Rentrant;Point de penalty;Droit;99,5;99,5;87,0;39,4;Attaque;Borja Iglesias
+2029599;2026-09-16;Hugo González;Gauche;Rentrant;Second poteau;Droit;99,7;99,7;94,5;41,5;Indéterminé;
+2029599;2026-09-16;Hugo González;Droit;Sortant;Point de penalty;Droit;99,7;0,5;93,4;41,9;Attaque;Marcos Alonso
+2029599;2026-09-16;Hugo González;Gauche;Rentrant;Côté de la surface (même côté);Droit;99,5;99,5;92,0;63,7;Attaque;Marcos Alonso
+2029599;2026-09-16;Hugo González;Droit;Sortant;Point de penalty;Droit;99,5;0,5;86,1;61,3;Attaque;Miguel Román
+2029604;2026-10-15;Hugo Álvarez;Droit;Sortant;Point de penalty;Droit;99,5;0,5;90,5;55,9;Attaque;Javi Rodríguez
+2029604;2026-10-15;Hugo González;Droit;Sortant;Point de penalty;Droit;99,6;0,3;90,2;47,7;Défense;Bremer
+2029606;2026-11-05;Hugo Álvarez;Droit;Sortant;Point de penalty;Droit;99,5;0,5;89,0;51,6;Défense;Kevin Rodríguez
+2029606;2026-11-05;Hugo Álvarez;Gauche;Non renseigné;Côté de la surface (même côté);;99,7;99,6;96,0;83,5;Défense;Louis Patris
+2029606;2026-11-05;Hugo Álvarez;Droit;Sortant;Point de penalty;Droit;99,5;0,7;88,6;49,5;Défense;Nikki Havenaar
+2029606;2026-11-05;Iago Aspas;Droit;Rentrant;Point de penalty;Gauche;99,6;0,7;93,4;52,0;Défense;Besfort Zeneli
+2029606;2026-11-05;Iago Aspas;Droit;Rentrant;Point de penalty;Gauche;99,5;0,5;88,7;43,9;Défense;Nohim Chibani
+2029606;2026-11-05;Iago Aspas;Droit;Rentrant;Second poteau;Gauche;99,5;0,5;94,2;55,5;Défense;Massiré Sylla
+2029606;2026-11-05;Iago Aspas;Droit;Non renseigné;Côté de la surface (même côté);;99,4;0,7;85,2;20,3;Indéterminé;
+2029606;2026-11-05;Iago Aspas;Gauche;Sortant;Point de penalty;Gauche;99,5;99,5;86,0;52,9;Défense;Ilan Hurtevent
+2029606;2026-11-05;Ferran Jutglà;Gauche;Non renseigné;Côté de la surface (même côté);;99,6;99,4;94,6;75,4;Défense;Ross Sykes
+2029606;2026-11-05;Iago Aspas;Gauche;Non renseigné;Retrait / entrée de surface;;99,5;99,5;79,4;81,0;Défense;Besfort Zeneli
+2029606;2026-11-05;Iago Aspas;Gauche;Sortant;Point de penalty;Gauche;99,5;99,5;88,8;55,5;Attaque;Ferran Jutglà
+2029607;2026-11-26;Iago Aspas;Gauche;Sortant;Point de penalty;Gauche;99,5;99,5;92,1;53,5;Défense;James Hill
+2029607;2026-11-26;Iago Aspas;Gauche;Non renseigné;Côté de la surface (même côté);;99,5;99,5;94,1;82,4;Indéterminé;
+2029607;2026-11-26;Iago Aspas;Droit;Non renseigné;Retrait / entrée de surface;;99,8;0,7;77,4;24,1;Indéterminé;
+2029607;2026-11-26;Hugo Álvarez;Gauche;Rentrant;Côté de la surface (même côté);Droit;99,5;99,5;94,5;67,5;Défense;Ryan Christie
+2029607;2026-11-26;Álvaro Núñez;Droit;Non renseigné;Côté de la surface (même côté);;99,9;0,5;95,3;17,0;Défense;Adrien Truffert
+2029607;2026-11-26;Hugo Álvarez;Droit;Sortant;Retrait / entrée de surface;Droit;99,5;0,5;78,4;76,5;Indéterminé;
