@@ -72,6 +72,7 @@ PAGES = [
     ("10. Joueurs clés", "Profil", "Qui faut-il neutraliser, et qui peut-on attaquer ?"),
     ("11. Temps forts (15 min)", "Sans ballon", "Quand créent-ils et quand concèdent-ils, et quelles grosses occasions ?"),
     ("12. Liga vs Europe", "Profil", "Jouent-ils différemment en Europe, et avec quels joueurs ?"),
+    ("13. Gardien", "Sans ballon", "Où prend-il ses buts, que sort-il, et comment joue-t-il au pied ?"),
     ("Détail match par match", "Niveau 3", "Tous les chiffres, match par match"),
     ("Liste des indicateurs", "Niveau 3", "Que mesure chaque indicateur, d'où vient-il, et quelle confiance lui accorder ?"),
 ]
@@ -1346,12 +1347,12 @@ def debut_page(i, ids):
 
 OR_RESUME, FOND_RESUME = "#B7791F", "#FFFBEB"     # couleur propre au Résumé (cadre doré), sur toutes les pages
 # 4 familles, du point de vue de l'OM :
-#   MENACE    = ils sont bons et ça peut nous faire MAL (ils marquent)        → rouge
-#   FORCE     = ils dominent et ça peut nous BLOQUER (défense, pressing)      → orange
-#   FAILLE    = ils sont nettement moins bons et on peut MARQUER grâce à ça    → vert
-#   FAIBLESSE = moins bons, mais l'écart ne fait pas une consigne pour marquer → vert olive (piste)
-TON_RESUME = {"menace": ("#B91C1C", "#FEF2F2", "MENACE"), "force": ("#C2410C", "#FFF7ED", "FORCE"),
-              "faille": ("#15803D", "#F0FDF4", "FAILLE"), "faiblesse": ("#65A30D", "#F7FEE7", "FAIBLESSE"),
+#   MENACE    = menace offensive : ils sont bons et peuvent nous MARQUER        → rouge
+#   FORCE     = force de l'équipe : ils dominent et peuvent nous BLOQUER        → bleu
+#   FAILLE    = faille défensive : nettement moins bons, on peut MARQUER là     → vert foncé
+#   FAIBLESSE = faiblesse de l'équipe : moins bons, sans consigne de but directe → orange
+TON_RESUME = {"menace": ("#C8102E", "#FEE2E2", "MENACE"), "force": ("#1D4ED8", "#DBEAFE", "FORCE"),
+              "faille": ("#14532D", "#DCFCE7", "FAILLE"), "faiblesse": ("#EA580C", "#FFEDD5", "FAIBLESSE"),
               "style": ("#1F3A5A", "#EFF4FA", "STYLE"), "norme": ("#64748B", "#F1F5F9", "DANS LA NORME")}
 # Domaine de chaque indicateur : « att » = leur attaque (danger pour nous), « def » = leur défense (où l'on peut
 # marquer), « ctrl » = leur maîtrise du jeu sans lien direct avec nos buts (pressing, territoire, duels).
@@ -1365,7 +1366,7 @@ DOMAINE = {**{k: "att" for k in (
     "xg_centre_concede_match", "xg_tete_concede_match", "pct_aeriens_surface_gagnes", "aeriens_surface_perdus_match",
     "pct_xg_axe_concede", "xg_perte15_concede_match", "tirs_concedes_contre_match", "pertes_tiers_def_match",
     "xg_cpa_concede_match", "premier_ballon_pct", "pct_buts_encaisses_cpa", "pct_xg_concede_dernier_quart",
-    "pct_xg_concede_2e_mt", "xg_contre_6", "xg_contre_1")},
+    "pct_xg_concede_2e_mt", "xg_contre_6", "xg_contre_1", "pct_arrets")},
     **{k: "ctrl" for k in ("ppda", "recup_hautes_match", "field_tilt", "pct_aeriens_gagnes", "points_5")}}
 
 
@@ -1431,8 +1432,11 @@ def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok",
             f'border-radius:6px;padding:0 8px;height:46px;margin-top:2px">→ {consigne}</div></div></div>')
 
 
-def cartes_indicateurs(page):
-    """Les 3 indicateurs les plus atypiques de la page parmi les clubs comparés, chacun avec conclusion et consigne."""
+def items_page(page, n=3):
+    """
+    Les n indicateurs les plus atypiques d'une page parmi les clubs comparés : dicts avec la famille (menace,
+    force, faille, faiblesse, style, norme), la valeur, le rang, la conclusion et la consigne.
+    """
     choix = []
     for cle in CANDIDATS_PAGES.get(page, []):
         pos = position(cle, EQUIPE)
@@ -1458,8 +1462,8 @@ def cartes_indicateurs(page):
         if f_ not in vus:
             vus.add(f_)
             retenus.append(t_)
-    cartes = []
-    for _, cle, pos in retenus[:3]:
+    items = []
+    for ecart_, cle, pos in retenus[:n]:
         lib, unite, d, sens = info_cle(cle)
         fort, faible = (LECTURES[cle][4:6] if cle in LECTURES else TEXTES_RESUME[cle][4:6])
         n, s_ = pos["n"], pos["serie"]
@@ -1478,9 +1482,16 @@ def cartes_indicateurs(page):
             ton, (concl, cons) = fam, (fort if bon else faible)
             if fam == "faiblesse":
                 cons = f"Piste : {cons[0].lower()}{cons[1:]}"
-        cartes.append(carte_resume(ton, val_txt(cle, pos["v"]), rang, lib, concl, cons, fiab_de(cle),
-                                   frise_html(pos, sens, TON_RESUME[ton][0])))
-    return cartes
+        items.append({"cle": cle, "ton": ton, "valeur": val_txt(cle, pos["v"]), "rang": rang, "lib": lib,
+                      "concl": concl, "cons": cons, "fiab": fiab_de(cle), "pos": pos, "sens": sens, "ecart": ecart_,
+                      "page": page})
+    return items
+
+
+def cartes_indicateurs(page):
+    """Les 3 indicateurs les plus atypiques de la page, au format carte du Résumé."""
+    return [carte_resume(i["ton"], i["valeur"], i["rang"], i["lib"], i["concl"], i["cons"], i["fiab"],
+                         frise_html(i["pos"], i["sens"], TON_RESUME[i["ton"]][0])) for i in items_page(page)]
 
 
 def cartes_joueurs_cles():
@@ -1507,7 +1518,13 @@ def fin_page():
         return
     page = ETAT["page"]
     try:
-        cartes = cartes_joueurs_cles() if page == 10 else cartes_indicateurs(page)
+        if page == 10:
+            cartes = cartes_joueurs_cles()
+        elif page == 13:
+            cartes = [carte_resume(i["ton"], i["valeur"], i["rang"], i["lib"], i["concl"], i["cons"], i["fiab"])
+                      for i in items_gardien()]
+        else:
+            cartes = cartes_indicateurs(page)
     except Exception as erreur:
         cartes = []
         st.caption(f"Résumé indisponible : {erreur}")
@@ -1520,6 +1537,7 @@ def fin_page():
                 f'<div style="background:{OR_RESUME};color:#fff;padding:6px 14px;font-weight:800;font-size:17px">'
                 f'★ RÉSUMÉ <span style="font-weight:400;font-size:13px;opacity:0.95"> · 1 indicateur → 1 conclusion → '
                 f'1 consigne · ' + ("les 3 joueurs à connaître" if page == 10 else
+                                     f"le gardien ({nom_court(gardien_principal())})" if page == 13 else
                                      f"les 3 points où {EQUIPE} se distingue le plus des {NB_EQUIPES} clubs")
                 + '</span><div style="font-weight:600;font-size:11.5px;margin-top:2px">'
                 + " ".join(f'<span style="background:#fff;color:{TON_RESUME[k][0]};border-radius:4px;padding:0 6px;'
@@ -1621,9 +1639,21 @@ LECTURES = {
                                      ("Craquent en fin de match", "Garder de l'énergie pour les 15 dernières min")),
 }
 
+TEXTES_GARDIEN = {
+    "sorties_aeriennes_match": ("sorties aériennes (captées ou boxées) / match", "", 1, 0,
+                                ("Gardien qui sort beaucoup", "Centres tendus, entre lui et ses défenseurs"),
+                                ("Gardien sur sa ligne", "Centres au point de penalty, on attaque le ballon")),
+    "balayeur_match": ("sorties hors de sa surface / match", "", 1, 0,
+                       ("Gardien libéro", "Frapper de loin quand il est avancé"),
+                       ("Reste dans son but", "Profondeur dans le dos des centraux")),
+}
 # Résumé des pages : (libellé, unité, décimales, sens, (conclusion, consigne) si le Celta est BON,
 # (conclusion, consigne) s'il est MAUVAIS). sens 0 = style : « bon » = valeur haute. Consignes pour l'OM.
 TEXTES_RESUME = {
+    **TEXTES_GARDIEN,
+    "pct_arrets": ("des tirs cadrés arrêtés par le gardien", " %", 0, +1,
+                   ("Gardien décisif", "Frapper fort et placé, pas de loin"),
+                   ("Gardien fragile", "Cadrer souvent, frapper vite")),
     "pct_aeriens_gagnes": ("duels aériens gagnés (tout le terrain)", " %", 0, +1,
                            ("Dominent les duels aériens", "Éviter le jeu long sur eux"),
                            ("Perdent les duels aériens", "Jeu long et 2es ballons")),
@@ -1727,7 +1757,7 @@ CANDIDATS_PAGES = {
     5: ["contres_tir_match", "recup_tir_match", "xg_recup15_match", "tirs_concedes_contre_match",
         "xg_perte15_concede_match", "pertes_tiers_def_match"],
     6: ["ppda", "recup_hautes_match", "hauteur_def_m"],
-    7: ["xg_concede_match", "tirs_concedes_match", "xg_par_tir_concede", "passes_surface_concedees_match",
+    7: ["pct_arrets", "xg_concede_match", "tirs_concedes_match", "xg_par_tir_concede", "passes_surface_concedees_match",
         "xg_centre_concede_match", "xg_tete_concede_match", "pct_xg_axe_concede", "pct_aeriens_surface_gagnes"],
     8: ["xg_cpa_match", "corners_match", "pct_xg_cpa", "pct_buts_cpa", "pct_aeriens_off_gagnes", "xg_tete_match"],
     9: ["xg_cpa_concede_match", "premier_ballon_pct", "pct_buts_encaisses_cpa", "pct_aeriens_surface_gagnes",
@@ -1979,54 +2009,189 @@ def de_nom(nom):
     return ("d'" + nom) if nom[:1].upper() in "AEIOUYH" else ("de " + nom)
 
 
+FAMILLES_SWOT = [("force", "FORCES", "ils dominent · peuvent nous bloquer"),
+                 ("faiblesse", "FAIBLESSES", "moins bons · pas une consigne de but"),
+                 ("faille", "FAILLES DÉFENSIVES", "là où on peut marquer"),
+                 ("menace", "MENACES OFFENSIVES", "là où ils peuvent nous marquer")]
+THEMES = [(1, "Identité & forme"), (2, "Construction"), (3, "Attaques"), (4, "Finition"), (5, "Transitions"),
+          (6, "Pressing"), (7, "Bloc défensif"), (8, "CPA offensifs"), (9, "CPA défensifs"),
+          (10, "Joueurs clés"), (11, "Temps forts"), (13, "Gardien")]
+
+
+def items_joueurs():
+    """Les 3 joueurs clés au format des indicateurs (pour la Synthèse)."""
+    defs = [("10.1", "menace", "Menace n° 1", "Toujours un joueur à son contact"),
+            ("10.2", "force", "Moteur du jeu", "Le presser dès sa réception"),
+            ("10.3", "faille", "Maillon faible", "L'attaquer en 1 contre 1")]
+    items = []
+    for id_, ton, concl, cons in defs:
+        if id_ in IND.index:
+            nom = str(IND.loc[id_, "valeur"])
+            ligne, statut = poste_de(nom)
+            items.append({"ton": ton, "concl": f"{concl} : {nom_court(nom)}", "cons": cons,
+                          "valeur": nom_court(nom), "rang": NOMS_POSTE.get(ligne, ""), "nom": nom, "page": 10,
+                          "ecart": 0.5})
+    return items
+
+
+def pastille(ton, court=False):
+    c, fond, lib = TON_RESUME[ton]
+    lib = {"FAILLE": "FAILLE", "FAIBLESSE": "FAIBL.", "DANS LA NORME": "NORME"}.get(lib, lib) if court else lib
+    return (f'<span style="display:inline-block;min-width:{62 if court else 0}px;text-align:center;font-size:10.5px;'
+            f'font-weight:800;color:#fff;background:{c};border-radius:4px;padding:1px 6px;margin-right:6px">{lib}</span>')
+
+
+def swot_items():
+    """Pour chaque famille, les 3 indicateurs les plus marqués de tout le rapport (sans doublon)."""
+    pool, vus = [], set()
+    for page, _ in THEMES:
+        if page in (10, 13):
+            continue
+        for it in items_page(page, n=6):
+            if it.get("cle") in vus or it["ton"] in ("norme", "style"):
+                continue
+            vus.add(it.get("cle"))
+            pool.append(it)
+    sortie = {}
+    for fam, _, _ in FAMILLES_SWOT:
+        choix, textes = [], set()
+        for it in sorted([i for i in pool if i["ton"] == fam], key=lambda i: -i["ecart"]):
+            if it["concl"] not in textes:
+                textes.add(it["concl"])
+                choix.append(it)
+        sortie[fam] = choix[:3]
+    return sortie
+
+
+def carte_systeme():
+    """Mini-terrain du XI type (postes officiels), les 3 joueurs clés entourés de leur couleur."""
+    pos, principal = schema_xi(cle_donnees())
+    xi = pos[pos["dans_xi"]]
+    cles = {it["nom"]: it["ton"] for it in items_joueurs()}
+    p_, fig, ax = terrain(taille=(6.2, 4.4))
+    for nom, r in xi.iterrows():
+        coul = COULEURS_ROLE.get(r["ligne_poste"], GRIS)
+        if nom in cles:
+            ax.scatter(r["x"], r["y"], s=720, facecolors="none", edgecolors=TON_RESUME[cles[nom]][0], lw=3.5, zorder=4)
+        ax.scatter(r["x"], r["y"], s=300, color=coul, edgecolors="white", lw=1.5, zorder=5)
+        texte_blanc(ax, r["x"], r["y"] - 5.5, nom_court(nom), ha="center", va="top", fontsize=9.5, fontweight="bold",
+                    color=TON_RESUME[cles[nom]][0] if nom in cles else TEXTE, zorder=6)
+    afficher(fig)
+    return principal
+
+
+def consignes_match(failles, menaces, forces):
+    """3 consignes, un thème (onglet) chacune : d'abord les failles, puis les menaces, puis les forces."""
+    sortie, pages = [], set()
+    for it in list(failles) + list(menaces) + list(forces):
+        if it.get("page") in pages or it["cons"].startswith("Piste"):
+            continue
+        pages.add(it.get("page"))
+        sortie.append(it["cons"])
+        if len(sortie) == 3:
+            break
+    return sortie
+
+
 def page_synthese():
     entete(0)
     if CMP is None or len(CMP) < 6:
         st.info(f"Comparatif {LIGUE_NOM} pas encore disponible : la synthèse a besoin des autres clubs.")
         return
-    forces, failles = choix_profil(True), choix_profil(False)
-    armes, menaces = choix_duels(NOUS_EQ, EQUIPE, menace=False), choix_duels(EQUIPE, NOUS_EQ, menace=True)
-    sigle = SIGLES.get(EQUIPE, EQUIPE)
-    entetes = [("LEURS FORCES", f"{sigle} au global · à neutraliser", ROUGE),
-               ("LEURS FAILLES", f"{sigle} au global · à exploiter", VERT),
-               (f"NOS ARMES", f"{SIGLE_NOUS} contre {sigle} · où appuyer", TEAL),
-               (f"MENACES POUR {SIGLE_NOUS}", f"{sigle} contre {SIGLE_NOUS} · à verrouiller", ORANGE)]
+    sw = swot_items()
+    joueurs = items_joueurs()
+    for j in joueurs:                      # le joueur le plus dangereux complète les menaces offensives
+        if j["ton"] == "menace" and len(sw.get("menace", [])) < 3:
+            sw["menace"] = sw.get("menace", []) + [{**j, "valeur": j["rang"], "rang": "joueur clé"}]
+    f = charger("t1_formations.csv")
+    dep = f[f["type"] == "FormationSet"].drop_duplicates("game_id")
+    sys_ = dep["systeme"].value_counts()
 
-    # ---- 1. Les conclusions (consignes), à lire en premier
-    section("Ce qu'on retient : consignes pour nos joueurs", "Profil")
-    contenus = [
-        [(LECTURES[c][4][0], LECTURES[c][4][1]) for c, _ in forces],
-        [(LECTURES[c][5][0], LECTURES[c][5][1]) for c, _ in failles],
-        [(d["theme"], d["consigne"]) for d in armes],
-        [(d["theme"], d["consigne"]) for d in menaces],
+    # ---- 1. Vision globale : système + SWOT
+    st.markdown(f'<div style="background:{OR_RESUME};color:#fff;padding:7px 14px;font-weight:800;border-radius:10px;'
+                f'font-size:18px;margin-bottom:8px">★ {EQUIPE.upper()} EN UN COUP D\'ŒIL <span style="font-weight:400;'
+                f'font-size:13px">· système, joueurs clés et SWOT (forces · faiblesses · failles · menaces)</span></div>',
+                unsafe_allow_html=True)
+    g, d = st.columns([1, 2], gap="medium")
+    with g:
+        titre(f"Système : {sys_.index[0]} ({sys_.iloc[0] / len(dep) * 100:.0f} % des matchs)",
+              "XI type (postes officiels Opta) · entourés : les 3 joueurs clés", "ok")
+        try:
+            carte_systeme()
+        except Exception as erreur:
+            st.info(f"Visuel indisponible : {erreur}")
+        st.markdown("".join(f'<div style="margin:3px 0;font-size:13.5px">{pastille(j["ton"], True)}<b>{j["concl"]}</b>'
+                            f' → {j["cons"]}</div>' for j in joueurs), unsafe_allow_html=True)
+    with d:
+        cases = []
+        for fam, lib, sous in FAMILLES_SWOT:
+            c, fond, _ = TON_RESUME[fam]
+            lignes = "".join(
+                f'<div style="margin:6px 0 8px 0"><div style="font-size:15px;font-weight:800;color:{TEXTE}">{it["concl"]}'
+                f' <span style="font-size:11.5px;font-weight:600;color:{GRIS}">({it["valeur"]} · {it["rang"]})</span></div>'
+                f'<div style="font-size:13.5px;font-weight:700;color:{c}">→ {it["cons"]}</div></div>'
+                for it in sw.get(fam, [])) or f'<div style="color:{GRIS};margin:8px 0">Rien de marqué</div>'
+            cases.append(f'<div style="border:3px solid {c};border-radius:10px;overflow:hidden;background:#fff">'
+                         f'<div style="background:{c};color:#fff;padding:5px 12px;font-weight:800;font-size:15px">{lib}'
+                         f'<span style="font-weight:400;font-size:11.5px;opacity:0.95"> · {sous}</span></div>'
+                         f'<div style="padding:2px 12px 4px 12px;min-height:190px">{lignes}</div></div>')
+        st.markdown(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{"".join(cases)}</div>',
+                    unsafe_allow_html=True)
+        st.caption(f"Chaque point = un indicateur où {EQUIPE} se démarque nettement des {NB_EQUIPES} clubs "
+                   f"(entre parenthèses : sa valeur et son rang). Le détail est dans les onglets.")
+
+    # ---- 2. Le discours en 5 minutes
+    section("Le discours aux joueurs (5 minutes)", "Profil", "à dire dans cet ordre")
+    m1 = sw.get("menace", [])
+    fo = sw.get("force", [])
+    fa = sw.get("faille", [])
+    j_menace = next((j for j in joueurs if j["ton"] == "menace"), None)
+    forme = IND.loc["1.1", "valeur"] if "1.1" in IND.index else ""
+    etapes = [
+        ("0'-1'", "Qui ils sont", f"{sys_.index[0]} à chaque match, forme {forme}."),
+        ("1'-2'", "Ce qui peut nous faire mal",
+         " · ".join(dict.fromkeys([i["concl"] for i in m1[:2]] + ([j_menace["concl"]] if j_menace else [])))),
+        ("2'-3'", "Ce qui peut nous bloquer", " · ".join(i["concl"] for i in fo[:2]) or "Rien de marqué"),
+        ("3'-4'", "Où on va les faire mal", " · ".join(i["concl"] for i in fa[:3]) or "Rien de marqué"),
+        ("4'-5'", "Nos 3 consignes", " · ".join(consignes_match(fa, m1, fo)) or "–"),
     ]
-    for col, (t, sous, c), items in zip(st.columns(4, gap="medium"), entetes, contenus):
-        with col:
-            puces = "".join(f'<div style="margin:5px 0"><b style="color:{c}">{titre_}</b><br>'
-                            f'<span style="font-size:13px">→ {cons}</span></div>' for titre_, cons in items) \
-                or '<div style="color:#5B6573">Rien de marqué</div>'
-            st.markdown(f'<div style="border:2px solid {c};border-radius:10px;overflow:hidden;min-height:205px">'
-                        f'<div style="background:{c};color:#fff;padding:5px 10px;font-weight:800;font-size:15px">{t}'
-                        f'<div style="font-weight:400;font-size:11px;opacity:0.9">{sous}</div></div>'
-                        f'<div style="padding:4px 10px 6px 10px;color:{TEXTE};font-size:13.5px">{puces}</div></div>',
-                        unsafe_allow_html=True)
+    st.markdown("".join(
+        f'<div style="display:flex;gap:12px;align-items:center;margin:5px 0;padding:6px 10px;border-radius:8px;'
+        f'background:#F8FAFC;border-left:5px solid {COUL_BANDEAU}"><span style="font-weight:800;color:{COUL_BANDEAU};'
+        f'min-width:58px">{t_}</span><span style="font-weight:800;min-width:220px;color:{TEXTE}">{q_}</span>'
+        f'<span style="font-size:14.5px;color:{TEXTE}">{r_}</span></div>' for t_, q_, r_ in etapes), unsafe_allow_html=True)
 
-    # ---- 2. Les chiffres qui justifient chaque conclusion
-    section("Les chiffres derrière chaque conclusion", "Profil",
-            f"jauge = les {NB_EQUIPES} clubs ({LIGUE_NOM}), point de couleur = l'équipe, pointillé = médiane, "
-            "à droite = le mieux")
-    colonnes = st.columns(4, gap="medium")
-    with colonnes[0]:
-        colonne_profil(forces, True)
-    with colonnes[1]:
-        colonne_profil(failles, False)
-    with colonnes[2]:
-        colonne_duels(armes, NOUS_EQ, EQUIPE, menace=False)
-    with colonnes[3]:
-        colonne_duels(menaces, EQUIPE, NOUS_EQ, menace=True)
-    st.caption("Armes / menaces : score = 60 % « le défenseur est faible » + 40 % « l'attaquant est fort » "
-               "(fort ≥ 72, réel ≥ 58). Rond vert = indicateur fiable, orange = approximatif (fenêtre de temps, "
-               "donnée déduite).")
+    # ---- 3. À retenir par thème (un bloc par onglet)
+    section("À retenir par thème", "Profil", "les 3 points de chaque onglet · ouvrir l'onglet pour les graphiques")
+    blocs = []
+    for page, lib in THEMES:
+        try:
+            items = (items_joueurs() if page == 10 else items_gardien() if page == 13
+                     else [i for i in items_page(page) if i["ton"] != "norme"])
+            items = [i for i in items if i["ton"] != "norme"]
+        except Exception:
+            items = []
+        lignes = "".join(f'<div style="display:grid;grid-template-columns:72px 1fr;margin:5px 0;font-size:13px;'
+                         f'line-height:1.3"><div>{pastille(it["ton"], True)}</div><div><b>{it["concl"]}</b><br>'
+                         f'<span style="color:{TON_RESUME[it["ton"]][0]};font-weight:600">→ {it["cons"]}</span></div></div>'
+                         for it in items) \
+            or f'<div style="color:{GRIS};margin:6px 0">Rien de marqué : dans la moyenne des clubs</div>'
+        blocs.append(f'<div style="border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff">'
+                     f'<div style="background:{COUL_BANDEAU};color:#fff;padding:4px 10px;font-weight:800;font-size:13.5px">'
+                     f'{page}. {lib}</div><div style="padding:2px 10px 6px 10px">{lignes}</div></div>')
+    st.markdown(f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">{"".join(blocs)}</div>',
+                unsafe_allow_html=True)
+
+    # ---- 4. Pour aller plus loin
+    with st.expander(f"Croiser avec {NOUS_EQ} : nos armes et leurs menaces contre nous"):
+        armes, menaces = choix_duels(NOUS_EQ, EQUIPE, menace=False), choix_duels(EQUIPE, NOUS_EQ, menace=True)
+        c1, c2 = st.columns(2, gap="medium")
+        with c1:
+            st.markdown(f"**Nos armes ({SIGLE_NOUS} contre {SIGLE})**")
+            colonne_duels(armes, NOUS_EQ, EQUIPE, menace=False)
+        with c2:
+            st.markdown(f"**Leurs menaces contre {SIGLE_NOUS}**")
+            colonne_duels(menaces, EQUIPE, NOUS_EQ, menace=True)
     with st.expander("Notes du staff (forces, failles, joueurs à surveiller)"):
         notes = lire_notes()
         for col, (cle, t) in zip(st.columns(3), [("forces", "3 forces à neutraliser"), ("failles", "3 failles à exploiter"),
@@ -2894,6 +3059,95 @@ def page_7():
         bloc("Grosses occasions concédées : d'où ?", carte_occasions_concedees,
              "1re mi-temps / 2e mi-temps / buts encaissés", fiab="approx")
 
+    st.caption("Le gardien (zones du but, sorties, jeu au pied) a son onglet : « 13. Gardien ».")
+
+
+ZONES_BUT = [("HighLeft", "Haut gauche"), ("HighCentre", "Haut centre"), ("HighRight", "Haut droite"),
+             ("LowLeft", "Bas gauche"), ("LowCentre", "Bas centre"), ("LowRight", "Bas droite")]
+
+
+def cadres_concedes():
+    """Tirs cadrés concédés (but ou arrêt du gardien), hors penalty et hors tirs contrés par un défenseur."""
+    t = TIRS_CONTRE
+    c = t[t["type"].isin(["Goal", "SavedShot"]) & ~a_qualif(t, "Blocked") & ~a_qualif(t, "Penalty")].copy()
+    c["zone_but"] = None
+    for z, _ in ZONES_BUT:
+        c.loc[a_qualif(c, z), "zone_but"] = z
+    return c
+
+
+def repere_gardiens():
+    chemin = DOSSIER_BASE / "gardiens_ligue.json"
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+
+
+def stats_zones_but():
+    c = cadres_concedes()
+    ref = repere_gardiens()
+    lignes = []
+    for z, lib in ZONES_BUT:
+        cz = c[c["zone_but"] == z]
+        n, b = len(cz), int(cz["but"].sum())
+        lignes.append({"z": z, "Zone (vue du tireur)": lib, "Cadrés": n, "Buts": b,
+                       "% arrêtés": (1 - b / n) * 100 if n else np.nan,
+                       "Repère ligues": ref.get(z, {}).get("pct_arrets", np.nan)})
+    return pd.DataFrame(lignes), c, ref
+
+
+def carte_but():
+    """Le but découpé en 6 zones : buts / tirs cadrés et % d'arrêts du gardien (rouge = zone faible)."""
+    t, c, ref = stats_zones_but()
+    fig, ax = plt.subplots(figsize=(7.32, 3.2))
+    for k, r in t.iterrows():
+        col, ligne = k % 3, 1 - k // 3
+        x0, y0 = col * 2.44, ligne * 1.22
+        pct = r["% arrêtés"]
+        rref = r["Repère ligues"]
+        if pd.isna(pct):
+            fond = "#F3F4F6"
+        else:
+            ecart = (pct - (rref if pd.notna(rref) else 70)) / 30
+            fond = CMAP_ZONES(0.5 + 0.5 * max(-1, min(1, ecart)))
+        ax.add_patch(Rectangle((x0, y0), 2.44, 1.22, facecolor=fond, edgecolor="white", lw=3, alpha=0.85))
+        txt = (f"{int(r['Buts'])} but{'s' if r['Buts'] > 1 else ''} / {int(r['Cadrés'])} cadrés\n"
+               + (f"{pct:.0f} % arrêtés" if pd.notna(pct) else "aucun tir")
+               + (f"\n(ligues : {rref:.0f} %)" if pd.notna(rref) else ""))
+        texte_blanc(ax, x0 + 1.22, y0 + 0.61, txt, ha="center", va="center", fontsize=10.5, fontweight="bold",
+                    color=TEXTE)
+    ax.plot([0, 0, 7.32, 7.32], [0, 2.44, 2.44, 0], color=TEXTE, lw=6, solid_capstyle="round")
+    ax.set_xlim(-0.3, 7.62)
+    ax.set_ylim(-0.25, 2.7)
+    ax.axis("off")
+    ax.text(0, -0.2, "← gauche du tireur (droite du gardien)", fontsize=9, color=GRIS, va="top")
+    ax.text(7.32, -0.2, "droite du tireur (gauche du gardien) →", fontsize=9, color=GRIS, va="top", ha="right")
+    afficher(fig)
+    tot = len(c)
+    pct_tot = (1 - c["but"].mean()) * 100 if tot else np.nan
+    pos = position("pct_arrets", EQUIPE)
+    faible = t[(t["Cadrés"] >= 3)].copy()
+    faible["ecart"] = faible["% arrêtés"] - faible["Repère ligues"].fillna(70)
+    if len(faible):
+        z = faible.sort_values("ecart").iloc[0]
+        lecture(f"Zone faible : **{z['Zone (vue du tireur)'].lower()}** (vu du tireur), {int(z['Buts'])} buts sur "
+                f"{int(z['Cadrés'])} cadrés.", "faille", resume="Gardien")
+    st.caption(f"{pct_tot:.0f} % des tirs cadrés arrêtés" + (f" ({pos['rang']})" if pos else "")
+               + ". Peu de tirs par zone : une tendance à vérifier en vidéo.")
+
+
+def tableau_gardien():
+    t, c, ref = stats_zones_but()
+    gk = NOUS[NOUS["type"] == "Save"]["player"].value_counts()
+    t = t.drop(columns="z")
+    table_html(t, {"Cadrés": "%d", "Buts": "%d", "% arrêtés": "%.0f %%", "Repère ligues": "%.0f %%"},
+               degrade={"% arrêtés": ("RdYlGn", 40, 100)}, police=13)
+    tot = len(c)
+    if tot:
+        ref_tot = ref.get("total", {}).get("pct_arrets")
+        lecture(f"{nom_court(gk.index[0]) if len(gk) else 'Le gardien'} arrête **{(1 - c['but'].mean()) * 100:.0f} %** "
+                f"des tirs cadrés" + (f" (ligues : {ref_tot:.0f} %)." if ref_tot else "."), "info")
+    if not ref:
+        st.caption("Repère des ligues disponible après la prochaine extraction (aspiration.py).")
+
 
 # ------------------------------------------------------------------ PAGE 8
 def page_8():
@@ -3406,6 +3660,197 @@ def page_europe():
         lecture(f"**{len(changes)} poste(s) sur 11** changent en Europe." if xe else "XI européen indisponible.", "info")
 
 
+# ------------------------------------------------------------------ GARDIEN
+def gardien_principal():
+    gk = NOUS[NOUS["type"].isin(["Save", "KeeperPickup", "Claim"])]["player"].value_counts()
+    return gk.index[0] if len(gk) else "Le gardien"
+
+
+def items_gardien():
+    """3 cartes du Résumé de l'onglet Gardien : % d'arrêts, zone faible du but, sorties aériennes."""
+    items = []
+    t, c, ref = stats_zones_but()
+    if len(c):
+        pct = (1 - c["but"].mean()) * 100
+        r_tot = ref.get("total", {}).get("pct_arrets")
+        pos = position("pct_arrets", EQUIPE)
+        ton = famille_indicateur("pct_arrets", pos) if pos else (
+            "force" if r_tot and pct >= r_tot + 4 else ("faiblesse" if r_tot and pct <= r_tot - 4 else "norme"))
+        concl, cons = {"force": ("Gardien décisif", "Frapper fort et placé, pas de loin"),
+                       "faille": ("Gardien fragile", "Cadrer souvent, frapper vite"),
+                       "faiblesse": ("Gardien un peu en dessous", "Piste : cadrer souvent")}.get(
+            ton, ("Gardien dans la moyenne", "Pas un levier prioritaire"))
+        items.append({"ton": ton, "valeur": f"{pct:.0f} %", "rang": pos["rang"].replace(" sur ", " des ") if pos
+                      else (f"ligues : {r_tot:.0f} %" if r_tot else ""), "lib": "des tirs cadrés arrêtés",
+                      "concl": concl, "cons": cons, "fiab": "ok", "page": 13, "ecart": 0.3})
+    zf = t[t["Cadrés"] >= 3].copy()
+    if len(zf):
+        zf["ecart"] = zf["% arrêtés"] - zf["Repère ligues"].fillna(70)
+        z = zf.sort_values("ecart").iloc[0]
+        cote = {"gauche": "à droite du gardien", "droite": "à gauche du gardien", "centre": "au centre"}
+        lieu = z["Zone (vue du tireur)"].lower()
+        hauteur, cote_t = lieu.split(" ")[0], lieu.split(" ")[-1]
+        ton = "faille" if z["ecart"] <= -20 else ("faiblesse" if z["ecart"] <= -8 else "norme")
+        items.append({"ton": ton, "valeur": lieu.capitalize(), "rang": f"{int(z['Buts'])} buts / {int(z['Cadrés'])} cadrés",
+                      "lib": "zone du but la plus faible (vue du tireur)",
+                      "concl": f"Faible {'en ' if hauteur == 'haut' else 'au '}{hauteur} {cote[cote_t]}",
+                      "cons": f"Viser {hauteur}, {cote_t} du tireur" if ton != "norme" else "Pas de zone faible nette",
+                      "fiab": "approx", "page": 13, "ecart": 0.25})
+    sorties = NOUS[NOUS["type"].isin(["Claim", "Punch"])]
+    if len(NOUS):
+        par_m = len(sorties) / NB_MATCHS
+        pos = position("sorties_aeriennes_match", EQUIPE)
+        if pos:
+            ton = famille_indicateur("sorties_aeriennes_match", pos)
+            fort, faible = TEXTES_GARDIEN["sorties_aeriennes_match"][4:6]
+            concl, cons = (fort if pos["q"] >= 0.5 else faible) if ton != "norme" else ("Sorties dans la moyenne",
+                                                                                        "Pas un levier prioritaire")
+            rang = pos["rang"].replace(" sur ", " des ")
+        else:
+            ton, rang = "style", f"{int((sorties['outcome_type'] == 'Successful').sum())} réussies sur {len(sorties)}"
+            concl = "Sort peu sur les centres" if par_m < 1.2 else "Sort souvent sur les centres"
+            cons = ("Centres au point de penalty, on attaque le ballon" if par_m < 1.2
+                    else "Centres tendus, entre lui et ses défenseurs")
+        items.append({"ton": ton, "valeur": fmt(par_m, 1), "rang": rang, "lib": "sorties aériennes / match",
+                      "concl": concl, "cons": cons, "fiab": "ok", "page": 13, "ecart": 0.2})
+    return items
+
+
+def page_gardien():
+    debut_page(13, [])
+    nom = gardien_principal()
+
+    section(f"Où {nom_court(nom)} prend-il ses buts ?", "Sans ballon",
+            "tirs cadrés hors penalty et hors tirs contrés · zones du but notées par Opta")
+    g, d = colonnes(2)
+    with g:
+        bloc("Le but vu du tireur", carte_but, "gauche du dessin = gauche du tireur = droite du gardien", fiab="ok")
+    with d:
+        bloc("Zone par zone", tableau_gardien, "comparé à tous les gardiens de Liga + Ligue 1")
+
+    section("D'où viennent les tirs cadrés, et lesquels passent ?", "Sans ballon")
+    c = cadres_concedes()
+    ref = repere_gardiens()
+    g, d = colonnes(2)
+
+    def carte_cadres():
+        p_, fig, ax = terrain(demi=True, taille=(5.6, 5.0))
+        ar = c[~c["but"]]
+        bu = c[c["but"]]
+        ax.scatter(ar["x"], ar["y"], s=30 + 600 * ar["xg"], color="#9CA3AF", alpha=0.6, edgecolors="white", zorder=4,
+                   label=f"arrêtés ({len(ar)})")
+        ax.scatter(bu["x"], bu["y"], s=320, marker="*", color=ROUGE, edgecolors="white", zorder=6,
+                   label=f"buts ({len(bu)})")
+        ax.legend(loc="lower left", fontsize=9, frameon=True)
+        afficher(fig)
+        loin = c[c["zone"].isin(["Entrée de surface", "Loin / excentré"])]
+        if len(loin):
+            lecture(f"De loin : **{int(loin['but'].sum())} buts** sur {len(loin)} tirs cadrés.",
+                    "faille" if loin["but"].mean() > 0.2 else "info", resume="Tirs de loin")
+
+    def par_zone_tir():
+        lignes = []
+        for z, gz in c.groupby("zone"):
+            r_ = ref.get("zone_tir", {}).get(z, {}).get("pct_arrets", np.nan)
+            lignes.append({"Zone de tir": z, "Cadrés": len(gz), "Buts": int(gz["but"].sum()),
+                           "% arrêtés": (1 - gz["but"].mean()) * 100, "Repère ligues": r_})
+        t = pd.DataFrame(lignes).sort_values("Cadrés", ascending=False)
+        table_html(t, {"Cadrés": "%d", "Buts": "%d", "% arrêtés": "%.0f %%", "Repère ligues": "%.0f %%"},
+                   degrade={"% arrêtés": ("RdYlGn", 30, 100)}, police=13)
+        t2 = t[t["Cadrés"] >= 4].assign(e=lambda d_: d_["% arrêtés"] - d_["Repère ligues"].fillna(70))
+        if len(t2):
+            z = t2.sort_values("e").iloc[0]
+            lecture(f"Le plus en difficulté sur les tirs en **{z['Zone de tir'][0].lower() + z['Zone de tir'][1:]}** ({z['% arrêtés']:.0f} % "
+                    f"arrêtés).", "info")
+
+    with g:
+        bloc("Tirs cadrés concédés", carte_cadres, "taille = xG du tir · étoiles rouges = buts encaissés", fiab="ok")
+    with d:
+        bloc("Selon l'endroit du tir", par_zone_tir, "comparé à tous les gardiens de Liga + Ligue 1")
+
+    section("Selon le type de tir", "Sans ballon", "tête ou pied, jeu placé, coup de pied arrêté ou contre")
+    g, d = colonnes(2)
+
+    def par_type(col, groupe, titre_col):
+        def f_():
+            cc = c.assign(_g=groupe(c))
+            lignes = []
+            for k, gk in cc.groupby("_g"):
+                r_ = ref.get(col, {}).get(k, {}).get("pct_arrets", np.nan)
+                lignes.append({titre_col: k, "Cadrés": len(gk), "Buts": int(gk["but"].sum()),
+                               "% arrêtés": (1 - gk["but"].mean()) * 100, "Repère ligues": r_})
+            table_html(pd.DataFrame(lignes), {"Cadrés": "%d", "Buts": "%d", "% arrêtés": "%.0f %%",
+                                              "Repère ligues": "%.0f %%"},
+                       degrade={"% arrêtés": ("RdYlGn", 30, 100)}, police=13)
+        return f_
+
+    corps = lambda d_: np.where(d_["partie_corps"] == "Tête", "Tête", "Pied")
+    situ = lambda d_: np.select([d_["situation"].isin(SITUATIONS_CPA), d_["situation"] == "Contre-attaque"],
+                                ["Coup de pied arrêté", "Contre-attaque"], default="Jeu placé")
+    with g:
+        bloc("Tête ou pied", par_type("corps", corps, "Surface de frappe"), "tirs cadrés hors penalty")
+    with d:
+        bloc("Situation de jeu", par_type("situation", situ, "Situation"), "tirs cadrés hors penalty")
+
+    section("Sorties aériennes et jeu au pied", "Sans ballon")
+    g, d = colonnes(2)
+    gk_ev = NOUS[NOUS["player"] == nom]
+
+    def carte_sorties():
+        so = gk_ev[gk_ev["type"].isin(["Claim", "Punch", "KeeperSweeper", "Smother"])]
+        p_, fig, ax = terrain(taille=(5.2, 5.4))
+        styles = {"Claim": ("o", VERT, "ballon capté"), "Punch": ("s", ORANGE, "ballon boxé"),
+                  "KeeperSweeper": ("^", NAVY, "sortie hors surface"), "Smother": ("D", VIOLET, "sortie dans les pieds")}
+        for t_, (mk, col_, lib) in styles.items():
+            s_ = so[so["type"] == t_]
+            if len(s_):
+                rate = s_["outcome_type"] == "Unsuccessful"
+                ax.scatter(s_.loc[~rate, "x"], s_.loc[~rate, "y"], marker=mk, s=110, color=col_, edgecolors="white",
+                           zorder=5, label=f"{lib} ({len(s_)})")
+                ax.scatter(s_.loc[rate, "x"], s_.loc[rate, "y"], marker=mk, s=110, facecolors="white", edgecolors=col_,
+                           lw=2, zorder=5)
+        ax.set_xlim(-2, 40)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=8, frameon=False)
+        afficher(fig)
+        st.caption("Symbole vide = sortie ratée. Le but défendu est à gauche.")
+        cl = so[so["type"].isin(["Claim", "Punch"])]
+        lecture(f"**{fmt(len(cl) / NB_MATCHS, 1)} sortie(s) aérienne(s) / match**, "
+                f"{int((cl['outcome_type'] == 'Successful').sum())} réussies sur {len(cl)}.", "info", resume="Sorties")
+
+    def jeu_au_pied():
+        rel = charger("t2_relances_gardien.csv")
+        passes = gk_ev[gk_ev["type"] == "Pass"]
+        lignes = [("Sorties aériennes / match", fmt(len(gk_ev[gk_ev["type"].isin(["Claim", "Punch"])]) / NB_MATCHS, 1),
+                   "sorties_aeriennes_match"),
+                  ("Sorties hors surface / match", fmt((gk_ev["type"] == "KeeperSweeper").sum() / NB_MATCHS, 1),
+                   "balayeur_match"),
+                  ("Passes réussies", f"{(passes['outcome_type'] == 'Successful').mean() * 100:.0f} %" if len(passes)
+                   else "–", None)]
+        if rel is not None and len(rel):
+            lignes += [("Relances courtes", f"{(rel['type_relance'] == 'Courte').mean() * 100:.0f} %", "relances_courtes_pct"),
+                       ("Longueur moyenne des relances", f"{rel['longueur_m'].mean():.0f} m", None)]
+        t = pd.DataFrame([{"Indicateur": l_, "Valeur": v_,
+                           "Rang (38 clubs)": (position(k_, EQUIPE) or {}).get("rang", "après extraction") if k_ else "–"}
+                          for l_, v_, k_ in lignes])
+        table_html(t, police=13.5)
+        st.caption("Le détail des relances (où, vers qui) est dans l'onglet « 2. Possession & construction ».")
+
+    with g:
+        bloc("Ses sorties", carte_sorties, "captés, boxés, sorties hors de la surface", fiab="ok")
+    with d:
+        bloc("Le gardien en chiffres", jeu_au_pied, "sorties et jeu au pied", fiab="ok")
+
+    section("Listing vidéo : les buts encaissés", "Sans ballon", "hors penalty · zone du but vue du tireur")
+    bu = c[c["but"]].sort_values(["date", "minute"])
+    noms_z = dict(ZONES_BUT)
+    l = pd.DataFrame({"Match": [f"{str(dt)[:10]} · {nom_club_court(a)}" for dt, a in zip(bu["date"], bu["adversaire"])],
+                      "Minute": [f"{int(m_)}'" for m_ in bu["minute"]], "Tireur": bu["player"].values,
+                      "D'où": bu["zone"].values, "Zone du but": [noms_z.get(z, "?") for z in bu["zone_but"]],
+                      "Comment": [f"{s_} · {p_}" for s_, p_ in zip(bu["situation"], bu["partie_corps"])],
+                      "xG": bu["xg"].values})
+    table_html(l, {"xG": "%.2f"}, degrade={"xG": ("Reds", 0, 0.6)}, police=12)
+
+
 # ------------------------------------------------------------------ LISTE DES INDICATEURS
 INDICATEURS_LISTE = [
     # (indicateur, où dans le rapport, définition, source, fiabilité)
@@ -3513,7 +3958,7 @@ def controle_sources():
 
 
 def page_indicateurs():
-    entete(14)
+    entete(15)
     controle_sources()
     section("Liste des indicateurs", "Détail")
     d = pd.DataFrame(INDICATEURS_LISTE, columns=["Indicateur", "Onglet(s)", "Définition", "Source", "Fiabilité"])
@@ -3534,7 +3979,7 @@ def page_indicateurs():
 
 # ------------------------------------------------------------------ DÉTAIL
 def page_detail():
-    entete(13)
+    entete(14)
     m = charger("t1_matchs.csv")
     tab = m[["date", "adversaire", "lieu", "buts_pour", "buts_contre", "resultat", "xg_pour", "xg_contre", "possession",
              "field_tilt", "ppda", "couloir_dominant", "xg_cpa"]].rename(columns={
@@ -3575,7 +4020,7 @@ with st.sidebar:
                "rouge = la moins utilisée. Joueurs : chiffres ramenés à 90 minutes (= un match).")
 
 PAGES_F = [page_synthese, page_1, page_2, page_3, page_4, page_5, page_6, page_7, page_8, page_9, page_10, page_temps,
-           page_europe, page_detail, page_indicateurs]
+           page_europe, page_gardien, page_detail, page_indicateurs]
 ETAT["haut"] = None
 PAGES_F[[p[0] for p in PAGES].index(choix)]()
 fin_page()

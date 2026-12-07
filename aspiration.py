@@ -77,9 +77,9 @@ UTILISER_UNDERSTAT = True           # False = ne pas essayer Understat (xG maiso
 # Coupes d'Europe de l'équipe analysée (matchs AJOUTÉS à part : l'appli permet de choisir Liga / Europe / tout).
 # [] = ne pas les télécharger. Le nom WhoScored est « Région - Compétition », tel qu'affiché sur whoscored.com.
 COMPETITIONS_EUROPE = ["INT-Europa League"]
-NOMS_WHOSCORED_EUROPE = {"INT-Europa League": "Europe - UEFA Europa League",
-                         "INT-Champions League": "Europe - UEFA Champions League",
-                         "INT-Conference League": "Europe - UEFA Conference League"}
+NOMS_WHOSCORED_EUROPE = {"INT-Europa League": "Europe - Europa League",          # noms exacts de WhoScored
+                         "INT-Champions League": "Europe - Champions League",
+                         "INT-Conference League": "Europe - Conference League"}
 
 NB_MATCHS_FORME = 5                 # nombre de matchs pour la « forme » (1.1)
 MINUTES_MIN_JOUEUR = 300            # minutes minimum pour classer un joueur
@@ -1109,6 +1109,13 @@ def metriques_decision(v, t, nb):
                                          / max(tnp.loc[contre, "xg"].sum(), 1e-9) * 100)
     m["pct_xg_cree_dernier_quart"] = (tnp.loc[pour & (tr == TRANCHES_15[-1]), "xg"].sum()
                                       / max(tnp.loc[pour, "xg"].sum(), 1e-9) * 100)
+    # Gardien : part des tirs cadrés (hors penalty, hors tirs contrés par un défenseur) arrêtés
+    cad = tnp[contre & tnp["type"].isin(["Goal", "SavedShot"]) & ~a_qualif(tnp, "Blocked")]
+    m["pct_arrets"] = (1 - cad["but"].mean()) * 100 if len(cad) else np.nan
+    # Gardien : sorties aériennes (captées ou boxées) et sorties « balayeur » hors de sa surface, par match
+    nous = v[v["equipe_analysee"]]
+    m["sorties_aeriennes_match"] = nous["type"].isin(["Claim", "Punch"]).sum() / nb
+    m["balayeur_match"] = (nous["type"] == "KeeperSweeper").sum() / nb
     return m
 
 
@@ -1215,6 +1222,34 @@ def calculer_rang(serie, equipe, sens):
     v = s[equipe]
     r = int((s < v).sum() + 1) if sens < 0 else int((s > v).sum() + 1)
     return r, len(s)
+
+
+ZONES_BUT = ["HighLeft", "HighCentre", "HighRight", "LowLeft", "LowCentre", "LowRight"]
+
+
+def gardiens_ligue(ev_l):
+    """
+    Repère des championnats comparés : % de tirs cadrés arrêtés par zone du but (qualificatifs Opta
+    HighLeft… vus du tireur), hors penalty et tirs contrés. Écrit gardiens_ligue.json pour l'appli.
+    """
+    t = ev_l[ev_l["is_shot"] & ~a_qualif(ev_l, "OwnGoal") & ~a_qualif(ev_l, "Penalty")]
+    t = t[t["type"].isin(["Goal", "SavedShot"]) & ~a_qualif(t, "Blocked")]
+    res = {}
+    for z in ZONES_BUT:
+        c = t[a_qualif(t, z)]
+        if len(c):
+            res[z] = {"cadres": int(len(c)), "pct_arrets": round(float((c["type"] != "Goal").mean()) * 100, 1)}
+    res["total"] = {"cadres": int(len(t)), "pct_arrets": round(float((t["type"] != "Goal").mean()) * 100, 1)}
+    # repères par zone de tir (surface de but, axe de la surface…), surface de frappe et situation
+    t = t.assign(zone_tir=[zone_tir(a, b) for a, b in zip(t["x"], t["y"])],
+                 corps=np.where(a_qualif(t, "Head"), "Tête", "Pied"),
+                 situation=np.select([a_qualif(t, "FromCorner") | a_qualif(t, "SetPiece") | a_qualif(t, "DirectFreekick")
+                                      | a_qualif(t, "ThrowinSetPiece"), a_qualif(t, "FastBreak")],
+                                     ["Coup de pied arrêté", "Contre-attaque"], default="Jeu placé"))
+    for col in ("zone_tir", "corps", "situation"):
+        res[col] = {k: {"cadres": int(len(g)), "pct_arrets": round(float((g["type"] != "Goal").mean()) * 100, 1)}
+                    for k, g in t.groupby(col)}
+    (DOSSIER_DONNEES / "gardiens_ligue.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def valider_xg(ev_l):
@@ -1630,6 +1665,7 @@ def main():
                 comparatif = pd.DataFrame(lignes)
                 executer("Indicateurs (avec comparatif ligue)", finaliser, comparatif)
                 executer("Contrôle du modèle xG", valider_xg, ev_l)
+                executer("Repère gardiens (zones du but)", gardiens_ligue, ev_l)
                 # Tirs pour / contre de NOTRE équipe (blocs « menaces » et « armes » de la synthèse)
                 if ADVERSAIRE_DU_MATCH in equipes:
                     def tirs_notre_equipe():
@@ -1643,6 +1679,10 @@ def main():
     if COMPETITIONS_EUROPE and CACHE_SEUL and not (DOSSIER_DONNEES / "whoscored_calendrier_europe.csv").exists():
         log("  ⓘ Europe : pas encore téléchargée (relancer une fois avec CACHE_SEUL = False)")
     elif COMPETITIONS_EUROPE:
+        try:                                  # on ferme le Chrome du championnat avant d'en ouvrir un pour l'Europe
+            ws._driver.quit()
+        except Exception:
+            pass
         res_eu = executer("Ouverture de WhoScored (Europe)", ouvrir_europe)
         if res_eu:
             ws_eu, cal_eu = res_eu
