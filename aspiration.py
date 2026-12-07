@@ -74,6 +74,13 @@ COMPARAISON_LIGUE = True            # True = télécharge les championnats ci-de
 LIGUES_COMPARAISON = ["ESP-La Liga", "FRA-Ligue 1"]   # championnats comparés (celui de l'équipe en premier)
 UTILISER_UNDERSTAT = True           # False = ne pas essayer Understat (xG maison uniquement)
 
+# Coupes d'Europe de l'équipe analysée (matchs AJOUTÉS à part : l'appli permet de choisir Liga / Europe / tout).
+# [] = ne pas les télécharger. Le nom WhoScored est « Région - Compétition », tel qu'affiché sur whoscored.com.
+COMPETITIONS_EUROPE = ["INT-Europa League"]
+NOMS_WHOSCORED_EUROPE = {"INT-Europa League": "Europe - UEFA Europa League",
+                         "INT-Champions League": "Europe - UEFA Champions League",
+                         "INT-Conference League": "Europe - UEFA Conference League"}
+
 NB_MATCHS_FORME = 5                 # nombre de matchs pour la « forme » (1.1)
 MINUTES_MIN_JOUEUR = 300            # minutes minimum pour classer un joueur
 FENETRE_RECUP_TIR_S = 15            # récupération → tir en moins de N secondes (5.2, 6.2)
@@ -88,6 +95,7 @@ DOSSIER_PROJET = Path(__file__).resolve().parent
 DOSSIER_DONNEES = DOSSIER_PROJET / "000_Extraction_des_donnees"
 DOSSIER_DONNEES.mkdir(parents=True, exist_ok=True)
 CACHE_SOCCERDATA = Path(os.environ.get("SOCCERDATA_DIR", Path.home() / "soccerdata")) / "data"   # cache de soccerdata
+SORTIE = {"dossier": DOSSIER_DONNEES}   # dossier où « sauver » écrit (sous-dossiers europe / toutes pour l'Europe)
 
 # =====================================================================================
 # 2. REPÈRES DU TERRAIN ET CONSTANTES
@@ -155,7 +163,8 @@ def executer(nom_etape, fonction, *args, **kwargs):
 
 def sauver(df, nom_fichier):
     """Enregistre un tableau en CSV (séparateur ; et virgule décimale, lisible dans Excel)."""
-    df.to_csv(DOSSIER_DONNEES / nom_fichier, index=False, sep=";", decimal=",", encoding="utf-8-sig")
+    SORTIE["dossier"].mkdir(parents=True, exist_ok=True)
+    df.to_csv(SORTIE["dossier"] / nom_fichier, index=False, sep=";", decimal=",", encoding="utf-8-sig")
     log(f"    → {nom_fichier} ({len(df)} lignes)")
 
 
@@ -272,16 +281,16 @@ def telecharger_understat():
     return matchs, tirs
 
 
-def ouvrir_cache_seul():
+def ouvrir_cache_seul(nom_calendrier="whoscored_calendrier_ligue.csv"):
     """
     Lecteur « hors ligne » : relit le calendrier déjà enregistré et les matchs déjà en cache
     (dossier soccerdata), sans ouvrir Chrome. Les événements sont mis en forme par soccerdata,
     exactement comme lors d'un téléchargement normal.
     """
     import soccerdata as sd
-    fichier_cal = DOSSIER_DONNEES / "whoscored_calendrier_ligue.csv"
+    fichier_cal = DOSSIER_DONNEES / nom_calendrier
     if not fichier_cal.exists():
-        raise RuntimeError("CACHE_SEUL = True mais aucun calendrier enregistré : lance d'abord une extraction normale.")
+        raise RuntimeError(f"CACHE_SEUL = True mais {nom_calendrier} n'existe pas : lance d'abord une extraction normale.")
     cal = pd.read_csv(fichier_cal, sep=";", decimal=",", encoding="utf-8-sig")
     cal["season"] = cal["season"].astype(str)
     dossier = CACHE_SOCCERDATA / "WhoScored"
@@ -323,6 +332,76 @@ def ouvrir_whoscored():
     cal = cal[joues].copy()
     sauver(cal, "whoscored_calendrier_ligue.csv")
     return ws, cal
+
+
+def declarer_competitions_europe():
+    """
+    soccerdata ne connaît pas les coupes d'Europe sur WhoScored : on les lui déclare dans son fichier
+    league_dict.json (dossier config de soccerdata). À faire AVANT le premier « import soccerdata ».
+    """
+    if not COMPETITIONS_EUROPE:
+        return
+    dossier = Path(os.environ.get("SOCCERDATA_DIR", Path.home() / "soccerdata")) / "config"
+    dossier.mkdir(parents=True, exist_ok=True)
+    fichier = dossier / "league_dict.json"
+    actuel = json.loads(fichier.read_text(encoding="utf-8")) if fichier.exists() else {}
+    for c in COMPETITIONS_EUROPE:
+        actuel[c] = {"WhoScored": NOMS_WHOSCORED_EUROPE.get(c, c), "season_start": "Jul", "season_end": "Jun"}
+    fichier.write_text(json.dumps(actuel, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def ouvrir_europe():
+    """Calendrier des matchs européens DE L'ÉQUIPE (déjà joués, avant le match préparé)."""
+    if CACHE_SEUL:
+        return ouvrir_cache_seul("whoscored_calendrier_europe.csv")
+    import soccerdata as sd
+    ws = sd.WhoScored(leagues=COMPETITIONS_EUROPE, seasons=SAISON, headless=False)
+    cal = ws.read_schedule().reset_index()
+    dates = pd.to_datetime(cal["date"], utc=True)
+    joues = (dates < pd.Timestamp.now(tz="UTC")) & (dates < pd.Timestamp(DATE_DU_MATCH, tz="UTC"))
+    equipe = (cal["home_team"] == EQUIPE_WHOSCORED) | (cal["away_team"] == EQUIPE_WHOSCORED)
+    cal = cal[joues & equipe].copy()
+    if cal.empty:
+        log(f"    ⓘ aucun match européen trouvé pour '{EQUIPE_WHOSCORED}'")
+    sauver(cal, "whoscored_calendrier_europe.csv")
+    return ws, cal
+
+
+def table_postes(game_ids, equipe):
+    """
+    Postes OFFICIELS (Opta, via WhoScored) de chaque joueur, match par match : poste annoncé (GK, DC, DML,
+    FW…) et case occupée dans le schéma (profondeur 0-10, largeur 0-10, 10 = côté gauche), avec les minutes
+    passées dans chaque case (les remplaçants prennent la case du joueur qu'ils remplacent).
+    """
+    import glob
+    lignes = []
+    for gid in game_ids:
+        fichiers = glob.glob(str(CACHE_SOCCERDATA / "WhoScored" / "events" / "*" / f"{int(gid)}.json"))
+        if not fichiers:
+            continue
+        try:
+            d = json.loads(Path(fichiers[0]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for cote in ("home", "away"):
+            t = d.get(cote) or {}
+            if t.get("name") != equipe:
+                continue
+            noms = {p["playerId"]: p.get("name") for p in t.get("players", [])}
+            poste_annonce = {p["playerId"]: p.get("position") for p in t.get("players", [])}
+            titulaire = {p["playerId"]: bool(p.get("isFirstEleven")) for p in t.get("players", [])}
+            for f in t.get("formations", []):
+                duree = max(0, (f.get("endMinuteExpanded") or 0) - (f.get("startMinuteExpanded") or 0))
+                cases = f.get("formationPositions", [])
+                for pid, slot in zip(f.get("playerIds", []), f.get("formationSlots", [])):
+                    if not slot or slot > len(cases):
+                        continue
+                    c = cases[slot - 1]
+                    lignes.append({"game_id": gid, "player_id": pid, "player": noms.get(pid),
+                                   "poste": poste_annonce.get(pid), "titulaire": titulaire.get(pid, False),
+                                   "systeme": "-".join(str(f.get("formationName", ""))),
+                                   "profondeur": c.get("vertical"), "largeur": c.get("horizontal"), "minutes": duree})
+    return pd.DataFrame(lignes)
 
 
 def telecharger_evenements(ws, ids):
@@ -1355,7 +1434,13 @@ def ecrire_fichiers_equipe(m, tab):
                                                .agg(lambda s: s.value_counts().idxmax() if len(s) else ""))
     pm["xg_cpa"] = pm["game_id"].map(tp[(tp["camp"] == "pour") & tp["situation"].isin(
         ["Corner", "Coup franc direct", "Autre CPA"])].groupby("game_id")["xg"].sum()).fillna(0)
+    if "competition" in v.columns:
+        pm["competition"] = pm["game_id"].map(v.drop_duplicates("game_id").set_index("game_id")["competition"])
     sauver(pm, "t1_matchs.csv")
+    try:
+        sauver(table_postes(pm["game_id"].tolist(), EQUIPE_WHOSCORED), "t1_postes.csv")
+    except Exception as erreur:          # les postes officiels sont un plus : l'appli sait s'en passer
+        log(f"    ⓘ postes officiels indisponibles : {erreur}")
     sauver(tab["formations"].drop(columns=["joueurs_formation", "postes_formation"]), "t1_formations.csv")
     sauver(tab["titulaires"], "t1_titulaires.csv")
     sauver(tab["relances"][["game_id", "date", "player", "x", "y", "end_x", "end_y", "longueur_m", "type_relance",
@@ -1387,6 +1472,29 @@ def ecrire_fichiers_equipe(m, tab):
     sauver(tab["corners_subis"][["game_id", "date", "adversaire", "cote", "trajectoire", "zone_chute", "x", "y", "end_x",
                                  "end_y", "premier_ballon", "premier_ballon_joueur"]], "t9_corners_subis.csv")
     sauver(tab["joueurs"].sort_values("minutes", ascending=False), "t10_joueurs.csv")
+
+
+def ecrire_perimetre(nom, ev_p, comparatif, avec_leve):
+    """
+    Refait TOUS les fichiers de l'équipe sur un sous-ensemble de matchs (ex. « europe ») dans
+    000_Extraction_des_donnees/<nom>. Les rangs comparent ces chiffres aux clubs de championnat.
+    """
+    SORTIE["dossier"] = DOSSIER_DONNEES / nom
+    try:
+        m, tab = details_equipe(ev_p, None, avec_leve)
+        ecrire_fichiers_equipe(m, tab)
+        comp = comparatif.copy()
+        if "equipe" in comp.columns and EQUIPE_WHOSCORED in set(comp["equipe"]):
+            for cle, val_ in m.items():
+                if cle in comp.columns and cle != "equipe":
+                    comp.loc[comp["equipe"] == EQUIPE_WHOSCORED, cle] = val_
+        sauver(construire_indicateurs(m, tab, comp, None), "indicateurs_cles.csv")
+        meta = json.loads((DOSSIER_DONNEES / "meta.json").read_text(encoding="utf-8"))
+        meta.update({"perimetre": nom, "nb_matchs": int(m["matchs"]),
+                     "extrait_le": datetime.now().isoformat(timespec="seconds")})
+        (SORTIE["dossier"] / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    finally:
+        SORTIE["dossier"] = DOSSIER_DONNEES
 
 
 def details_equipe(ev, tirs_us, avec_leve):
@@ -1429,6 +1537,7 @@ def classement_understat(matchs):
 def main():
     global XG_SOURCE
     debut = time.time()
+    declarer_competitions_europe()
     log("=" * 70)
     log(f"Extraction : {EQUIPE_WHOSCORED} (adversaire de {ADVERSAIRE_DU_MATCH}) — match du {DATE_DU_MATCH}")
     log("=" * 70)
@@ -1463,6 +1572,8 @@ def main():
         sauver(pd.DataFrame(RAPPORT), "rapport_extraction.csv")
         return
     ev = executer("Préparation des événements", preparer_evenements, brut, cal)
+    if ev is not None:
+        ev["competition"] = "Liga"
     avec_leve = bool(a_qualif(ev, "Chipped").any())   # le qualificatif « ballon levé » existe-t-il ?
 
     # ---------- 3. Calculs et fichiers de l'équipe (l'application est utilisable dès ici) ----------
@@ -1527,6 +1638,27 @@ def main():
                         sauver(tn[["game_id", "date", "adversaire", "camp", "period", "minute", "player", "x", "y", "xg",
                                    "but", "zone", "situation", "type_action", "partie_corps"]], "nous_tirs.csv")
                     executer(f"Tirs de {ADVERSAIRE_DU_MATCH}", tirs_notre_equipe)
+
+    # ---------- 5. Coupe d'Europe : fichiers « europe » et « toutes » (l'appli propose le choix) ----------
+    if COMPETITIONS_EUROPE and CACHE_SEUL and not (DOSSIER_DONNEES / "whoscored_calendrier_europe.csv").exists():
+        log("  ⓘ Europe : pas encore téléchargée (relancer une fois avec CACHE_SEUL = False)")
+    elif COMPETITIONS_EUROPE:
+        res_eu = executer("Ouverture de WhoScored (Europe)", ouvrir_europe)
+        if res_eu:
+            ws_eu, cal_eu = res_eu
+            log(f"    {len(cal_eu)} match(s) européen(s) de {EQUIPE_WHOSCORED}")
+            brut_eu = executer("Événements des matchs européens", telecharger_evenements, ws_eu,
+                               cal_eu["game_id"].tolist()) if len(cal_eu) else None
+            if brut_eu is not None and not brut_eu.empty:
+                cal_tout = pd.concat([cal[cal["game_id"].isin(ids_equipe)], cal_eu], ignore_index=True)
+                ev_tout = executer("Préparation (toutes compétitions)", preparer_evenements,
+                                   pd.concat([brut, brut_eu], ignore_index=True), cal_tout)
+                if ev_tout is not None:
+                    ids_eu = set(cal_eu["game_id"])
+                    ev_tout["competition"] = np.where(ev_tout["game_id"].isin(ids_eu), "Europe", "Liga")
+                    executer("Fichiers Europe", ecrire_perimetre, "europe", ev_tout[ev_tout["game_id"].isin(ids_eu)],
+                             comparatif, avec_leve)
+                    executer("Fichiers toutes compétitions", ecrire_perimetre, "toutes", ev_tout, comparatif, avec_leve)
 
     log("=" * 70)
     erreurs = [r for r in RAPPORT if r["statut"] == "ERREUR"]
