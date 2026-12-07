@@ -1,37 +1,37 @@
 ﻿etape;statut;message;duree_s
-Téléchargement Understat (facultatif);ERREUR;Understat renvoie une réponse illisible : le script continue avec le xG maison.;13
-Ouverture de WhoScored et calendrier;OK;;208
-Événements des matchs de l'équipe;OK;;206
+Téléchargement Understat (facultatif);ERREUR;"0 TLS Client Error: failed to do request: Get ""https://understat.com/getStatData"": dial tcp: lookup understat.com on 172.16.10.1:53: dial udp 172.16.10.1:53: connect: network is unreachable for url: https://understat.com/getStatData";1
+Ouverture de WhoScored et calendrier;OK;;2
+Événements des matchs de l'équipe;OK;;1
 Préparation des événements;OK;;0
-Calculs de l'équipe analysée;OK;;6
-Écriture des fichiers de l'équipe;OK;;1
+Calculs de l'équipe analysée;OK;;4
+Écriture des fichiers de l'équipe;OK;;4
 Indicateurs (sans comparatif ligue);OK;;0
-Événements des championnats comparés;OK;;231
-Préparation des événements de la ligue;OK;;4
+Événements des championnats comparés;OK;;22
+Préparation des événements de la ligue;OK;;5
 Métriques — Angers;OK;;1
 Métriques — Athletic Club;OK;;1
 Métriques — Atletico Madrid;OK;;1
 Métriques — Auxerre;OK;;1
-Métriques — Barcelona;OK;;1
-Métriques — Brest;OK;;2
-Métriques — Celta Vigo;OK;;2
-Métriques — Deportivo Alaves;OK;;2
-Métriques — Deportivo de A Coruna;OK;;2
-Métriques — Elche;OK;;2
-Métriques — Espanyol;OK;;2
-Métriques — Getafe;OK;;2
-Métriques — Le Havre;OK;;2
-Métriques — Le Mans;OK;;2
-Métriques — Lens;OK;;2
-Métriques — Levante;OK;;2
-Métriques — Lille;OK;;2
-Métriques — Lorient;OK;;2
-Métriques — Lyon;OK;;2
-Métriques — Malaga;OK;;2
-Métriques — Marseille;OK;;2
-Métriques — Monaco;OK;;2
-Métriques — Nice;OK;;3
-Métriques — Osasuna;OK;;2
+Métriques — Barcelona;OK;;2
+Métriques — Brest;OK;;1
+Métriques — Celta Vigo;OK;;1
+Métriques — Deportivo Alaves;OK;;1
+Métriques — Deportivo de A Coruna;OK;;1
+Métriques — Elche;OK;;1
+Métriques — Espanyol;OK;;1
+Métriques — Getafe;OK;;1
+Métriques — Le Havre;OK;;1
+Métriques — Le Mans;OK;;1
+Métriques — Lens;OK;;1
+Métriques — Levante;OK;;1
+Métriques — Lille;OK;;1
+Métriques — Lorient;OK;;1
+Métriques — Lyon;OK;;1
+Métriques — Malaga;OK;;1
+Métriques — Marseille;OK;;1
+Métriques — Monaco;OK;;1
+Métriques — Nice;OK;;1
+Métriques — Osasuna;OK;;1
 Métriques — Paris FC;OK;;1
 Métriques — Paris Saint-Germain;OK;;1
 Métriques — Racing Santander;OK;;1
@@ -42,7 +42,7 @@ Métriques — Real Sociedad;OK;;1
 Métriques — Rennes;OK;;1
 Métriques — Sevilla;OK;;1
 Métriques — Strasbourg;OK;;1
-Métriques — Toulouse;OK;;1
+Métriques — Toulouse;OK;;2
 Métriques — Troyes;OK;;1
 Métriques — Valencia;OK;;1
 Métriques — Villarreal;OK;;1

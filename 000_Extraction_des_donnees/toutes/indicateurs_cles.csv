@@ -26,6 +26,6 @@
 9.1;9;xG concédés sur CPA;0,18 / match;12 % des buts encaissés;xg_cpa_concede_match;0,178094097089445;0,26637794170277856;7e / 38;7,0;38;-1;Point fort;False;xG estimé (modèle maison)
 9.2;9;Zone visée par les adversaires;Point de penalty · 36 %;des corners subis;;;;;;0;0;;False;WhoScored
 9.3;9;Premier ballon gagné (corners subis);68 %;;premier_ballon_pct;67,74193548387096;69,85965997324232;24e / 38;24,0;38;1;Dans la moyenne;True;WhoScored
-10.1;10;Menace n° 1;Carl Starfelt;0,8 grosses occ. / 90 · 1,4 passes → tir / 90 · 1 but(s);;;;;;0;0;;False;WhoScored (Opta)
+10.1;10;Menace n° 1;Pablo Durán;0,8 grosses occ. / 90 · 0,2 passes → tir / 90 · 4 but(s);;;;;;0;0;;False;WhoScored (Opta)
 10.2;10;Créateur;Marcos Alonso;90 ballons / 90 · 390 m gagnés / 90;;;;;;0;0;;False;WhoScored
 10.3;10;Maillon faible;Ferran Jutglà;7,1 pertes · 0,5 dribbles subis · 2,0 duels aériens perdus / 90;;;;;;0;0;;False;WhoScored
