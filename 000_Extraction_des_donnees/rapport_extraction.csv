@@ -1,12 +1,13 @@
 ﻿etape;statut;message;duree_s
-Ouverture de WhoScored et calendrier;OK;;1
+Téléchargement Understat (facultatif);ERREUR;Failed to download the required TLS library.;3
+Ouverture de WhoScored et calendrier;OK;;0
 Événements des matchs de l'équipe;OK;;1
 Préparation des événements;OK;;0
-Calculs de l'équipe analysée;OK;;2
+Calculs de l'équipe analysée;OK;;3
 Écriture des fichiers de l'équipe;OK;;0
 Indicateurs (sans comparatif ligue);OK;;0
-Événements des championnats comparés;OK;;15
-Préparation des événements de la ligue;OK;;4
+Événements des championnats comparés;OK;;23
+Préparation des événements de la ligue;OK;;6
 Métriques — Angers;OK;;1
 Métriques — Athletic Club;OK;;1
 Métriques — Atletico Madrid;OK;;1
