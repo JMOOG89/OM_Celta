@@ -1294,6 +1294,15 @@ def carte_kpi(id_):
     if bool(r.get("approx", False)):
         pastilles += '<span class="pill" style="background:#FFF4E0;color:#92400E">≈ approximation</span>'
     detail = r["detail"] if isinstance(r["detail"], str) else ""
+    valeur = r["valeur"]
+    role_10 = {"10.1": "menace", "10.2": "createur", "10.3": "faible"}.get(id_)
+    if role_10:                     # mêmes joueurs que la Synthèse et le Résumé (un seul calcul : joueurs_cles)
+        try:
+            cles_, js_ = joueurs_cles()
+            valeur = cles_[role_10]
+            detail = detail_joueur(valeur, role_10, js_)
+        except Exception:
+            pass
     bord = couleur_valeur if statut_ in ("Point fort", "Point faible") else "#E1E4DC"
     xg_estime = "xG" in str(r["source"]) and "Understat" not in str(r["source"])
     fiab_k = "approx" if bool(r.get("approx", False)) or xg_estime else FIAB_IND.get(id_, "ok")
@@ -1303,7 +1312,7 @@ def carte_kpi(id_):
                         str(r["source"]).replace("xG maison", "xG estimé (modèle maison)"))
     st.markdown(f'<div class="carte" style="border-top:4px solid {bord}">'
                 f'<div class="kl">{point_fiab(fiab_k, 10)}★ {id_} · {r["libelle"]}</div>'
-                f'<div class="kv" style="color:{couleur_valeur}">{r["valeur"]}</div>'
+                f'<div class="kv" style="color:{couleur_valeur}">{valeur}</div>'
                 f'<div class="kl">{detail}</div>{pastilles}'
                 f'<div class="kl" style="margin-top:4px;font-size:11px">Source : {source_txt}</div></div>',
                 unsafe_allow_html=True)
@@ -1351,8 +1360,8 @@ OR_RESUME, FOND_RESUME = "#B7791F", "#FFFBEB"     # couleur propre au Résumé (
 #   FORCE     = force de l'équipe : ils dominent et peuvent nous BLOQUER        → bleu
 #   FAILLE    = faille défensive : nettement moins bons, on peut MARQUER là     → vert foncé
 #   FAIBLESSE = faiblesse de l'équipe : moins bons, sans consigne de but directe → orange
-TON_RESUME = {"menace": ("#C8102E", "#FEE2E2", "MENACE"), "force": ("#1D4ED8", "#DBEAFE", "FORCE"),
-              "faille": ("#14532D", "#DCFCE7", "FAILLE"), "faiblesse": ("#EA580C", "#FFEDD5", "FAIBLESSE"),
+TON_RESUME = {"menace": ("#B91C1C", "#FEE2E2", "MENACE"), "force": ("#1E3A8A", "#DBEAFE", "FORCE"),
+              "faille": ("#14532D", "#DCFCE7", "FAILLE"), "faiblesse": ("#B45309", "#FEF3C7", "FAIBLESSE"),
               "style": ("#1F3A5A", "#EFF4FA", "STYLE"), "norme": ("#64748B", "#F1F5F9", "DANS LA NORME")}
 # Domaine de chaque indicateur : « att » = leur attaque (danger pour nous), « def » = leur défense (où l'on peut
 # marquer), « ctrl » = leur maîtrise du jeu sans lien direct avec nos buts (pressing, territoire, duels).
@@ -1405,7 +1414,7 @@ def frise_html(pos, sens, couleur):
             f'<span>{gauche}</span><span>médiane ┆</span><span>{droite}</span></div>')
 
 
-def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok", frise="", haut_ind=34):
+def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok", frise="", haut_ind=46):
     """
     Une colonne du Résumé : indicateur (valeur + rang) → conclusion → consigne. Chaque étage a une hauteur
     FIXE : les 3 cartes ont la même taille et la valeur, la conclusion et la consigne sont à la même hauteur.
@@ -1416,7 +1425,7 @@ def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok",
     t_rang = 12 if len(str(rang)) <= 16 else 10.5
     t_concl = 15.5 if len(conclusion) <= 26 else (14 if len(conclusion) <= 36 else 12.5)
     t_cons = 14.5 if len(consigne) <= 30 else (13 if len(consigne) <= 44 else 12)
-    t_ind = 12 if len(indicateur) <= 45 else 11
+    t_ind = 12 if len(indicateur) <= 60 else (11 if len(indicateur) <= 95 else 10)
     return (f'<div style="background:#fff;border:2px solid {c};border-radius:10px;overflow:hidden;height:100%">'
             f'<div style="background:{c};color:#fff;font-weight:800;font-size:12.5px;padding:3px 10px;letter-spacing:0.4px;'
             f'height:24px;box-sizing:border-box">{lib}</div><div style="padding:6px 10px 8px 10px">'
@@ -1430,6 +1439,194 @@ def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok",
             f'<div style="{ligne};font-size:{t_concl}px;line-height:1.2;font-weight:800;color:{TEXTE};height:42px">{conclusion}</div>'
             f'<div style="{ligne};font-size:{t_cons}px;line-height:1.2;font-weight:700;color:{c};background:{fond};'
             f'border-radius:6px;padding:0 8px;height:46px;margin-top:2px">→ {consigne}</div></div></div>')
+
+
+# Textes CLAIRS de chaque indicateur : (ce qui est compté, (conclusion, consigne) si le Celta est BON,
+# (conclusion, consigne) s'il est MOINS BON). On précise toujours attaque / défense ; les consignes sur leurs
+# forces restent nuancées (« possible, mais… ») et les pistes sur leurs faiblesses aussi (« peut être une option »).
+CLAIRS = {
+    "points_5": ("points pris sur leurs 5 derniers matchs (sur 15 possibles)",
+                 ("En confiance : bonne série", "Les prendre au sérieux dès l'entrée"),
+                 ("Série négative : équipe qui doute", "Mettre de l'intensité tôt : un but peut les faire douter")),
+    "buts_moins_xg": ("buts marqués moins buts attendus (xG) sur la saison",
+                      ("Efficaces devant le but", "Limiter leurs tirs : ils transforment bien"),
+                      ("Maladroits devant le but", "Piste : ils gâchent, mais ne leur laisser aucune occasion franche")),
+    "xg_match": ("xG créés par match (quantité et qualité de leurs occasions)",
+                 ("Attaque qui se crée beaucoup d'occasions", "Rester compacts, ne pas se découvrir"),
+                 ("Attaque qui se crée peu d'occasions", "Piste : on peut défendre plus haut, avec des risques mesurés")),
+    "xg_concede_match": ("xG concédés par match (occasions laissées à l'adversaire)",
+                         ("Défense qui laisse peu d'occasions", "Être patients : les occasions seront rares"),
+                         ("Défense qui laisse beaucoup d'occasions", "Les attaquer d'entrée, multiplier les situations")),
+    "buts_pour_match": ("buts marqués par match",
+                        ("Marquent beaucoup", "Rester concentrés sur chaque action"),
+                        ("Marquent peu", "Piste : un but d'avance pèse lourd contre eux")),
+    "buts_contre_match": ("buts encaissés par match",
+                          ("Défense qui encaisse peu", "Être patients, user leur bloc"),
+                          ("Défense qui encaisse beaucoup", "Les attaquer d'entrée")),
+    "field_tilt": ("part des passes jouées dans le dernier tiers (domination du terrain)",
+                   ("Dominent le terrain", "Accepter de défendre, puis contre-attaquer vite"),
+                   ("Jouent peu dans notre moitié", "Piste : les repousser dans leur camp")),
+    "possession": ("possession du ballon (estimée par les passes)",
+                   ("Aiment avoir le ballon", "Presser pour casser leur circulation"),
+                   ("Laissent le ballon à l'adversaire", "Construire patiemment, sans précipitation")),
+    "relances_courtes_pct": ("relances de leur gardien jouées court",
+                             ("Relancent court depuis le gardien", "Presser la première passe"),
+                             ("Leur gardien joue long", "Gagner le 1er duel et le 2e ballon")),
+    "passes_prog_match": ("passes qui font avancer le ballon vers le but, par match",
+                          ("Font vite avancer le ballon", "Couper les passes verticales vers leurs attaquants"),
+                          ("Font peu avancer le ballon", "Piste : presser au milieu, ils jouent latéral")),
+    "pertes_tiers_def_match": ("ballons perdus dans leur propre tiers (près de leur but), par match",
+                               ("Relance propre : peu de pertes près de leur but",
+                                "Le pressing haut reste utile, mais rapportera peu de ballons"),
+                               ("Perdent des ballons près de leur but", "Presser haut leur relance")),
+    "recup_hautes_match": ("ballons qu'ils récupèrent dans notre moitié (40 derniers mètres), par match",
+                           ("Récupèrent beaucoup de ballons haut", "Relancer long ou par les côtés, éviter l'axe court"),
+                           ("Récupèrent peu de ballons haut", "Piste : on peut construire court")),
+    "pct_aeriens_gagnes": ("duels aériens gagnés sur tout le terrain",
+                           ("Dominent dans les airs", "Éviter de jouer long sur eux"),
+                           ("Perdent souvent dans les airs", "Piste : jeu long sur nos grands, bien suivre le 2e ballon")),
+    "pct_Axe": ("actions de leur dernier tiers jouées dans l'axe",
+                ("Attaquent beaucoup par l'axe", "Milieu compact, fermer l'intérieur"),
+                ("Attaquent surtout par les côtés", "Défendre les côtés en priorité")),
+    "entrees_surface_match": ("entrées dans notre surface (passe, centre ou conduite), par match",
+                              ("Entrent souvent dans la surface", "Défendre la surface en nombre"),
+                              ("Entrent peu dans la surface", "Piste : bloc compact, ils frapperont de loin")),
+    "entrees_suivies_tir_pct": ("entrées dans notre surface suivies d'un tir (en 10 s)",
+                                ("Entrent et frappent vite", "Fermer le tireur dès l'entrée"),
+                                ("Entrent dans la surface sans frapper", "Piste : défendre debout, sans plonger")),
+    "centres_match": ("centres en jeu par match",
+                      ("Équipe qui centre beaucoup", "Fermer les côtés, doubler au 2e poteau"),
+                      ("Centrent peu", "Serrer l'axe")),
+    "centres_reussis_pct": ("centres qui trouvent un partenaire",
+                            ("Centres précis", "Empêcher le centre à la source"),
+                            ("Centres imprécis", "Piste : laisser centrer, gagner le duel")),
+    "passes_surface_match": ("passes réussies reçues dans notre surface (hors CPA), par match",
+                             ("Trouvent souvent des joueurs dans la surface", "Milieux qui redescendent dans la surface"),
+                             ("Trouvent peu de joueurs dans la surface", "Piste : bloc bas compact, ils devront frapper de loin")),
+    "xg_centre_match": ("xG de leurs tirs qui suivent un de leurs centres (dans les 6 s, 2e ballon compris)",
+                        ("Dangereux sur leurs centres", "Fermer le centreur, doubler au 2e poteau"),
+                        ("Leurs centres créent peu de danger", "Piste : protéger l'axe plutôt que sortir sur le centreur")),
+    "xg_par_centre": ("xG moyen créé par chacun de leurs centres",
+                      ("Chaque centre est dangereux", "Fermer le centreur en priorité"),
+                      ("Leurs centres créent peu de danger", "Piste : protéger l'axe")),
+    "tirs_match": ("tirs par match",
+                   ("Tirent beaucoup", "Rester devant le tireur, bloquer les frappes"),
+                   ("Tirent peu", "Piste : peu de tirs, mais vigilance sur chacun")),
+    "xg_par_tir": ("xG moyen par tir (qualité de leurs occasions)",
+                   ("Se créent des tirs de qualité", "Fermer les zones de frappe proches du but"),
+                   ("Tirent surtout de loin ou mal placés", "Piste : les laisser frapper de loin plutôt que plonger")),
+    "pct_tirs_surface": ("tirs pris dans la surface",
+                         ("Frappent surtout dans la surface", "Protéger la surface"),
+                         ("Frappent souvent de loin", "Piste : ne pas plonger, contrer la frappe")),
+    "xg_tete_match": ("xG de leurs tirs de la tête, par match",
+                      ("Dangereux de la tête", "Nos meilleurs joueurs de tête sur leurs cibles"),
+                      ("Peu dangereux de la tête", "Piste : pas besoin de sur-marquer dans les airs")),
+    "xg_axe_match": ("xG de leurs tirs pris dans l'axe du but (largeur des 6 m)",
+                     ("Dangereux dans l'axe du but", "Centraux qui restent dans l'axe"),
+                     ("Peu de danger dans l'axe du but", "Piste : serrer l'intérieur, les pousser sur les côtés")),
+    "pct_xg_cpa": ("part de leurs xG qui vient des coups de pied arrêtés",
+                   ("Comptent beaucoup sur les CPA", "Éviter les fautes et corners inutiles"),
+                   ("Créent peu sur coups de pied arrêtés", "Défendre les CPA sans sur-marquage")),
+    "contres_tir_match": ("contre-attaques menées jusqu'au tir, par match",
+                          ("Contre-attaquent souvent", "Garder 2 joueurs derrière le ballon"),
+                          ("Contre-attaquent peu", "Piste : on peut monter en nombre, avec un joueur de couverture")),
+    "recup_tir_match": ("récupérations suivies d'un tir en moins de 15 s, par match",
+                        ("Rapides après la récupération", "Sécuriser nos pertes de balle"),
+                        ("Lents après la récupération", "Piste : le contre-pressing peut être une bonne option")),
+    "xg_recup15_match": ("xG de leurs tirs dans les 15 s après une récupération, par match",
+                         ("Dangereux en transition", "2 joueurs derrière le ballon à la perte"),
+                         ("Peu dangereux en transition", "Piste : attaquer en nombre est possible, sans oublier la couverture")),
+    "tirs_concedes_contre_match": ("tirs qu'ils concèdent en contre-attaque, par match",
+                                   ("Bien protégés contre les contres", "Attaquer placé, avec patience"),
+                                   ("Exposés aux contre-attaques", "Chercher la contre-attaque dès la récupération")),
+    "xg_perte15_concede_match": ("xG qu'ils concèdent dans les 15 s après une de leurs pertes, par match",
+                                 ("Bien replacés après la perte", "La transition reste possible, mais sera moins payante"),
+                                 ("Lents à se replacer après la perte", "À la récupération : 1re passe vers l'avant")),
+    "ppda": ("passes laissées à l'adversaire avant une action défensive (PPDA ; bas = pressing intense)",
+             ("Pressing intense", "Si ça presse : relancer long ou par les côtés"),
+             ("Pressing peu intense", "Piste : on aura du temps pour construire court")),
+    "hauteur_def_m": ("hauteur moyenne de leurs actions défensives",
+                      ("Défendent haut", "Jouer dans leur dos"),
+                      ("Défendent bas", "Patience, jeu entre les lignes")),
+    "pct_arrets": ("tirs cadrés arrêtés par leur gardien (hors penalty)",
+                   ("Gardien décisif", "Frapper fort et placé plutôt que de loin"),
+                   ("Gardien qui arrête peu", "Cadrer souvent, frapper vite")),
+    "tirs_concedes_match": ("tirs qu'ils laissent à l'adversaire, par match",
+                            ("Laissent peu tirer", "Chaque occasion compte : être efficaces"),
+                            ("Laissent beaucoup tirer", "Multiplier les frappes")),
+    "xg_par_tir_concede": ("xG moyen des tirs qu'ils concèdent (qualité des occasions laissées)",
+                           ("Ne laissent que des tirs difficiles", "Chercher le tir dans la surface plutôt que de loin"),
+                           ("Laissent des tirs faciles", "Attaquer la surface, viser les tirs proches")),
+    "passes_surface_concedees_match": ("passes adverses réussies dans leur surface, par match",
+                                       ("Surface bien protégée", "Jouer en retrait et sur les 2es ballons"),
+                                       ("Surface ouverte aux passes", "Combiner court, appels dans la surface")),
+    "xg_centre_concede_match": ("xG qu'ils concèdent sur les tirs qui suivent un centre adverse "
+                                "(dans les 6 s, 2e ballon compris)",
+                                ("Défense solide sur les centres", "Centrer reste possible, mais privilégier le jeu au sol"),
+                                ("Défense qui laisse des occasions sur les centres", "Attaquer les côtés et centrer")),
+    "xg_tete_concede_match": ("xG qu'ils concèdent sur les tirs de la tête adverses, par match",
+                              ("Défense solide de la tête", "Centres aériens possibles, mais pas en priorité"),
+                              ("Défense qui laisse des têtes", "Centres aériens sur notre meilleur joueur de tête")),
+    "pct_xg_axe_concede": ("part des xG qu'ils concèdent dans l'axe du but",
+                           ("Protègent bien l'axe du but", "Passer par les côtés puis revenir dans l'axe"),
+                           ("Concèdent surtout dans l'axe du but", "Attaquer l'axe, frapper dans la surface")),
+    "pct_aeriens_surface_gagnes": ("duels aériens gagnés dans leur propre surface (en défense)",
+                                   ("Défense qui domine dans les airs", "Centres au sol ou en retrait plutôt qu'aériens"),
+                                   ("Défense qui perd les duels aériens dans sa surface",
+                                    "Centres aériens : on peut gagner les duels")),
+    "aeriens_surface_perdus_match": ("duels aériens perdus dans leur propre surface, par match",
+                                     ("Défense qui perd peu de duels aériens", "Centres au sol plutôt qu'aériens"),
+                                     ("Défense qui perd des duels aériens dans sa surface", "Centres aériens dans la surface")),
+    "xg_cpa_match": ("xG de leurs tirs sur coups de pied arrêtés offensifs, par match",
+                     ("Dangereux sur leurs CPA offensifs", "Éviter les fautes près de notre surface, marquer leurs cibles"),
+                     ("Peu dangereux sur leurs CPA offensifs", "Piste : défense de CPA simple, 2 joueurs prêts à contrer")),
+    "corners_match": ("corners qu'ils obtiennent par match",
+                      ("Obtiennent beaucoup de corners", "Éviter de concéder des corners inutiles"),
+                      ("Obtiennent peu de corners", "Peu de CPA à défendre")),
+    "pct_buts_cpa": ("part de leurs buts marqués sur coups de pied arrêtés",
+                     ("Marquent beaucoup sur CPA", "Zéro faute évitable près de notre surface"),
+                     ("Marquent peu sur CPA", "Défendre les CPA simplement")),
+    "pct_aeriens_off_gagnes": ("duels aériens gagnés dans notre dernier tiers (en attaque)",
+                               ("Gagnent les duels aériens en attaque", "Nos meilleurs de tête au marquage"),
+                               ("Perdent les duels aériens en attaque", "Piste : pas besoin de sur-marquer dans les airs")),
+    "xg_cpa_concede_match": ("xG qu'ils concèdent sur les coups de pied arrêtés adverses (leur défense de CPA)",
+                             ("Défense de CPA solide", "Nos CPA restent une arme, mais il faudra les varier"),
+                             ("Défense de CPA fragile", "Provoquer corners et fautes près de leur surface")),
+    "premier_ballon_pct": ("premiers ballons qu'ils gagnent sur les corners adverses (en défense)",
+                           ("Gagnent le 1er ballon sur les corners adverses", "Viser le 2e ballon et le retrait"),
+                           ("Perdent souvent le 1er ballon sur les corners adverses", "Corners aériens au premier poteau")),
+    "pct_buts_encaisses_cpa": ("part de leurs buts encaissés sur coups de pied arrêtés",
+                               ("Encaissent peu sur CPA", "Nos CPA restent une arme, mais il faudra les varier"),
+                               ("Encaissent beaucoup sur CPA", "Provoquer corners et fautes")),
+    "pct_xg_concede_dernier_quart": ("part des xG qu'ils concèdent après la 75e minute",
+                                     ("Défense qui tient en fin de match", "Faire la différence avant la fin"),
+                                     ("Défense qui craque en fin de match",
+                                      "Garder de l'énergie et des entrants offensifs pour le dernier quart d'heure")),
+    "pct_xg_cree_dernier_quart": ("part de leurs xG créés après la 75e minute",
+                                  ("Poussent en fin de match", "Rester concentrés jusqu'au bout, bien gérer les changements"),
+                                  ("S'éteignent en fin de match", "Piste : finir fort")),
+    "pct_xg_concede_2e_mt": ("part des xG qu'ils concèdent en 2e mi-temps",
+                             ("Défense plus solide en 2e mi-temps", "Chercher à marquer avant la pause"),
+                             ("Défense plus fragile en 2e mi-temps", "Accélérer après la pause")),
+    "xg_pour_6": ("xG qu'ils créent après la 75e minute, par match",
+                  ("Dangereux en fin de match", "Fermer le match, attention aux CPA"),
+                  ("Peu dangereux en fin de match", "Piste : on peut prendre plus de risques en fin de match")),
+    "xg_contre_6": ("xG qu'ils concèdent après la 75e minute, par match",
+                    ("Défense qui tient en fin de match", "Ne pas attendre la fin pour accélérer"),
+                    ("Défense qui craque après la 75e", "Garder du jus pour la fin")),
+    "xg_pour_1": ("xG qu'ils créent dans le premier quart d'heure, par match",
+                  ("Démarrent fort en attaque", "Être prêts dès le coup d'envoi"),
+                  ("Démarrent lentement en attaque", "Frapper fort d'entrée")),
+    "xg_contre_1": ("xG qu'ils concèdent dans le premier quart d'heure, par match",
+                    ("Défense solide en début de match", "Pas de panique si ça bloque au début"),
+                    ("Défense fragile en début de match", "Mettre l'intensité d'entrée")),
+    "sorties_aeriennes_match": ("sorties aériennes de leur gardien (ballons captés ou boxés), par match",
+                                ("Gardien qui sort beaucoup", "Centres tendus, entre lui et ses défenseurs"),
+                                ("Gardien qui reste sur sa ligne", "Centres au point de penalty, on attaque le ballon")),
+    "balayeur_match": ("sorties de leur gardien hors de sa surface, par match",
+                       ("Gardien qui sort loin de son but", "Frapper de loin quand il est avancé"),
+                       ("Gardien qui reste dans son but", "Profondeur dans le dos des centraux")),
+}
 
 
 def items_page(page, n=3):
@@ -1466,6 +1663,8 @@ def items_page(page, n=3):
     for ecart_, cle, pos in retenus[:n]:
         lib, unite, d, sens = info_cle(cle)
         fort, faible = (LECTURES[cle][4:6] if cle in LECTURES else TEXTES_RESUME[cle][4:6])
+        if cle in CLAIRS:                     # texte clair : ce qui est compté + attaque / défense précisée
+            lib, fort, faible = CLAIRS[cle]
         n, s_ = pos["n"], pos["serie"]
         fam = famille_indicateur(cle, pos)
         if fam == "norme":                    # ni force ni faille : on le dit plutôt que d'en faire une conclusion
@@ -1480,7 +1679,7 @@ def items_page(page, n=3):
             bon = pos["q"] >= 0.5
             rang = pos["rang"].replace(" sur ", " des ").replace("le meilleur des", "1er des").replace("le pire des", "dernier des")
             ton, (concl, cons) = fam, (fort if bon else faible)
-            if fam == "faiblesse":
+            if fam == "faiblesse" and not cons.startswith("Piste"):
                 cons = f"Piste : {cons[0].lower()}{cons[1:]}"
         items.append({"cle": cle, "ton": ton, "valeur": val_txt(cle, pos["v"]), "rang": rang, "lib": lib,
                       "concl": concl, "cons": cons, "fiab": fiab_de(cle), "pos": pos, "sens": sens, "ecart": ecart_,
@@ -1495,22 +1694,9 @@ def cartes_indicateurs(page):
 
 
 def cartes_joueurs_cles():
-    """Page Joueurs clés : les 3 joueurs (menace, créateur, maillon faible) au même format."""
-    defs = [("10.1", "menace", "Leur menace n° 1", "Toujours un joueur à son contact"),
-            ("10.2", "force", "Leur moteur du jeu", "Le presser dès sa réception"),
-            ("10.3", "faille", "Leur maillon faible", "L'attaquer en 1 contre 1, le presser")]
-    cartes = []
-    for id_, ton, concl, cons in defs:
-        if id_ not in IND.index:
-            continue
-        r = IND.loc[id_]
-        nom = str(r["valeur"])
-        ligne, statut = poste_de(nom)
-        detail = ", ".join(x_ for x_ in (NOMS_POSTE.get(ligne, ""), statut) if x_)
-        fiab = "approx" if bool(r.get("approx", False)) else FIAB_IND.get(id_, "ok")
-        cartes.append(carte_resume(ton, nom_court(nom), detail, str(r["detail"]), concl, cons, fiab, haut_ind=48))
-    return cartes
-
+    """Page Joueurs clés : les 3 joueurs (menace, moteur, maillon faible), consigne concrète pour chacun."""
+    return [carte_resume(i["ton"], i["valeur"], i["rang"], i["lib"], i["concl"].split(" : ")[0], i["cons"], "ok",
+                         haut_ind=46) for i in items_joueurs()]
 
 def fin_page():
     """Remplit le Résumé (cadre doré) : 3 colonnes « 1 indicateur → 1 conclusion → 1 consigne »."""
@@ -2019,18 +2205,21 @@ THEMES = [(1, "Identité & forme"), (2, "Construction"), (3, "Attaques"), (4, "F
 
 
 def items_joueurs():
-    """Les 3 joueurs clés au format des indicateurs (pour la Synthèse)."""
-    defs = [("10.1", "menace", "Menace n° 1", "Toujours un joueur à son contact"),
-            ("10.2", "force", "Moteur du jeu", "Le presser dès sa réception"),
-            ("10.3", "faille", "Maillon faible", "L'attaquer en 1 contre 1")]
+    """Les 3 joueurs clés (même choix que l'onglet 10), avec une consigne concrète pour chacun."""
+    try:
+        cles_, js = joueurs_cles()
+    except Exception:
+        return []
     items = []
-    for id_, ton, concl, cons in defs:
-        if id_ in IND.index:
-            nom = str(IND.loc[id_, "valeur"])
-            ligne, statut = poste_de(nom)
-            items.append({"ton": ton, "concl": f"{concl} : {nom_court(nom)}", "cons": cons,
-                          "valeur": nom_court(nom), "rang": NOMS_POSTE.get(ligne, ""), "nom": nom, "page": 10,
-                          "ecart": 0.5})
+    for role, ton, concl in (("menace", "menace", "Menace n° 1"), ("createur", "force", "Moteur du jeu"),
+                             ("faible", "faille", "Maillon faible")):
+        nom = cles_.get(role)
+        if not nom:
+            continue
+        ligne, statut = poste_de(nom)
+        items.append({"ton": ton, "concl": f"{concl} : {nom_court(nom)}", "cons": consigne_joueur(nom, role, js),
+                      "valeur": nom_court(nom), "rang": ", ".join(x_ for x_ in (NOMS_POSTE.get(ligne, ""), statut) if x_),
+                      "lib": detail_joueur(nom, role, js), "nom": nom, "page": 10, "ecart": 0.5})
     return items
 
 
@@ -2069,6 +2258,13 @@ def carte_systeme():
     xi = pos[pos["dans_xi"]]
     cles = {it["nom"]: it["ton"] for it in items_joueurs()}
     p_, fig, ax = terrain(taille=(6.2, 4.4))
+    for nom in [n_ for n_ in cles if n_ not in xi.index and n_ in pos.index]:     # joueur clé hors XI type
+        r = pos.loc[nom]
+        x_, y_ = r["x"] - 7, r["y"] + 7
+        ax.scatter(x_, y_, s=720, facecolors="none", edgecolors=TON_RESUME[cles[nom]][0], lw=3, ls="--", zorder=4)
+        ax.scatter(x_, y_, s=300, color=COULEURS_ROLE.get(r["ligne_poste"], GRIS), edgecolors="white", zorder=5)
+        texte_blanc(ax, x_, y_ - 5.5, f"{nom_court(nom)} (remplaçant)", ha="center", va="top", fontsize=8.5,
+                    fontweight="bold", color=TON_RESUME[cles[nom]][0], zorder=6)
     for nom, r in xi.iterrows():
         coul = COULEURS_ROLE.get(r["ligne_poste"], GRIS)
         if nom in cles:
@@ -2127,9 +2323,11 @@ def page_synthese():
         for fam, lib, sous in FAMILLES_SWOT:
             c, fond, _ = TON_RESUME[fam]
             lignes = "".join(
-                f'<div style="margin:6px 0 8px 0"><div style="font-size:15px;font-weight:800;color:{TEXTE}">{it["concl"]}'
-                f' <span style="font-size:11.5px;font-weight:600;color:{GRIS}">({it["valeur"]} · {it["rang"]})</span></div>'
-                f'<div style="font-size:13.5px;font-weight:700;color:{c}">→ {it["cons"]}</div></div>'
+                f'<div style="margin:6px 0 9px 0"><div style="font-size:15px;font-weight:800;color:{TEXTE}">{it["concl"]}</div>'
+                f'<div style="font-size:11.5px;color:{GRIS};margin:1px 0 3px 0"><b>{it["valeur"]}</b> '
+                f'{it.get("lib", "")} · {it["rang"]}</div>'
+                f'<div style="font-size:13.5px;font-weight:800;color:{c};background:{fond};border-radius:6px;'
+                f'padding:3px 8px">→ {it["cons"]}</div></div>'
                 for it in sw.get(fam, [])) or f'<div style="color:{GRIS};margin:8px 0">Rien de marqué</div>'
             cases.append(f'<div style="border:3px solid {c};border-radius:10px;overflow:hidden;background:#fff">'
                          f'<div style="background:{c};color:#fff;padding:5px 12px;font-weight:800;font-size:15px">{lib}'
@@ -2137,11 +2335,11 @@ def page_synthese():
                          f'<div style="padding:2px 12px 4px 12px;min-height:190px">{lignes}</div></div>')
         st.markdown(f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">{"".join(cases)}</div>',
                     unsafe_allow_html=True)
-        st.caption(f"Chaque point = un indicateur où {EQUIPE} se démarque nettement des {NB_EQUIPES} clubs "
-                   f"(entre parenthèses : sa valeur et son rang). Le détail est dans les onglets.")
+        st.caption(f"Chaque point = un indicateur où {EQUIPE} se démarque nettement des {NB_EQUIPES} clubs. "
+                   "Sous le titre : la valeur, ce qui est compté et le rang. Le détail est dans les onglets.")
 
-    # ---- 2. Le discours en 5 minutes
-    section("Le discours aux joueurs (5 minutes)", "Profil", "à dire dans cet ordre")
+    # ---- 2. Le discours en 5 minutes (replié par défaut)
+    discours = st.expander("🗣️ Le discours aux joueurs (5 minutes) : cliquer pour l'afficher")
     m1 = sw.get("menace", [])
     fo = sw.get("force", [])
     fa = sw.get("faille", [])
@@ -2155,7 +2353,7 @@ def page_synthese():
         ("3'-4'", "Où on va les faire mal", " · ".join(i["concl"] for i in fa[:3]) or "Rien de marqué"),
         ("4'-5'", "Nos 3 consignes", " · ".join(consignes_match(fa, m1, fo)) or "–"),
     ]
-    st.markdown("".join(
+    discours.markdown("".join(
         f'<div style="display:flex;gap:12px;align-items:center;margin:5px 0;padding:6px 10px;border-radius:8px;'
         f'background:#F8FAFC;border-left:5px solid {COUL_BANDEAU}"><span style="font-weight:800;color:{COUL_BANDEAU};'
         f'min-width:58px">{t_}</span><span style="font-weight:800;min-width:220px;color:{TEXTE}">{q_}</span>'
@@ -2171,10 +2369,11 @@ def page_synthese():
             items = [i for i in items if i["ton"] != "norme"]
         except Exception:
             items = []
-        lignes = "".join(f'<div style="display:grid;grid-template-columns:72px 1fr;margin:5px 0;font-size:13px;'
-                         f'line-height:1.3"><div>{pastille(it["ton"], True)}</div><div><b>{it["concl"]}</b><br>'
-                         f'<span style="color:{TON_RESUME[it["ton"]][0]};font-weight:600">→ {it["cons"]}</span></div></div>'
-                         for it in items) \
+        lignes = "".join(f'<div style="display:grid;grid-template-columns:72px 1fr;margin:6px 0;font-size:13px;'
+                         f'line-height:1.3"><div>{pastille(it["ton"], True)}</div><div><b>{it["concl"]}</b>'
+                         f'<div style="margin-top:3px;font-weight:800;color:{TON_RESUME[it["ton"]][0]};'
+                         f'background:{TON_RESUME[it["ton"]][1]};border-radius:5px;padding:2px 6px">→ {it["cons"]}</div>'
+                         f'</div></div>' for it in items) \
             or f'<div style="color:{GRIS};margin:6px 0">Rien de marqué : dans la moyenne des clubs</div>'
         blocs.append(f'<div style="border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff">'
                      f'<div style="background:{COUL_BANDEAU};color:#fff;padding:4px 10px;font-weight:800;font-size:13.5px">'
@@ -2215,6 +2414,17 @@ def nom_club_court(nom):
     if len(mots) >= 2 and mots[1] in ("Club", "FC", "CF"):
         return mots[0][:12]
     return str(nom)[:12]
+
+
+NOMS_ABSCISSE = {"Real Madrid": "R. Madrid", "Atletico Madrid": "Atlético", "Rayo Vallecano": "Rayo",
+                 "Real Sociedad": "R. Sociedad", "Real Betis": "Betis", "Racing Santander": "Santander",
+                 "Deportivo Alaves": "Alavés", "Deportivo de A Coruna": "La Coruña", "Athletic Club": "Athletic",
+                 "Union St.Gilloise": "Union SG", "Omonia Nicosia": "Omonia", "Paris Saint-Germain": "PSG"}
+
+
+def nom_abscisse(nom):
+    """Nom d'adversaire très court pour les axes (9 caractères maximum)."""
+    return NOMS_ABSCISSE.get(nom, str(nom)[:9])
 
 
 def libelle_match(m):
@@ -2372,7 +2582,6 @@ def page_1():
         bloc("Ajustements selon le score", changements)
 
     section("L'effectif : entrants et joueurs de rotation", "Profil")
-    g, d = colonnes(2)
 
     def tableau_entrants():
         d_ = t_ent.rename(columns={"entrees": "Entrées", "minute": "Minute moy.", "remplace": "Remplace surtout",
@@ -2400,24 +2609,22 @@ def page_1():
         lecture(f"Titulaire possible : {qui(r['titularisations'].idxmax(), True)}, "
                 f"{int(r['titularisations'].max())} titul.", "info")
 
-    with g:
-        bloc("Les entrants : contexte et impact", tableau_entrants, "« Entré mené » = entré alors que l'équipe perdait")
-    with d:
-        bloc("Joueurs de rotation (hors XI type)", rotation, "titularisations, entrées et temps de jeu")
+    bloc("Les entrants : contexte et impact", tableau_entrants, "« Entré mené » = entré alors que l'équipe perdait")
+    bloc("Joueurs de rotation (hors XI type)", rotation, "titularisations, entrées et temps de jeu")
 
     section("xG pour et contre, match par match", "Profil")
 
     def colonnes_xg():
         labels, m = libelle_match(charger("t1_matchs.csv"))
-        fig, ax = graphique((13, 3.6))
+        fig, ax = graphique((14, 3.9))
         x = np.arange(len(m))
         l = 0.38
         b1 = ax.bar(x - l / 2, m["xg_pour"], l, color=TEAL, label="xG pour")
         b2 = ax.bar(x + l / 2, m["xg_contre"], l, color=ORANGE, label="xG contre")
         for b, v in list(zip(b1, m["xg_pour"])) + list(zip(b2, m["xg_contre"])):
             ax.text(b.get_x() + b.get_width() / 2, v, fmt(v, 1), ha="center", va="bottom", fontsize=8, fontweight="bold")
-        ax.set_xticks(x, [f"{lb.split(' · ')[0]}\n{lb.split(' · ')[1]}\n{int(bp)}-{int(bc)} {r}" for lb, bp, bc, r in
-                          zip(labels, m["buts_pour"], m["buts_contre"], m["resultat"])], fontsize=8.5)
+        ax.set_xticks(x, [f"{lb.split(' · ')[0]}\n{nom_abscisse(adv)}\n{int(bp)}-{int(bc)} {r}" for lb, adv, bp, bc, r in
+                          zip(labels, m["adversaire"], m["buts_pour"], m["buts_contre"], m["resultat"])], fontsize=8)
         for e_, r in zip(ax.get_xticklabels(), m["resultat"]):
             e_.set_color({"V": VERT, "N": GRIS, "D": ROUGE}[r])
         ax.axvspan(len(m) - 5.5, len(m) - 0.5, color="#F1F5F0", zorder=0)
@@ -3349,16 +3556,7 @@ def page_9():
 # ------------------------------------------------------------------ PAGE 10
 def page_10():
     debut_page(10, ["10.1", "10.2", "10.3"])
-    js = stats_joueurs(cle_donnees()).copy()
-    # Scores combinés (écarts à la moyenne de l'équipe) pour désigner les 3 premiers de chaque profil
-    z = lambda c: (js[c] - js[c].mean()) / (js[c].std() or 1)
-    if "grosses_occasions_90" not in js.columns:          # ancienne extraction : on compte depuis les tirs
-        go = TIRS_POUR[a_qualif(TIRS_POUR, "BigChance")]["player"].value_counts()
-        js["grosses_occasions"] = go.reindex(js.index).fillna(0)
-        js["grosses_occasions_90"] = js["grosses_occasions"] / js["minutes"] * 90
-    js["menace"] = (z("grosses_occasions_90") + z("passes_cles_90")) / 2
-    js["createur"] = (z("ballons_touches_90") + z("metres_gagnes_90") + z("transitions_90")) / 3
-    js["faible"] = (z("pertes_balle_90") + z("duels_perdus_90") + z("dribbles_subis_90")) / 3
+    js = scores_joueurs()              # joueurs réguliers seulement ; pas de défenseur en « menace »
     js["decisifs"] = js["buts"] + js["passes_dec"]
     pos, _ = schema_xi(cle_donnees())
     roles = {r.nom: (pos.loc[n, "ligne_poste"] if n in pos.index else "Autre") for n, r in js.iterrows()}
@@ -3411,6 +3609,90 @@ def page_10():
         table_html(t.reset_index(), formats, degrade={"Gr. occ./90": ("Oranges", None, None),
                                                       "Passes→tir/90": ("Oranges", None, None),
                                                       "Pertes/90": ("Reds", None, None)}, police=11.5)
+
+
+def scores_joueurs():
+    """
+    Scores des joueurs (écarts à la moyenne de l'équipe) : menace (grosses occasions Opta + passes qui amènent
+    un tir), créateur (ballons touchés + mètres gagnés + transitions), maillon faible (pertes + duels perdus +
+    dribbles subis). Seuls les joueurs réguliers comptent (≥ 35 % des minutes du plus utilisé) ; la menace
+    exclut défenseurs et gardien (un défenseur dangereux sur CPA est traité dans l'onglet CPA).
+    """
+    js = stats_joueurs(cle_donnees()).copy()
+    if "grosses_occasions_90" not in js.columns:
+        go = TIRS_POUR[a_qualif(TIRS_POUR, "BigChance")]["player"].value_counts()
+        js["grosses_occasions"] = go.reindex(js.index).fillna(0)
+        js["grosses_occasions_90"] = js["grosses_occasions"] / js["minutes"] * 90
+    z = lambda c: (js[c] - js[c].mean()) / (js[c].std() or 1)
+    js["menace"] = (z("grosses_occasions_90") + z("passes_cles_90")) / 2
+    js["createur"] = (z("ballons_touches_90") + z("metres_gagnes_90") + z("transitions_90")) / 3
+    js["faible"] = (z("pertes_balle_90") + z("duels_perdus_90") + z("dribbles_subis_90")) / 3
+    pos, _ = schema_xi(cle_donnees())
+    js["ligne"] = [pos.loc[n, "ligne_poste"] if n in pos.index else "Autre" for n in js.index]
+    js["py"] = [pos.loc[n, "y"] if n in pos.index else 50 for n in js.index]
+    js["eligible"] = (js["minutes"] >= max(MINUTES_MIN, 0.35 * js["minutes"].max())) & (js["ligne"] != "Gardien")
+    for c in ("menace", "createur", "faible"):
+        js.loc[~js["eligible"], c] -= 10                  # hors course (trop peu de minutes)
+    js.loc[js["ligne"] == "Défense", "menace"] -= 10      # pas de défenseur en « menace n° 1 »
+    return js
+
+
+def joueurs_cles():
+    js = scores_joueurs()
+    menace = js["menace"].idxmax()
+    createur = js.drop(index=[menace])["createur"].idxmax()
+    faible = js.drop(index=[menace, createur])["faible"].idxmax()
+    return {"menace": menace, "createur": createur, "faible": faible}, js
+
+
+def cote_om(y):
+    """Côté du terrain vu de l'OM (le côté gauche du Celta est notre droite)."""
+    return "côté notre droite" if y > 62 else ("côté notre gauche" if y < 38 else "dans l'axe")
+
+
+def detail_joueur(nom, role, js):
+    r = js.loc[nom]
+    if role == "menace":
+        return (f"{fmt(r['grosses_occasions_90'], 1)} grosse(s) occasion(s) / 90 · {fmt(r['passes_cles_90'], 1)} "
+                f"passes → tir / 90 · {int(r['buts'])} but(s)")
+    if role == "createur":
+        return f"{fmt(r['ballons_touches_90'], 0)} ballons / 90 · {fmt(r['metres_gagnes_90'], 0)} m gagnés / 90"
+    return (f"{fmt(r['pertes_balle_90'], 1)} pertes · {fmt(r['dribbles_subis_90'], 1)} dribbles subis · "
+            f"{fmt(r['aeriens_perdus_90'], 1)} duels aériens perdus / 90")
+
+
+def consigne_joueur(nom, role, js):
+    """Une consigne concrète (qui fait quoi, où), tirée de ses chiffres et de son poste."""
+    r = js.loc[nom]
+    ligne, y = r["ligne"], r["py"]
+    court = nom_court(nom)
+    if role == "menace":
+        tp = TIRS_POUR[TIRS_POUR["player"] == nom]
+        n = len(tp)
+        if n >= 4 and tp["situation"].isin(SITUATIONS_CPA).mean() >= 0.5:
+            return "Sur leurs CPA : marquage individuel par notre meilleur joueur de tête"
+        if n >= 4 and (tp["partie_corps"] == "Tête").mean() >= 0.4:
+            return "Sur les centres : notre meilleur joueur de tête collé à lui"
+        if ligne == "Attaque" and 38 <= y <= 62:
+            return "Un central toujours au contact, couper ses appels dans la surface"
+        if ligne == "Attaque":
+            pied = tp["partie_corps"].isin(["Pied droit", "Pied gauche"])
+            p_ = tp.loc[pied, "partie_corps"].mode()
+            fort_ = f" (frappe surtout du {p_.iloc[0].lower()})" if len(p_) else ""
+            return f"{cote_om(y).capitalize()} : le pousser vers la ligne, fermer l'intérieur{fort_}"
+        return "Le suivre dans ses courses vers la surface, fermer sa frappe"
+    if role == "createur":
+        ou = "à la relance" if ligne == "Défense" else "au milieu"
+        return f"Le presser dès sa réception {ou}, {cote_om(y)}, et lui couper la passe vers l'avant"
+    zs = {"pertes": r.get("pertes_balle_90", 0), "dribbles": r.get("dribbles_subis_90", 0),
+          "aeriens": r.get("aeriens_perdus_90", 0)}
+    moy = {k: js.loc[js["eligible"], c].mean() for k, c in (("pertes", "pertes_balle_90"),
+                                                            ("dribbles", "dribbles_subis_90"),
+                                                            ("aeriens", "aeriens_perdus_90"))}
+    pire = max(zs, key=lambda k: zs[k] / (moy[k] or 1))
+    return {"pertes": f"Le presser à la réception, {cote_om(y)} : il perd des ballons",
+            "dribbles": f"Le provoquer en 1 contre 1, {cote_om(y)}",
+            "aeriens": f"Jouer des ballons aériens dans sa zone, {cote_om(y)}"}[pire]
 
 
 # ------------------------------------------------------------------ TRANCHES DE 15 MINUTES

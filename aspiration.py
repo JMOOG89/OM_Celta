@@ -1422,16 +1422,21 @@ def construire_indicateurs(m, tab, comparatif, us_ligue):
 
     # --- Onglet 10 ---
     j = tab["joueurs"]
-    el = j[j["minutes"] >= MINUTES_MIN_JOUEUR]
+    # joueurs réguliers seulement (≥ 35 % des minutes du plus utilisé) ; pas de défenseur en « menace n° 1 »
+    el = j[j["minutes"] >= max(MINUTES_MIN_JOUEUR, 0.35 * j["minutes"].max())]
+    vue_ = tab["vue"]
+    x_moy = vue_[vue_["equipe_analysee"] & vue_["is_touch"]].groupby("player_id")["x"].mean()
+    devant = el[el["player_id"].map(x_moy).fillna(50) >= 40]
     if len(el):
-        a = el.sort_values("score_menace", ascending=False).iloc[0]
+        a = (devant if len(devant) else el).sort_values("score_menace", ascending=False).iloc[0]
         ajouter("10.1", "Menace n° 1", f"{a['player']}",
                 f"{fmt(a['grosses_occasions_90'])} grosses occ. / 90 · {fmt(a['passes_cles_90'])} passes → tir / 90 · "
                 f"{int(a['buts'])} but(s)", source="WhoScored (Opta)")
-        b = el.sort_values("score_createur", ascending=False).iloc[0]
+        b = el[el["player_id"] != a["player_id"]].sort_values("score_createur", ascending=False).iloc[0]
         ajouter("10.2", "Créateur", f"{b['player']}",
                 f"{fmt(b['ballons_touches_90'], 0)} ballons / 90 · {fmt(b['metres_gagnes_90'], 0)} m gagnés / 90")
-        w = el.sort_values("score_maillon_faible", ascending=False).iloc[0]
+        w = el[~el["player_id"].isin([a["player_id"], b["player_id"]])].sort_values("score_maillon_faible",
+                                                                                ascending=False).iloc[0]
         ajouter("10.3", "Maillon faible", f"{w['player']}",
                 f"{fmt(w['pertes_balle_90'])} pertes · {fmt(w['dribbles_subis_90'])} dribbles subis · "
                 f"{fmt(w['aeriens_perdus_90'])} duels aériens perdus / 90")
