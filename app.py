@@ -92,8 +92,10 @@ st.markdown(f"""
 .titre {{font-size:18px;font-weight:700;margin:18px 0 2px 0;color:{TEXTE};background:#F3F5F1;
          border-left:5px solid {NAVY};padding:5px 10px;}}
 .sous {{font-size:12.5px;color:#5B6573;margin:2px 0 6px 0;}}
-.lecture {{font-size:13.5px;color:{TEXTE};background:#FFF7ED;border-left:4px solid {ORANGE};padding:6px 10px;
-           margin:4px 0 10px 0;}}
+.lecture {{font-size:14px;color:{TEXTE};background:#FFF7ED;border-left:5px solid {ORANGE};padding:6px 10px;
+           margin:4px 0 10px 0;border-radius:0 6px 6px 0;}}
+.ar {{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;padding:1px 7px;border-radius:4px;
+      margin-right:8px;letter-spacing:0.3px;vertical-align:1px;}}
 .cote {{font-size:17px;font-weight:700;color:#fff;padding:6px 12px;margin:20px 0 6px 0;border-radius:6px;}}
 .tabh {{width:100%;border-collapse:collapse;color:{TEXTE};margin:2px 0 8px 0;}}
 .tabh th {{background:#F3F5F1;font-weight:600;padding:4px 6px;border-bottom:1px solid #D9DDD3;font-size:0.95em;}}
@@ -225,8 +227,8 @@ def distance_but(x, y):
     return np.sqrt(((100 - x) * 1.05) ** 2 + ((50 - y) * 0.68) ** 2)
 
 
-FIABILITE = {"ok": ("#16A34A", "Fiable : compté directement dans les données Opta"),
-             "approx": ("#F59E0B", "Approximatif : déduit ou recalculé, donne une bonne idée mais à vérifier en vidéo"),
+FIABILITE = {"ok": ("#16A34A", "Fiable : compté directement dans les données Opta (WhoScored)"),
+             "approx": ("#F59E0B", "Estimé : xG du modèle maison ou donnée déduite ; bonne idée, à vérifier en vidéo"),
              "doute": ("#DC2626", "À confirmer : donnée d'entrée incertaine")}
 
 
@@ -242,6 +244,7 @@ def point_fiab(niveau, taille=12):
 
 def titre(texte, sous_titre="", fiab=None):
     """Titre court au-dessus d'un graphique, précédé du rond de fiabilité (+ ligne d'explication facultative)."""
+    ETAT["graphique"] = re.sub(r"<[^>]+>", "", str(texte))
     st.markdown(f'<div class="titre">{point_fiab(fiab)}{texte}</div>'
                 + (f'<div class="sous">{sous_titre}</div>' if sous_titre else ""), unsafe_allow_html=True)
 
@@ -311,10 +314,40 @@ def table_html(df, formats=None, barre=None, degrade=None, couleur_barre=ORANGE,
                 f'<tbody>{"".join(lignes)}</tbody></table>', unsafe_allow_html=True)
 
 
-def lecture(texte):
-    """Ligne « à retenir » sous un graphique (**texte** = gras)."""
-    texte = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", texte)
-    st.markdown(f'<div class="lecture">→ {texte}</div>', unsafe_allow_html=True)
+# Ton d'une information, du point de vue du staff : rouge = danger à neutraliser, vert = faille à exploiter,
+# bleu = à savoir (style, habitude). Même code couleur dans le résumé, les « à retenir » et la synthèse.
+TONS = {"menace": ("#B91C1C", "#FEF2F2", "À NEUTRALISER"), "faille": ("#15803D", "#F0FDF4", "À EXPLOITER"),
+        "info": ("#1F3A5A", "#EFF4FA", "À SAVOIR")}
+ETAT = {"graphique": "", "resume": [], "haut": None, "ids": None, "page": None}
+
+
+def en_gras(texte, couleur):
+    """**texte** → gras de la couleur du ton ; décimales à la française (4.6 → 4,6)."""
+    texte = re.sub(r"(\d)\.(\d)", r"\1,\2", str(texte))
+    return re.sub(r"\*\*(.+?)\*\*", rf'<b style="color:{couleur}">\1</b>', str(texte))
+
+
+def lecture(texte, ton="info", resume=None):
+    """
+    Ligne « À RETENIR » sous un graphique (**texte** = gras coloré). resume = thème court : l'info remonte
+    dans le bloc Résumé en haut de la page (les 3 premières marquées).
+    """
+    c, fond, _ = TONS.get(ton, TONS["info"])
+    st.markdown(f'<div class="lecture" style="border-left-color:{c};background:{fond}">'
+                f'<span class="ar" style="background:{c}">À RETENIR</span>{en_gras(texte, c)}</div>',
+                unsafe_allow_html=True)
+    ETAT["resume"].append({"theme": resume, "texte": texte, "ton": ton, "graphique": ETAT["graphique"],
+                           "prioritaire": resume is not None})
+
+
+def retenir(titre_, items, couleur=None):
+    """Encadré « À retenir » d'une sous-partie (ex. un côté) : 2-3 puces courtes, chacune avec son ton."""
+    couleur = couleur or TEXTE
+    puces = "".join(f'<div style="margin:3px 0"><span class="ar" style="background:{TONS[ton][0]}">'
+                    f'{TONS[ton][2]}</span>{en_gras(txt, TONS[ton][0])}</div>' for ton, txt in items if txt)
+    st.markdown(f'<div style="border:2px solid {couleur};border-radius:8px;padding:6px 12px;margin:0 0 10px 0;'
+                f'background:#fff;color:{TEXTE};font-size:14px"><div style="font-size:12px;font-weight:800;'
+                f'color:{couleur};margin-bottom:2px">À RETENIR · {titre_}</div>{puces}</div>', unsafe_allow_html=True)
 
 
 def bloc(titre_, fonction, sous_titre="", fiab="ok"):
@@ -619,14 +652,45 @@ def schema_xi(cle_donnees):
     on = entrees_en_jeu()
     entrees = on["player"].value_counts()
     nb_tit = tit["player"].value_counts()
-    remplace = on.groupby("player")["sortant"].agg(lambda s_: s_.value_counts().index[0] if s_.notna().any() else None)
     moy = touches.groupby("player")[["x", "y"]].mean()
+    xi_moy = moy.reindex(xi.index)
+
+    def ecart(a, b):
+        """Distance entre deux positions moyennes (la largeur compte un peu moins que la profondeur)."""
+        return float(np.hypot(a[0] - b[0], (a[1] - b[1]) * 0.65))
+
+    def poste_du_remplacant(nom):
+        """
+        Le poste du XI qu'il occupe le plus souvent : joueurs qu'il remplace en cours de match (lien Opta)
+        + joueurs du XI absents quand il est titulaire. On garde le poste compatible avec SA position moyenne
+        (un attaquant entré à la place d'un défenseur reste placé devant) ; sinon, le poste le plus proche.
+        """
+        compte = {}
+        for s_ in on.loc[on["player"] == nom, "sortant"].dropna():
+            if s_ in xi.index:
+                compte[s_] = compte.get(s_, 0) + 1
+        p_moy = tuple(moy.loc[nom]) if nom in moy.index else None
+        for gid in tit.loc[tit["player"] == nom, "game_id"]:
+            absents = [a for a in xi.index if a not in set(tit.loc[tit["game_id"] == gid, "player"])]
+            if absents and p_moy is not None:
+                a = min(absents, key=lambda a_: ecart(p_moy, tuple(xi_moy.loc[a_])) if a_ in xi_moy.dropna().index else 999)
+                compte[a] = compte.get(a, 0) + 1
+            elif len(absents) == 1:
+                compte[absents[0]] = compte.get(absents[0], 0) + 1
+        if p_moy is None:
+            return max(compte, key=compte.get) if compte else None
+        proches = {a: n for a, n in compte.items() if a in xi_moy.dropna().index and ecart(p_moy, tuple(xi_moy.loc[a])) < 28}
+        if proches:
+            return max(proches, key=lambda a: (proches[a], -ecart(p_moy, tuple(xi_moy.loc[a]))))
+        candidats = [a for a in xi_moy.dropna().index if a != gardien or p_moy[0] < 15]
+        return min(candidats, key=lambda a: ecart(p_moy, tuple(xi_moy.loc[a]))) if candidats else None
+
     autres = []
     for nom in MINUTES.index:
         if nom in xi.index:
             continue
         ent, tt = int(entrees.get(nom, 0)), int(nb_tit.get(nom, 0))
-        r = remplace.get(nom)
+        r = poste_du_remplacant(nom)
         if r in xi.index:
             x, y, role_r = xi.loc[r, "x"], xi.loc[r, "y"], xi.loc[r, "role"]
         elif nom in moy.index:
@@ -636,7 +700,8 @@ def schema_xi(cle_donnees):
             continue
         habituel = ent >= 3 and ent > tt
         autres.append({"player": nom, "x": x, "y": y, "ligne": np.nan, "role": "Entrant" if habituel else role_r,
-                       "dans_xi": False, "remplace": r})
+                       "dans_xi": False, "remplace": r, "ligne_poste": role_r})
+    xi["ligne_poste"] = xi["role"]
     tout = pd.concat([xi, pd.DataFrame(autres).set_index("player")]) if autres else xi
     tout["entrant"] = tout["role"] == "Entrant"
     tout["poste"] = [r if r != "Entrant" else "Entrant" for r in tout["role"]]
@@ -647,16 +712,58 @@ def schema_xi(cle_donnees):
     tout["pct_minutes"] = (tout["minutes"] / minutes_possibles * 100).clip(upper=100)
     if "remplace" not in tout.columns:
         tout["remplace"] = None
-    tout["remplace"] = tout["remplace"].where(tout["remplace"].notna(), remplace.reindex(tout.index))
+    # Statut lisible pour le staff qui ne connaît pas l'adversaire
+    tout["statut"] = np.select([tout["dans_xi"], tout["entrant"], tout["titularisations"] >= 3],
+                               ["titulaire", "entrant habituel", "rotation"], default="remplaçant")
     return tout, principal
+
+
+NOMS_POSTE = {"Gardien": "gardien", "Défense": "défenseur", "Milieu": "milieu", "Attaque": "attaquant"}
+
+
+def poste_de(nom):
+    """(ligne du poste, statut) d'un joueur de l'équipe analysée, ex. ("Milieu", "titulaire")."""
+    pos, _ = schema_xi(cle_donnees())
+    if nom not in pos.index:
+        return ("Autre", "")
+    return (pos.loc[nom, "ligne_poste"], pos.loc[nom, "statut"])
+
+
+def qui(nom, court=False):
+    """« **Iago Aspas** (attaquant, titulaire) » : on sait toujours de qui on parle."""
+    ligne, statut = poste_de(nom)
+    n = nom_court(nom) if court else nom
+    detail = ", ".join(x for x in (NOMS_POSTE.get(ligne, ""), statut) if x)
+    return f"**{n}** ({detail})" if detail else f"**{n}**"
+
+
+def libelle_joueur(nom):
+    """Pour les menus déroulants : « Iago Aspas · attaquant, titulaire »."""
+    ligne, statut = poste_de(nom)
+    detail = ", ".join(x for x in (NOMS_POSTE.get(ligne, ""), statut) if x)
+    return f"{nom} · {detail}" if detail else str(nom)
 
 
 def cle_donnees():
     return (len(EV), META.get("extrait_le", ""))
 
 
-def dims_etiquette(nom, lignes, police=10):
+def dims_etiquette(nom, lignes, police=10, ax=None):
     """Taille approximative (repère 0-100 du terrain) du cartouche d'un joueur : largeur, hauteur."""
+    if ax is not None:       # mesure réelle du texte dessiné (évite les textes qui débordent du cartouche)
+        try:
+            rendu = ax.figure.canvas.get_renderer()
+            inv = ax.transData.inverted()
+            larg, haut_l = 0.0, 0.0
+            for k, t in enumerate([nom] + list(lignes)):
+                tt = ax.text(0, 0, t, fontsize=police if k == 0 else police - 1, fontweight="bold")
+                bb = tt.get_window_extent(rendu)
+                tt.remove()
+                (x0, y0), (x1, y1) = inv.transform([[bb.x0, bb.y0], [bb.x1, bb.y1]])
+                larg, haut_l = max(larg, abs(x1 - x0)), max(haut_l, abs(y1 - y0))
+            return larg + 2.5, haut_l * 1.3 * (1 + len(lignes)) + 1.5
+        except Exception:
+            pass
     n_car = max([len(nom)] + [len(l) for l in lignes])
     return 1.08 * n_car * police / 10 + 3, 4.6 * (1 + len(lignes)) * police / 10 + 2
 
@@ -667,7 +774,7 @@ COULEURS_STATS = ["#0F766E", "#1D4ED8", "#A16207"]   # 1re stat sarcelle, 2e ble
 def etiquette_joueur(ax, x, y, nom, lignes, couleur, gras=True, police=10, couleur_1re=None):
     """Cartouche blanc bordé de couleur sous le rond du joueur : nom en gras, puis ses stats."""
     from matplotlib.patches import FancyBboxPatch
-    larg, haut = dims_etiquette(nom, lignes, police)
+    larg, haut = dims_etiquette(nom, lignes, police, ax)
     haut_y = y - 5.2
     ax.add_patch(FancyBboxPatch((x - larg / 2, haut_y - haut), larg, haut, boxstyle="round,pad=0.4,rounding_size=1.5",
                                 facecolor="white", edgecolor=couleur, lw=1.6 if gras else 0.9, alpha=0.96, zorder=6))
@@ -679,11 +786,11 @@ def etiquette_joueur(ax, x, y, nom, lignes, couleur, gras=True, police=10, coule
                 fontweight="bold", color=COULEURS_STATS[j % len(COULEURS_STATS)], zorder=7)
 
 
-def placer_etiquettes(ax, pts, noms, lignes_par_joueur, police=10):
-    """Écarte les joueurs pour que leurs cartouches ne se chevauchent pas ; renvoie les positions finales."""
-    dims = [dims_etiquette(n, l, police) for n, l in zip(noms, lignes_par_joueur)]
-    larg = max(d[0] for d in dims) * 1.05 + 2
-    haut = (max(d[1] for d in dims) + 6) * 0.68 + 1
+def placer_etiquettes(ax, pts, noms, lignes_par_joueur, police=10, cercle=4.0):
+    """Écarte les joueurs pour que leurs cartouches (et le rond au-dessus) ne se chevauchent pas."""
+    dims = [dims_etiquette(n, l, police, ax) for n, l in zip(noms, lignes_par_joueur)]
+    larg = max(d[0] for d in dims) * 1.08 + 3
+    haut = (max(d[1] for d in dims) + 6 + cercle) * 0.68 + 1
     y_min = max(d[1] for d in dims) + 7
     demi = max(d[0] for d in dims) / 2 + 1.5          # le cartouche ne doit pas sortir du terrain
     return ecarter(np.asarray(pts, dtype=float), larg, haut, y_min=y_min, x_min=demi, x_max=100 - demi)
@@ -693,41 +800,62 @@ def carte_joueurs(stats, col, lignes_txt, n=9, n_top=3, taille=(7.4, 5.0), large
                   min_val=0.0, zoom_x=None, police=9.5):
     """
     Les n premiers joueurs (classés par « col ») placés à LEUR POSTE du XI type, chacun avec un cartouche
-    lisible (nom + 1 à 3 lignes de stats). Orange = les n_top premiers ; violet = entrant habituel ; gris = autres.
+    lisible (nom + 1 à 3 lignes de stats). MÊME CODE PARTOUT : couleur = ligne du poste (bleu défense,
+    vert milieu, orange attaque, gris gardien) ; cercle noir autour = les n_top premiers ;
+    « (entrant) » / « (rotation) » après le nom = pas dans le XI type.
     """
     pos, _ = schema_xi(cle_donnees())
     d = stats[stats[col] > min_val].sort_values(col, ascending=False).head(n)
-    d = d.join(pos[["x", "y", "entrant"]], how="left")
+    d = d.join(pos[["x", "y", "ligne_poste", "statut"]], how="left")
     manque = d["x"].isna()
     if manque.any():
         moy = NOUS[NOUS["is_touch"]].groupby("player")[["x", "y"]].mean()
         d.loc[manque, "x"] = moy["x"].reindex(d.index[manque]).fillna(50).values
         d.loc[manque, "y"] = moy["y"].reindex(d.index[manque]).fillna(50).values
-        d.loc[manque, "entrant"] = False
-    d["entrant"] = d["entrant"].fillna(False).astype(bool)
+    d["ligne_poste"] = d["ligne_poste"].fillna("Autre")
+    d["statut"] = d["statut"].fillna("")
+    suffixe = {"entrant habituel": " (entrant)", "rotation": " (rotation)", "remplaçant": " (remplaçant)"}
     p_, fig, ax = terrain(taille=taille)
-    noms = [nom_court(n_) + (" (entrant)" if e else "") for n_, e in zip(d.index, d["entrant"])]
-    lignes = [lignes_txt(r) for _, r in d.iterrows()]
-    places = placer_etiquettes(ax, d[["x", "y"]].to_numpy(dtype=float), noms, lignes, police)
+    noms = [nom_court(n_) + suffixe.get(st_, "") for n_, st_ in zip(d.index, d["statut"])]
+    lignes = [[re.sub(r"(\d)\.(\d)", r"\1,\2", l) for l in lignes_txt(r)] for _, r in d.iterrows()]
+    # Plusieurs joueurs au même poste (titulaire + remplaçants) : on décale les suivants vers le centre du
+    # terrain avant d'écarter les cartouches ; un pointillé les relie à leur poste.
+    depart = d[["x", "y"]].to_numpy(dtype=float).copy()
+    vus = {}
+    for i_, (x_, y_) in enumerate(depart):
+        cle_ = (round(x_), round(y_))
+        k_ = vus.get(cle_, 0)
+        vus[cle_] = k_ + 1
+        if k_:
+            depart[i_, 0] += (-1 if x_ > 50 else 1) * 17 * k_
+    places = placer_etiquettes(ax, depart, noms, lignes, police, cercle=2)
     vmax = max(d[col].max(), 1e-9)
     for k, ((nom, r), (px, py), nom_aff, li) in enumerate(zip(d.iterrows(), places, noms, lignes)):
         top = k < n_top
-        couleur = ORANGE if top else (VIOLET_ENTRANT if r["entrant"] else "#8B939C")
+        couleur = COULEURS_ROLE.get(r["ligne_poste"], "#8B939C")
         if abs(px - r["x"]) + abs(py - r["y"]) > 2:
             ax.plot([r["x"], px], [r["y"], py], color=couleur, lw=0.8, ls=":", zorder=4)
             ax.scatter([r["x"]], [r["y"]], s=10, color=couleur, zorder=4)
-        ax.scatter(px, py, s=120 + 600 * r[col] / vmax, color=couleur, zorder=5,
-                   edgecolors=VIOLET_ENTRANT if (r["entrant"] and top) else "white", lw=3 if r["entrant"] and top else 1.5)
-        etiquette_joueur(ax, px, py, nom_aff, li, couleur if top or r["entrant"] else "#6B7280", gras=top or r["entrant"],
-                         police=police)
+        taille_pt = 120 + 600 * r[col] / vmax
+        if top:      # cercle noir autour du rond de couleur
+            ax.scatter(px, py, s=taille_pt * 1.9 + 160, facecolors="none", edgecolors="black", lw=2.6, zorder=5)
+        ax.scatter(px, py, s=taille_pt, color=couleur, zorder=5, edgecolors="white", lw=1.5)
+        etiquette_joueur(ax, px, py - (1.2 if top else 0), nom_aff, li, couleur, gras=True, police=police)
     if zoom_x:
         ax.set_xlim(*zoom_x)
     if legende:
-        for lib, c in ((f"les {n_top} premiers", ORANGE), ("entrant habituel", VIOLET_ENTRANT), ("autres", "#8B939C")):
-            ax.scatter([], [], color=c, s=60, label=lib)
-        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=8.5, frameon=False)
+        legende_postes(ax, n_top)
     afficher(fig, largeur)
     return d
+
+
+def legende_postes(ax, n_top=3):
+    """Légende commune à toutes les cartes de joueurs."""
+    for lib in ("Défense", "Milieu", "Attaque"):
+        ax.scatter([], [], color=COULEURS_ROLE[lib], s=60, label=lib)
+    if n_top:
+        ax.scatter([], [], facecolors="none", edgecolors="black", lw=2, s=90, label=f"cercle noir = {n_top} premiers")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=4, fontsize=8.5, frameon=False)
 
 
 def nom_zone9(x, y):
@@ -797,11 +925,13 @@ def nuage(df, x, y, lib_x, lib_y, taille=None, lib_taille="", top=None, n_top=3,
         # couleur = poste ; pastel pour les joueurs à ne pas mettre en avant, couleur pleine + contour noir pour les 3
         couleurs = [COULEURS_ROLE.get(roles.get(n, "Autre"), GRIS) if n in meilleurs
                     else PASTEL_ROLE.get(roles.get(n, "Autre"), "#E5E7EB") for n in d["nom"]]
-        bords = [TEXTE if n in meilleurs else "white" for n in d["nom"]]
-        ax.scatter(d[x], d[y], s=tailles, c=couleurs, alpha=0.95, edgecolors=bords, linewidths=[2 if n in meilleurs
-                   else 1 for n in d["nom"]], zorder=3)
-        for lib in ("Défense", "Milieu", "Attaque", "Autre"):
-            ax.scatter([], [], color=COULEURS_ROLE[lib], s=50, label="Remplaçant / autre" if lib == "Autre" else lib)
+        ax.scatter(d[x], d[y], s=tailles, c=couleurs, alpha=0.95, edgecolors="white", linewidths=1, zorder=3)
+        m_ = d["nom"].isin(meilleurs)
+        ax.scatter(d.loc[m_, x], d.loc[m_, y], s=np.asarray(tailles if np.ndim(tailles) else [tailles] * len(d))[m_.values] * 1.6 + 120,
+                   facecolors="none", edgecolors="black", linewidths=2.4, zorder=4)
+        for lib in ("Défense", "Milieu", "Attaque"):
+            ax.scatter([], [], color=COULEURS_ROLE[lib], s=50, label=lib)
+        ax.scatter([], [], facecolors="none", edgecolors="black", lw=2, s=70, label=f"cercle noir = {n_top} à cibler")
         ax.legend(fontsize=8, frameon=False, loc="lower right")
     else:
         couleurs = [ORANGE if n in meilleurs else (surbrillance or {}).get(n, "#9CA3AF") for n in d["nom"]]
@@ -822,7 +952,7 @@ def nuage(df, x, y, lib_x, lib_y, taille=None, lib_taille="", top=None, n_top=3,
     afficher(fig)
     if taille:
         st.caption(f"Taille du point = {lib_taille}. "
-                   + (f"Couleur = poste (pastel = moins important) ; contour noir et nom en gras : les {n_top} à cibler."
+                   + (f"Couleur = poste (pastel = moins important) ; cercle noir et nom en gras : les {n_top} à cibler."
                       if roles else f"En orange : les {n_top} premiers du classement combiné."))
 
 
@@ -945,7 +1075,7 @@ def mini_frise(cle, sens, statut_):
 
 # Fiabilité des indicateurs ★ (en plus du drapeau « approx » calculé par aspiration.py)
 FIAB_IND = {"2.1": "approx", "3.2": "approx", "5.2": "approx", "5.3": "approx", "6.3": "approx", "7.3": "approx",
-            "8.2": "approx", "9.3": "approx", "10.1": "approx", "10.2": "approx", "10.3": "approx"}
+            "8.2": "approx", "9.3": "approx", "10.2": "approx", "10.3": "approx"}   # 10.1 : comptages Opta
 
 
 def carte_kpi(id_):
@@ -963,12 +1093,17 @@ def carte_kpi(id_):
         pastilles += '<span class="pill" style="background:#FFF4E0;color:#92400E">≈ approximation</span>'
     detail = r["detail"] if isinstance(r["detail"], str) else ""
     bord = couleur_valeur if statut_ in ("Point fort", "Point faible") else "#E1E4DC"
-    fiab_k = "approx" if bool(r.get("approx", False)) else FIAB_IND.get(id_, "ok")
+    xg_estime = "xG" in str(r["source"]) and "Understat" not in str(r["source"])
+    fiab_k = "approx" if bool(r.get("approx", False)) or xg_estime else FIAB_IND.get(id_, "ok")
+    if xg_estime and not bool(r.get("approx", False)):
+        pastilles += '<span class="pill" style="background:#FFF4E0;color:#92400E">xG estimé</span>'
+    source_txt = re.sub(r"WhoScored(?! \()", "WhoScored (Opta)",
+                        str(r["source"]).replace("xG maison", "xG estimé (modèle maison)"))
     st.markdown(f'<div class="carte" style="border-top:4px solid {bord}">'
                 f'<div class="kl">{point_fiab(fiab_k, 10)}★ {id_} · {r["libelle"]}</div>'
                 f'<div class="kv" style="color:{couleur_valeur}">{r["valeur"]}</div>'
                 f'<div class="kl">{detail}</div>{pastilles}'
-                f'<div class="kl" style="margin-top:4px;font-size:11px">Source : {r["source"]}</div></div>',
+                f'<div class="kl" style="margin-top:4px;font-size:11px">Source : {source_txt}</div></div>',
                 unsafe_allow_html=True)
     if isinstance(r["cle"], str) and r["cle"]:
         mini_frise(r["cle"], int(r["sens"]) if pd.notna(r["sens"]) else 0, statut_)
@@ -991,8 +1126,56 @@ def entete(i):
     with c2:
         st.markdown(f'<div style="text-align:right;font-size:12px;color:{GRIS};padding-top:8px">{EQUIPE} · avant '
                     f'{META.get("adversaire_du_match", "")} · {NB_MATCHS} matchs<br>'
-                    f'xG : {META.get("xg_source", "?")} · {NB_EQUIPES} clubs comparés<br>'
+                    f'xG : {"estimé (modèle maison)" if META.get("xg_source") == "maison" else META.get("xg_source", "?")} · '
+                    f'{NB_EQUIPES} clubs comparés<br>'
                     f'Extrait le {META.get("extrait_le", "")[:10]}</div>', unsafe_allow_html=True)
+
+
+PHASE_SECTION = {"Profil": "Profil", "Avec ballon": "Avec ballon", "Sans ballon": "Sans ballon",
+                 "Coups de pied arrêtés": "CPA", "Niveau 3": "Détail"}
+
+
+def debut_page(i, ids):
+    """En-tête + emplacement du Résumé (rempli à la fin, quand les « à retenir » de la page sont connus)."""
+    entete(i)
+    ETAT.update(resume=[], haut=st.container(), ids=ids, page=i, graphique="")
+    section("Pour aller plus loin : le détail en graphiques", PHASE_SECTION[PAGES[i][1]],
+            "chaque graphique a son rond de fiabilité et sa ligne « À retenir »")
+
+
+def fin_page():
+    """Remplit le Résumé : 3 choses à retenir (style Synthèse) puis les 3 indicateurs clés, en colonnes."""
+    if ETAT.get("haut") is None:
+        return
+    items = [r for r in ETAT["resume"] if r["prioritaire"]]
+    items += [r for r in ETAT["resume"] if not r["prioritaire"]]
+    items = items[:3]
+    phase = PHASE_SECTION[PAGES[ETAT["page"]][1]]
+    with ETAT["haut"]:
+        section("Résumé : les 3 choses à retenir", phase, "rouge = à neutraliser · vert = à exploiter · bleu = à savoir")
+        for k, (col, it) in enumerate(zip(st.columns(3, gap="medium"), items)):
+            c, fond, lib = TONS.get(it["ton"], TONS["info"])
+            theme = it["theme"] or it["graphique"]
+            voir = (f'<div style="font-size:11.5px;color:{GRIS};margin-top:6px">↓ graphique : '
+                    f'« {it["graphique"]} »</div>' if it["graphique"] else "")
+            with col:
+                st.markdown(f'<div style="border:2px solid {c};border-radius:10px;overflow:hidden;min-height:150px;'
+                            f'background:#fff">'
+                            f'<div style="background:{c};color:#fff;padding:5px 12px;font-weight:800;font-size:14px">'
+                            f'{k + 1}. {lib}<span style="font-weight:400;font-size:12px;opacity:0.9"> · {theme}</span>'
+                            f'</div><div style="padding:8px 12px 8px 12px;color:{TEXTE};font-size:16px;line-height:1.35">'
+                            f'{en_gras(it["texte"], c)}{voir}</div></div>', unsafe_allow_html=True)
+        if ETAT["ids"]:
+            st.markdown(f'<div class="sous" style="margin-top:10px"><b>Les 3 indicateurs clés</b> · rang parmi les '
+                        f'{NB_EQUIPES} clubs comparés</div>', unsafe_allow_html=True)
+            rangee(ETAT["ids"])
+    ETAT["haut"] = None
+
+
+def zone_n1(c):
+    """Zone la plus visée (hors ballons joués courts) : (« premier poteau », 34)."""
+    z = c[c["zone"] != "Court / en retrait"]["zone"].value_counts(normalize=True) * 100
+    return (z.index[0].lower(), z.iloc[0]) if len(z) else (None, 0)
 
 
 def bandeau_cote(texte, couleur):
@@ -1246,9 +1429,9 @@ FIAB_CLE = {"xg_centre_match": "approx", "xg_centre_concede_match": "approx", "x
 
 
 def fiab_de(*cles):
-    """Fiabilité la plus prudente parmi plusieurs indicateurs."""
+    """Fiabilité la plus prudente parmi plusieurs indicateurs (tout indicateur en xG = estimé, donc orange)."""
     ordre = ["ok", "approx", "doute"]
-    return max((FIAB_CLE.get(c, "ok") for c in cles), key=ordre.index)
+    return max((FIAB_CLE.get(c, "approx" if "xg" in c.lower() else "ok") for c in cles), key=ordre.index)
 
 
 def choix_profil(force=True, n=3):
@@ -1394,8 +1577,7 @@ def libelle_match(m):
 
 
 def page_1():
-    entete(1)
-    rangee(["1.1", "1.2", "1.3"])
+    debut_page(1, ["1.1", "1.2", "1.3"])
     f = charger("t1_formations.csv")
     dep = f[f["type"] == "FormationSet"].drop_duplicates("game_id")
     pos, principal = schema_xi(cle_donnees())
@@ -1435,28 +1617,33 @@ def page_1():
             if j is None:
                 stat = ""
             elif k == -1:
-                stat = f"{int(r['titularisations'])} titularisations"
+                stat = f"{int(r['titularisations'])} titul."
             elif k == 0:
                 stat = f"{fmt(j['pct_duels_gagnes'], 0)} % duels gagnés"
             elif k == nl - 1:
-                stat = f"{int(j['buts'])} buts · {fmt(j['xg_90'], 2)} xG/90"
+                stat = f"{int(j['buts'])} buts · {fmt(j['xg_90'], 2)} xG / 90"
             elif nl >= 4 and k == nl - 2:
-                stat = f"{fmt(j['passes_cles_90'])} passes→tir/90"
+                stat = f"{fmt(j['passes_cles_90'])} passes→tir / 90"
             else:
-                stat = f"{fmt(j['passes_progressives_90'])} passes prog./90"
+                stat = f"{fmt(j['passes_progressives_90'])} passes prog. / 90"
             coul = COULEURS_ROLE.get(r["role"], NAVY)
             ax.scatter(r["x"], r["y"], s=620, color=coul, edgecolors="white", lw=2, zorder=5)
             ax.text(r["x"], r["y"], f"{r['pct_minutes']:.0f}%", ha="center", va="center", color="white", fontsize=8.5,
                     fontweight="bold", zorder=6)
             etiquette_joueur(ax, r["x"], r["y"] - 1, nom_court(nom),
-                             [f"{r['min_par_match']:.0f}' par match joué", stat], coul, police=8.5, couleur_1re=TEXTE)
+                             [f"{r['min_par_match']:.0f}' / match joué", stat], coul, police=8.5, couleur_1re=TEXTE)
         afficher(fig)
         st.caption(f"{principal} : les 11 joueurs les plus titularisés. Dans le rond : **% des minutes jouées** sur la "
-                   "saison. 1re ligne : minutes moyennes par match joué ; 2e : la stat clé du poste. "
+                   "saison. 1re ligne : minutes / match joué ; 2e : la stat clé du poste. "
                    "Bleu = défense, vert = milieu, orange = attaque.")
+        moins = xi[xi["role"] != "Gardien"].sort_values("pct_minutes").head(2)
+        if len(moins) and moins["pct_minutes"].iloc[0] < 60:
+            lecture("Postes moins fixes : " + " et ".join(f"**{nom_court(n_)}** ({r_['pct_minutes']:.0f} %)"
+                                                         for n_, r_ in moins.iterrows()) + ".", "info")
 
     def entrants_terrain():
-        e = t_ent[(t_ent["entrees"] >= 2) & ~t_ent.index.isin(pos[pos["dans_xi"]].index)].head(6)
+        autres = pos[~pos["dans_xi"] & ((pos["entrees"] >= 2) | (pos["titularisations"] >= 2))]
+        e = autres.sort_values("minutes", ascending=False).head(7)
         if e.empty:
             st.caption("Pas d'entrant régulier.")
             return
@@ -1465,40 +1652,39 @@ def page_1():
         for nom, r in xi.iterrows():
             ax.scatter(r["x"], r["y"], s=230, color="#E5E7EB", edgecolors="white", zorder=3)
             ax.text(r["x"], r["y"] + 4.5, nom_court(nom), ha="center", va="bottom", fontsize=7, color="#9CA3AF", zorder=4)
-        cibles, roles = [], []
-        for nom, r in e.iterrows():
-            rem = r["remplace"]
-            if rem in xi.index:
-                cibles.append((xi.loc[rem, "x"], xi.loc[rem, "y"]))
-                roles.append(xi.loc[rem, "role"])
-            elif rem in pos.index:          # remplace un joueur de rotation : sa position et sa ligne
-                cibles.append((pos.loc[rem, "x"], pos.loc[rem, "y"]))
-                rx = pos.loc[rem, "x"]
-                roles.append("Défense" if rx < 40 else ("Milieu" if rx < 68 else "Attaque"))
-            else:
-                cibles.append(tuple(pos.loc[nom, ["x", "y"]]) if nom in pos.index else (50.0, 50.0))
-                rx = cibles[-1][0]
-                roles.append("Défense" if rx < 40 else ("Milieu" if rx < 68 else "Attaque"))
+        cibles = [(r["x"], r["y"]) for _, r in e.iterrows()]
         noms = [nom_court(n_) for n_ in e.index]
-        lignes = [[f"{int(r['entrees'])} entrées · {r['minutes'] / r['entrees']:.0f}' par entrée",
-                   f"à la place de {nom_court(r['remplace'])} ({int(r['nb_remplace'])}×)"] for _, r in e.iterrows()]
-        places = placer_etiquettes(ax, np.array(cibles) + np.array([4, 0]), noms, lignes, 9)
-        for (nom, r), (cx, cy), (px, py), role, nom_c, li in zip(e.iterrows(), cibles, places, roles, noms, lignes):
-            coul = COULEURS_ROLE.get(role, GRIS)
+        lignes = [[f"{int(r['titularisations'])} titul. · {int(r['entrees'])} entrées",
+                   f"{r['min_par_match']:.0f}' / match joué",
+                   f"poste de {nom_court(r['remplace'])}" if isinstance(r["remplace"], str) else "poste variable"]
+                  for _, r in e.iterrows()]
+        places = placer_etiquettes(ax, np.array(cibles) + np.array([4, 0]), noms, lignes, 8.5, cercle=9)
+        for (nom, r), (cx, cy), (px, py), nom_c, li in zip(e.iterrows(), cibles, places, noms, lignes):
+            coul = COULEURS_ROLE.get(r["ligne_poste"], GRIS)
             ax.annotate("", xy=(cx, cy), xytext=(px, py), zorder=4,
                         arrowprops=dict(arrowstyle="-|>", color=coul, lw=1.2, alpha=0.7, shrinkA=9, shrinkB=7))
-            ax.scatter(px, py, s=380, color=coul, edgecolors="white", lw=2, zorder=5)
-            ax.text(px, py, str(int(r["entrees"])), ha="center", va="center", color="white", fontsize=9,
+            if r["statut"] == "rotation":      # souvent titulaire : même cercle noir que sur les autres cartes
+                ax.scatter(px, py, s=380 * 1.9 + 160, facecolors="none", edgecolors="black", lw=2.4, zorder=5)
+            ax.scatter(px, py, s=620, color=coul, edgecolors="white", lw=2, zorder=5)
+            ax.text(px, py, f"{r['pct_minutes']:.0f}%", ha="center", va="center", color="white", fontsize=8.5,
                     fontweight="bold", zorder=6)
-            etiquette_joueur(ax, px, py, nom_c, li, coul, police=9, couleur_1re=TEXTE)
+            etiquette_joueur(ax, px, py - 1, nom_c, li, coul, police=8.5, couleur_1re=TEXTE)
         afficher(fig)
-        st.caption("Rond = entrant (chiffre = nombre d'entrées), relié au joueur du XI qu'il remplace le plus souvent "
-                   "(lien Opta). Couleur = ligne du poste pris : bleu défense, vert milieu, orange attaque.")
+        st.caption("Dans le rond : **% des minutes jouées** (comme sur le XI type). Flèche = le poste du XI qu'il "
+                   "occupe (joueur remplacé en match ou absent quand il est titulaire, compatible avec sa position "
+                   "moyenne). Cercle noir = souvent titulaire (3 titularisations ou plus).")
+        tit_ = e[e["titularisations"] >= 3]
+        if len(tit_):
+            lecture("Souvent titulaires aussi : " + ", ".join(qui(n_, True) for n_ in tit_.index[:2]) + ".", "info",
+                    resume="Effectif")
+        else:
+            lecture(f"Premier remplaçant : {qui(e.index[0], True)}.", "info", resume="Effectif")
 
     with g:
         bloc("XI type", xi_type)
     with d:
-        bloc("Les entrants et le poste qu'ils prennent", entrants_terrain, "minutes jouées et nombre d'entrées")
+        bloc("Hors XI type : rotation et entrants", entrants_terrain,
+             "% de minutes, titularisations, entrées et poste occupé")
 
     section("Systèmes et ajustements selon le score", "Profil")
     g, d = st.columns([1, 1.3])
@@ -1513,6 +1699,8 @@ def page_1():
         ax.set_xticks([])
         ax.tick_params(axis="y", labelsize=11)
         afficher(fig)
+        lecture(f"Départ en **{s.index[0]}** dans **{s.iloc[0] / len(dep) * 100:.0f} %** des matchs.", "info",
+                resume="Système")
 
     def changements():
         fo = f.sort_values(["game_id", "minute"]).copy()
@@ -1529,7 +1717,7 @@ def page_1():
                            "Remplacements / match": len(r) / NB_MATCHS,
                            "1er changement": f"{int(prem.mean())}e min" if len(prem) else "–"})
         table_html(pd.DataFrame(lignes), {"Remplacements / match": "%.1f"})
-        lecture(f"**{len(vrais)}** vrai(s) changement(s) de système sur la saison.")
+        lecture(f"**{len(vrais)}** vrai(s) changement(s) de système sur la saison.", "info")
 
     with g:
         bloc("Systèmes de départ utilisés", systemes)
@@ -1549,7 +1737,8 @@ def page_1():
                 {"Minute moy.": "%.0f'", "Entré mené": "%d", "Buts": "%d", "Passes déc.": "%d", "xG / 90": "%.2f"}, n=9)
         prem = on.groupby("game_id")["minute"].min().mean()
         mene = t_ent["mene"].idxmax() if t_ent["mene"].max() > 0 else None
-        lecture(f"1er changement **{prem:.0f}e min**" + (f" · menés : **{mene}** entre." if mene else "."))
+        lecture(f"1er changement **{prem:.0f}e min**" + (f" · menés : {qui(mene, True)} entre." if mene else "."),
+                "info")
 
     def rotation():
         r = pos[~pos["dans_xi"] & (pos["minutes"] >= 150)].sort_values("minutes", ascending=False).copy()
@@ -1562,7 +1751,8 @@ def page_1():
                            "% minutes": r["pct_minutes"].values, "xG / 90": r["xG / 90"].values})
         table_html(d_, {"Titul.": "%d", "Entrées": "%d", "Min. / match joué": "%.0f'", "% minutes": "%.0f %%",
                         "xG / 90": "%.2f"}, barre="% minutes", couleur_barre=NAVY)
-        lecture(f"Titulaire possible : **{r['titularisations'].idxmax()}** ({int(r['titularisations'].max())} titularisations).")
+        lecture(f"Titulaire possible : {qui(r['titularisations'].idxmax(), True)}, "
+                f"{int(r['titularisations'].max())} titul.", "info")
 
     with g:
         bloc("Les entrants : contexte et impact", tableau_entrants, "« Entré mené » = entré alors que l'équipe perdait")
@@ -1590,16 +1780,61 @@ def page_1():
         ax.legend(frameon=False, fontsize=9, loc="upper left")
         afficher(fig)
         dern = m.tail(5)
-        lecture(f"5 derniers matchs : **{fmt(dern['xg_pour'].mean(), 2)}** xG créés, **{fmt(dern['xg_contre'].mean(), 2)}** concédés.")
+        lecture(f"5 derniers matchs : **{fmt(dern['xg_pour'].mean(), 2)}** xG créés, **{fmt(dern['xg_contre'].mean(), 2)}** "
+                "concédés / match.", "faille" if dern["xg_contre"].mean() > dern["xg_pour"].mean() else "menace",
+                resume="Forme")
 
     bloc("xG pour / contre par match", colonnes_xg, "J = n° du match du Celta dans la saison (≈ journée)", fiab="approx")
+
+    m = charger("t1_matchs.csv")
+    g, d = st.columns([1, 1.25])
+
+    def dom_ext():
+        t = m.groupby("lieu").agg(Matchs=("game_id", "size"), Pts=("points", "mean"), BP=("buts_pour", "mean"),
+                                  BC=("buts_contre", "mean"), xGp=("xg_pour", "mean"), xGc=("xg_contre", "mean"))
+        t = t.reindex([l for l in ("Dom.", "Ext.") if l in t.index])
+        t.index = ["Domicile" if l == "Dom." else "Extérieur" for l in t.index]
+        t.index.name = "Lieu"
+        t = t.rename(columns={"Pts": "Points / match", "BP": "Buts pour / match", "BC": "Buts contre / match",
+                              "xGp": "xG créés / match", "xGc": "xG concédés / match"})
+        table_html(t.reset_index(), {"Matchs": "%d", "Points / match": "%.1f", "Buts pour / match": "%.1f",
+                                     "Buts contre / match": "%.1f", "xG créés / match": "%.2f",
+                                     "xG concédés / match": "%.2f"},
+                   degrade={"xG créés / match": ("Greens", 0, 2), "xG concédés / match": ("Reds", 0, 2)}, police=13)
+        if "Extérieur" in t.index and "Domicile" in t.index:
+            e_, d_ = t.loc["Extérieur"], t.loc["Domicile"]
+            lecture(f"À l'extérieur : **{fmt(e_['xG créés / match'], 2)}** xG créés, "
+                    f"**{fmt(e_['xG concédés / match'], 2)}** concédés / match.", "info", resume="À l'extérieur")
+
+    def tranches_xg():
+        bornes, libs = [-0.01, 0.5, 1, 1.5, 2, 99], ["< 0,5 xG", "0,5 à 1", "1 à 1,5", "1,5 à 2", "> 2 xG"]
+        lignes = []
+        for lib, lo, hi in zip(libs, bornes[:-1], bornes[1:]):
+            ligne = {"xG du match": lib}
+            for col, quoi in (("xg_pour", "créés"), ("xg_contre", "concédés")):
+                dedans = m[(m[col] > lo) & (m[col] <= hi)]
+                ligne[f"Matchs · xG {quoi}"] = len(dedans)
+                ligne[f"dom. / ext. ({quoi})"] = (f"{(dedans['lieu'] == 'Dom.').sum()} / "
+                                                      f"{(dedans['lieu'] == 'Ext.').sum()}")
+            lignes.append(ligne)
+        t = pd.DataFrame(lignes)
+        table_html(t, {"Matchs · xG créés": "%d", "Matchs · xG concédés": "%d"},
+                   degrade={"Matchs · xG créés": ("Greens", 0, None), "Matchs · xG concédés": ("Reds", 0, None)},
+                   police=13)
+        peu = int((m["xg_pour"] < 1).sum())
+        lecture(f"**{peu} matchs sur {len(m)}** sous 1 xG créé.", "faille" if peu >= len(m) / 2 else "info")
+
+    with g:
+        bloc("Domicile / extérieur", dom_ext, "moyennes par match", fiab="approx")
+    with d:
+        bloc("Combien d'xG par match ?", tranches_xg, "nombre de matchs par tranche d'xG créés et concédés",
+             fiab="approx")
 
 
 
 # ------------------------------------------------------------------ PAGE 2
 def page_2():
-    entete(2)
-    rangee(["2.1", "2.2", "2.3"])
+    debut_page(2, ["2.1", "2.2", "2.3"])
     rel = charger("t2_relances_gardien.csv")
     prog = charger("t2_passes_progressives.csv")
     js = stats_joueurs(cle_donnees())
@@ -1610,7 +1845,7 @@ def page_2():
     def relances():
         zone, pct = carte_9(rel["end_x"], rel["end_y"])
         courtes = (rel["type_relance"] == "Courte").mean() * 100
-        lecture(f"Gardien vise **{zone}** · **{courtes:.0f} %** de relances courtes.")
+        lecture(f"Gardien vise **{zone}** · **{courtes:.0f} %** de relances courtes.", "info", resume="Relance")
 
     def relayeurs_terrain():
         r = rel.dropna(subset=["receveur"])
@@ -1618,10 +1853,11 @@ def page_2():
                                        courtes=("type_relance", lambda s_: (s_ == "Courte").mean() * 100))
         g_["pct"] = g_["n"] / len(rel) * 100
         carte_joueurs(g_, "pct", lambda r_: [f"{r_['pct']:.0f} % des relances",
-                                             f"{r_['n'] / NB_MATCHS:.1f}/match · {r_['courtes']:.0f} % courtes"],
+                                             f"{r_['n'] / NB_MATCHS:.1f} / match · {r_['courtes']:.0f} % courtes"],
                       n=7, taille=(8, 5.4))
         top = g_.sort_values("n", ascending=False).index[:3]
-        lecture(f"Presser **{top[0]}**, 1er relais ({g_.loc[top[0], 'pct']:.0f} % des relances).")
+        lecture(f"Presser {qui(top[0], True)} : 1er relais, {g_.loc[top[0], 'pct']:.0f} % des relances.", "faille",
+                resume="Pressing sur la relance")
 
     with g:
         bloc("Où relance le gardien", relances, "point d'arrivée des relances du gardien")
@@ -1643,7 +1879,8 @@ def page_2():
                       n=9, taille=(8.6, 5.8))
         top = g_.sort_values("par90", ascending=False)
         mg = g_["metres_gagnes_90"].idxmax()
-        lecture(f"Couper **{top.index[0]}** et **{mg}** de leurs relais.")
+        lecture(f"Couper {qui(top.index[0], True)} et {qui(mg, True)}." if mg != top.index[0]
+                else f"Couper {qui(mg, True)} de ses relais.", "menace", resume="Construction")
         st.caption("Ballons = touches dans leur moitié pendant la construction. Mètres gagnés = de combien ses passes "
                    "réussies rapprochent le ballon du but adverse.")
 
@@ -1659,7 +1896,8 @@ def page_2():
         ax.tick_params(axis="x", labelsize=11)
         afficher(fig)
         cotes = parts["G"] + parts["D"]
-        lecture(f"Ils progressent **{'par les côtés' if cotes > parts['Axe'] * 1.5 else 'côtés et axe'}** ({cotes:.0f} % côtés).")
+        lecture(f"Ils progressent **{'par les côtés' if cotes > parts['Axe'] * 1.5 else 'côtés et axe'}** ({cotes:.0f} % côtés).",
+                "info")
 
     with g:
         bloc("Qui touche le ballon en construction", construction_terrain,
@@ -1671,8 +1909,7 @@ def page_2():
 
 # ------------------------------------------------------------------ PAGE 3
 def page_3():
-    entete(3)
-    rangee(["3.1", "3.2", "3.3"])
+    debut_page(3, ["3.1", "3.2", "3.3"])
     coul = charger("t3_couloirs.csv").set_index("couloir")["pct"].to_dict()
     moy = {c: CMP[f"pct_{c}"].median() for c in ORDRE_COULOIRS} if CMP is not None and len(CMP) >= 6 else None
     ent = charger("t3_entrees_surface.csv")
@@ -1719,7 +1956,7 @@ def page_3():
                      "défendre les ailes en priorité.")
         else:
             suite = ", dans la norme des autres équipes."
-        lecture("**Côtés d'abord**, mais plus intérieurs que la moyenne : milieu compact." if interieur - med_int >= 3 else ("**Très orientés côtés** : défendre les ailes en priorité." if interieur - med_int <= -3 else "Répartition **dans la norme** des autres équipes."))
+        lecture(("**Côtés d'abord**, mais plus intérieurs que la moyenne : milieu compact." if interieur - med_int >= 3 else ("**Très orientés côtés** : défendre les ailes en priorité." if interieur - med_int <= -3 else "Répartition **dans la norme** des autres équipes.")), "info", resume="Couloirs")
 
     def qui_entre_terrain():
         e = ent.dropna(subset=["player"])
@@ -1732,7 +1969,8 @@ def page_3():
                                                f"{r_['tir'] * 100:.0f} % suivies d'un tir",
                                                f"surtout : {r_['mode']}"], n=8, taille=(8, 5.6))
         t3 = g_.sort_values("par90", ascending=False).head(3)
-        lecture(f"Danger n° 1 dans la surface : **{t3.index[0]}** ({t3['par90'].iloc[0]:.1f}/match).")
+        lecture(f"Danger n° 1 dans la surface : {qui(t3.index[0], True)}, {t3['par90'].iloc[0]:.1f} / match.",
+                "menace", resume="Surface")
 
     with g:
         bloc("Par où attaquent-ils, comparé aux autres ?", couloirs,
@@ -1753,13 +1991,27 @@ def page_3():
 
     # ---- Centres, côté par côté
     cent = charger("t3_centres.csv")
+    if len(cent):
+        ETAT["graphique"] = "Centres côté gauche / côté droit"
+        cote_1 = cent["cote"].value_counts().idxmax()
+        zone_1 = cent["zone_arrivee"].value_counts(normalize=True)
+        st.markdown("")
+        lecture(f"**{fmt(len(cent) / NB_MATCHS, 1)} centres / match**, surtout côté **{cote_1.lower()}**, "
+                f"vers **{zone_1.index[0].lower()}**.", "menace", resume="Centres")
     for cote, couleur in (("Gauche", ORANGE), ("Droit", NAVY)):
         c = cent[cent["cote"] == cote]
-        bandeau_cote(f"Centres côté {cote.lower()} · {fmt(len(c) / NB_MATCHS, 1)} par match · "
+        bandeau_cote(f"Centres côté {cote.lower()} · {fmt(len(c) / NB_MATCHS, 1)} / match · "
                      f"{fmt(c['reussi'].mean() * 100 if len(c) else np.nan, 0)} % réussis", couleur)
         if not len(c):
             st.caption("Aucun centre de ce côté.")
             continue
+        arr_c = c["zone_arrivee"].value_counts(normalize=True) * 100
+        typ_c = c["type_centre"].value_counts(normalize=True) * 100
+        n1 = c["player"].value_counts()
+        retenir(f"centres côté {cote.lower()}", [
+            ("menace", f"Vers **{arr_c.index[0].lower()}** ({arr_c.iloc[0]:.0f} %), centre **{typ_c.index[0].lower()}**."),
+            ("menace", f"Centreur n° 1 : {qui(n1.index[0], True)}, {n1.iloc[0] / NB_MATCHS:.1f} / match."),
+        ], couleur)
         stats_c = c.groupby("player").agg(n=("reussi", "size"), reussis=("reussi", "mean"))
         stats_c["par90"] = par_90(stats_c["n"])
         stats_c = stats_c.dropna(subset=["par90"])
@@ -1767,7 +2019,9 @@ def page_3():
         with c1:
             titre("D'où et vers où ?", "choisir un centreur ou voir tous les centres", "ok")
             joueurs = ["Tous les centreurs"] + list(c["player"].value_counts().index)
-            choix = st.selectbox("Centreur", joueurs, key=f"centreur_{cote}", label_visibility="collapsed")
+            choix = st.selectbox("Centreur", joueurs, key=f"centreur_{cote}", label_visibility="collapsed",
+                                 format_func=lambda n_: n_ if n_ == "Tous les centreurs" else
+                                 f"{libelle_joueur(n_)} · {(c['player'] == n_).sum()} centres")
             cc = c if choix == "Tous les centreurs" else c[c["player"] == choix]
             try:
                 carte_centres(cc, cote, largeur=380)
@@ -1776,13 +2030,13 @@ def page_3():
             if len(cc):
                 arr = cc["zone_arrivee"].value_counts(normalize=True) * 100
                 dep_ = cc["zone_depart"].value_counts(normalize=True) * 100
-                lecture(f"Surtout vers **{arr.idxmax().lower()}** ({arr.max():.0f} %), {len(cc)} centres.")
+                lecture(f"Surtout vers **{arr.idxmax().lower()}** ({arr.max():.0f} %), {len(cc)} centres.", "menace")
         with c2:
             titre("Qui centre de ce côté ?", "joueurs à leur poste · centres / match et % réussis", "ok")
             try:
                 carte_joueurs(stats_c, "par90", lambda r_: [f"{r_['par90']:.1f} centres / match",
                                                             f"{r_['reussis'] * 100:.0f} % réussis"],
-                              n=6, taille=(7.4, 4.4), legende=False, police=10)
+                              n=6, taille=(7.4, 4.6), police=10)
             except Exception as erreur:
                 st.info(f"Visuel indisponible : {erreur}")
             titre("Type de centre de chaque joueur", "% de ses centres de ce côté · case foncée = son centre préféré",
@@ -1792,11 +2046,12 @@ def page_3():
             types.insert(0, "Centres", c["player"].value_counts())
             types["Zone visée n° 1"] = c.groupby("player")["zone_arrivee"].agg(lambda s_: s_.value_counts().index[0])
             types = types.sort_values("Centres", ascending=False).head(7)
+            types.index = [libelle_joueur(n_) for n_ in types.index]
             types.index.name = "Joueur"
             table_html(types.reset_index(), {**{k: "%.0f %%" for k in colonnes_pct}, "Centres": "%d"},
                        degrade={k: ("Oranges", 0, 100) for k in colonnes_pct})
             typ = c["type_centre"].value_counts(normalize=True) * 100
-            lecture(f"Centre dominant : **{typ.idxmax().lower()}** ({typ.max():.0f} %).")
+            lecture(f"Centre dominant : **{typ.idxmax().lower()}** ({typ.max():.0f} %).", "info")
 
     # ---- Dernier geste
     bandeau_cote("Dernière passe", VIOLET)
@@ -1805,7 +2060,7 @@ def page_3():
 
     def derniere_passe():
         zone, pct = carte_9(cles["x"], cles["y"])
-        lecture(f"Dernière passe surtout depuis **{zone}** ({pct:.0f} %).")
+        lecture(f"Dernière passe surtout depuis **{zone}** ({pct:.0f} %).", "menace")
 
     def passeurs():
         t = pd.DataFrame({"derniere": par_90(cles["player"].value_counts()),
@@ -1813,12 +2068,13 @@ def page_3():
         t = t[t.sum(axis=1) > 0]
         carte_joueurs(t, "derniere", lambda r_: [f"{r_['derniere']:.2f} dern. passe / match",
                                                  f"{r_['avant']:.2f} avant-dern. / match"], n=8, taille=(8, 5.4))
-        lecture(f"Passeur n° 1 : **{t['derniere'].idxmax()}**.")
+        lecture(f"Passeur n° 1 : {qui(t['derniere'].idxmax(), True)}.", "menace")
 
     with g:
         bloc("Zone de la dernière passe", derniere_passe, "passes qui amènent un tir")
     with d:
-        bloc("Passeurs du dernier geste", passeurs, "joueurs à leur poste ; violet = entrant habituel", fiab="approx")
+        bloc("Passeurs du dernier geste", passeurs, "joueurs à leur poste · couleur = poste · cercle noir = 3 premiers",
+             fiab="approx")
 
 
 def carte_centres(c, cote, largeur=None):
@@ -1841,13 +2097,12 @@ def carte_centres(c, cote, largeur=None):
 
 # ------------------------------------------------------------------ PAGE 4
 def page_4():
-    entete(4)
-    rangee(["4.1", "4.2", "4.3"])
+    debut_page(4, ["4.1", "4.2", "4.3"])
     b = TIRS_POUR[TIRS_POUR["but"]]
 
     def zones():
         z, pct = carte_zones_tir(TIRS_POUR, largeur=360)
-        lecture(f"Tirs surtout en **{z.lower()}** ({pct:.0f} %).")
+        lecture(f"Tirs surtout en **{z.lower()}** ({pct:.0f} %).", "info", resume="Zones de tir")
 
     def buts_axe():
         t = TIRS_POUR
@@ -1874,7 +2129,8 @@ def page_4():
         pn = position("pct_buts_axe_concedes", NOUS_EQ) if CMP is not None and "pct_buts_axe_concedes" in CMP.columns else None
         if pn is not None:
             txt += f"**{NOUS_EQ} encaisse {pn['v']:.0f} %** de ses buts dans l'axe (médiane {pn['med']:.0f} %)."
-        lecture(f"**{pb:.0f} %** de leurs buts dans l'axe" + (f" ; {SIGLE_NOUS} y encaisse **{pn['v']:.0f} %**." if pn is not None else "."))
+        lecture(f"**{pb:.0f} %** de leurs buts dans l'axe" + (f" ; {SIGLE_NOUS} y encaisse **{pn['v']:.0f} %**." if pn is not None else "."),
+                "menace", resume="Axe du but")
 
     def tireurs_terrain():
         t = TIRS_POUR.groupby("player").agg(tirs=("x", "size"), buts=("but", "sum"), xg=("xg", "sum"))
@@ -1882,21 +2138,22 @@ def page_4():
         t = t.dropna(subset=["tirs90"])
         carte_joueurs(t, "tirs90", lambda r_: [f"{r_['tirs90']:.1f} tirs / match",
                                                f"{int(r_['buts'])} but{'s' if r_['buts'] > 1 else ''} · {r_['xg']:.1f} xG"],
-                      n=6, taille=(5.4, 4.6), legende=False, police=9.5)
+                      n=6, taille=(5.4, 4.8), police=9.5)
         a = t.sort_values("tirs90", ascending=False).index[0]
         x_ = t.sort_values("xg", ascending=False).index[0]
-        lecture(f"Tireur n° 1 : **{a}** · le plus dangereux : **{x_}**.")
+        lecture(f"Tireur n° 1 : {qui(a, True)}" + (f" · plus dangereux : {qui(x_, True)}." if x_ != a else "."),
+                "menace", resume="Tireurs")
 
     section("Où et qui : les zones de tir, l'axe du but, les tireurs", "Avec ballon")
     c0, c1, c2 = st.columns(3)
     with c0:
         bloc("D'où frappent-ils ?", zones, "% de tirs par zone ; orange = buts")
     with c1:
-        bloc("Leurs buts viennent de l'axe", buts_axe, "étoiles = buts ; gris = tirs (taille = xG)")
+        bloc("Leurs buts viennent de l'axe", buts_axe, "étoiles = buts ; gris = tirs (taille = xG)", fiab="approx")
     with c2:
-        bloc("Qui tire ?", tireurs_terrain, "à leur poste · tirs par match, buts et xG")
+        bloc("Qui tire ?", tireurs_terrain, "à leur poste · tirs / match, buts et xG (estimé)")
 
-    section(f"Comment ils marquent · {len(b)} buts ({fmt(len(b) / NB_MATCHS, 1)} par match)", "Avec ballon")
+    section(f"Comment ils marquent · {len(b)} buts ({fmt(len(b) / NB_MATCHS, 1)} / match)", "Avec ballon")
     for col, (champ, lib, coul_) in zip(st.columns(3), (("situation", "Situation des buts", TEAL),
                                                         ("partie_corps", "Surface de frappe", NAVY),
                                                         ("type_action", "Comment ?", ORANGE))):
@@ -1905,21 +2162,25 @@ def page_4():
             if len(b):
                 barres_h(b[champ].value_counts(), coul_, taille=(4.6, 2))
     with st.expander("Le détail des tireurs en tableau"):
-        t = TIRS_POUR.groupby("player").agg(Tirs=("x", "size"), Cadrés=("cadre", "sum"), Buts=("but", "sum"),
-                                            xG=("xg", "sum"))
+        t = TIRS_POUR.assign(go=a_qualif(TIRS_POUR, "BigChance")).groupby("player").agg(
+            Tirs=("x", "size"), Cadrés=("cadre", "sum"), Buts=("but", "sum"), **{"Gr. occ. Opta": ("go", "sum")},
+            xG=("xg", "sum"))
         t["Tirs / 90"] = par_90(t["Tirs"])
         t["xG / tir"] = t["xG"] / t["Tirs"]
         t = t.dropna(subset=["Tirs / 90"])
+        t.index = [libelle_joueur(n_) for n_ in t.index]
         t.index.name = "Joueur"
-        tableau(t.reset_index()[["Joueur", "Tirs / 90", "Tirs", "Cadrés", "Buts", "xG", "xG / tir"]], "Tirs / 90",
-                "%.1f", {"Tirs": "%d", "Cadrés": "%d", "Buts": "%d", "xG": "%.1f", "xG / tir": "%.2f"}, n=10)
+        tableau(t.reset_index()[["Joueur", "Tirs / 90", "Tirs", "Cadrés", "Buts", "Gr. occ. Opta", "xG", "xG / tir"]],
+                "Tirs / 90", "%.1f", {"Tirs": "%d", "Cadrés": "%d", "Buts": "%d", "Gr. occ. Opta": "%d", "xG": "%.1f",
+                                      "xG / tir": "%.2f"}, n=10)
+        st.caption("Gr. occ. Opta = grosse occasion notée par l'opérateur Opta (donnée fiable). xG = estimation du "
+                   "modèle maison (orange).")
 
 
 
 # ------------------------------------------------------------------ PAGE 5
 def page_5():
-    entete(5)
-    rangee(["5.1", "5.2", "5.3"])
+    debut_page(5, ["5.1", "5.2", "5.3"])
     tr = charger("t5_transitions.csv")
     cs = charger("t5_contres_subis.csv")
     cs = cs.assign(perte_x=100 - cs["recup_x"], perte_y=100 - cs["recup_y"])
@@ -1935,7 +2196,7 @@ def page_5():
 
     def recup():
         zone, pct = carte_9(tr["recup_x"], tr["recup_y"])
-        lecture(f"Récupérations dangereuses surtout dans **{zone}**.")
+        lecture(f"Récupérations dangereuses surtout dans **{zone}**.", "menace")
 
     def acteurs():
         impl = tr["joueurs"].dropna().astype(str).str.split("|").explode().value_counts()
@@ -1948,7 +2209,7 @@ def page_5():
                                               f"{int(r_['n'])} actions · {int(r_['tirs'])} tirs"],
                       n=8, taille=(8, 5.4))
         a = t["par90"].idxmax()
-        lecture(f"À la perte, surveiller d'abord **{a}**.")
+        lecture(f"À notre perte, surveiller d'abord {qui(a, True)}.", "menace", resume="Leurs transitions")
 
     with g:
         bloc("Récupérations qui mènent au tir", recup, "récupération suivie d'un tir en moins de 15 s", fiab="approx")
@@ -1975,7 +2236,7 @@ def page_5():
         st.caption("Zones colorées selon les xG concédés après les pertes (vert = le plus) ; points = pertes suivies "
                    "d'un tir adverse en moins de 15 s (taille = xG) ; croix rouges numérotées = buts encaissés "
                    "(voir le listing).")
-        lecture(f"Presser à la perte : **{zone}**.")
+        lecture(f"Presser à la perte : **{zone}**.", "faille", resume="Contre-pressing")
 
     def listing_buts():
         if buts_.empty:
@@ -1989,7 +2250,7 @@ def page_5():
                           "xG": buts_["xg"].round(2).values})
         table_html(l, {"N°": "%d", "xG": "%.2f"})
         z = buts_["zone_perte"].value_counts()
-        lecture(f"**{len(buts_)} buts** encaissés juste après une perte.")
+        lecture(f"**{len(buts_)} buts** encaissés juste après une perte.", "faille")
 
     with g:
         bloc("Où ils perdent le ballon", pertes, f"pertes suivies d'un tir adverse en moins de 15 s (sens d'attaque {DE_EQ})",
@@ -2007,11 +2268,12 @@ def page_5():
         t.index.name = "Joueur"
         d_ = t.reset_index().rename(columns={"pertes": "Pertes → tir adverse", "xg": "xG concédés",
                                              "buts": "Buts encaissés"})
+        d_["Joueur"] = [libelle_joueur(n_) for n_ in d_["Joueur"]]
         tableau(d_[["Joueur", "xG concédés", "Pertes → tir adverse", "Buts encaissés", "Pertes → tir / 90"]],
                 "xG concédés", "%.2f", {"Pertes → tir adverse": "%d", "Buts encaissés": "%d",
                                         "Pertes → tir / 90": "%.2f"}, n=8)
         a = t.index[0]
-        lecture(f"Cible du pressing : **{a}** ({t.loc[a, 'xg']:.2f} xG concédés).")
+        lecture(f"Cible du pressing : {qui(a, True)}.", "faille", resume="Joueur à presser")
 
     def grosses_sans_but():
         gs = cs[~cs["but"] & (cs["xg"] >= 0.10)].sort_values("xg", ascending=False)
@@ -2023,7 +2285,7 @@ def page_5():
                           "Perte de": gs["perdu_par"].values, "Zone de la perte": gs["zone_perte"].values,
                           "Tireur": gs["tireur"].values, "xG": gs["xg"].values})
         table_html(l, {"xG": "%.2f"}, degrade={"xG": ("Reds", None, None)}, police=12)
-        lecture(f"**{len(gs)}** grosses occasions offertes après une perte, sans but.")
+        lecture(f"**{len(gs)}** grosses occasions offertes après une perte, sans but.", "faille")
 
     with g:
         bloc("Qui perd les ballons qui coûtent cher", perdeurs,
@@ -2036,8 +2298,7 @@ def page_5():
 
 # ------------------------------------------------------------------ PAGE 6
 def page_6():
-    entete(6)
-    rangee(["6.1", "6.2", "6.3"])
+    debut_page(6, ["6.1", "6.2", "6.3"])
     rec = charger("t6_recuperations.csv")
     h = IND.loc["6.3", "valeur_num"] if "6.3" in IND.index else np.nan
 
@@ -2047,7 +2308,7 @@ def page_6():
     def ou_recup():
         zone, pct = carte_9(rec["x"], rec["y"], ligne_x=h / 1.05 if pd.notna(h) else None,
                             legende_ligne=f"hauteur moyenne : {fmt(h, 0)} m")
-        lecture(f"Récupèrent surtout dans **{zone}** ({pct:.0f} %).")
+        lecture(f"Récupèrent surtout dans **{zone}** ({pct:.0f} %).", "info", resume="Zone de récupération")
 
     def nuage_pressing():
         if CMP is None or len(CMP) < 6:
@@ -2059,7 +2320,9 @@ def page_6():
               "Récupérations hautes / match", inverser_x=True, n_top=0,
               surbrillance={EQUIPE: ORANGE, NOUS_EQ: NAVY}, quadrant="Pressing intense et efficace")
         r = CMP.set_index("equipe")
-        lecture(f"PPDA **{fmt(r.loc[EQUIPE, 'ppda'])}** : pressing **{'moins' if r.loc[EQUIPE, 'ppda'] > r['ppda'].median() else 'plus'}** intense que la médiane.")
+        moins_ = r.loc[EQUIPE, 'ppda'] > r['ppda'].median()
+        lecture(f"PPDA **{fmt(r.loc[EQUIPE, 'ppda'])}** : pressing **{'moins' if moins_ else 'plus'}** intense que la médiane.",
+                "faille" if moins_ else "menace", resume="Intensité")
 
     with g:
         bloc("Où ils récupèrent le ballon", ou_recup, fiab="ok")
@@ -2081,7 +2344,7 @@ def page_6():
         afficher(fig)
         fort = t.loc[t["ppda"].idxmin(), "tranche"]
         faible = t.loc[t["ppda"].idxmax(), "tranche"]
-        lecture(f"Pressent le plus **{fort}**, le moins **{faible}**.")
+        lecture(f"Pressent le plus **{fort}**, le moins **{faible}**.", "info", resume="Moment du pressing")
 
     def ppda_matchs():
         labels, m = libelle_match(charger("t1_matchs.csv"))
@@ -2102,7 +2365,7 @@ def page_6():
         ax.set_ylabel("PPDA du Celta", fontsize=9)
         ax.margins(y=0.18)
         afficher(fig)
-        lecture(f"Pressing {DE_EQ}, du plus faible au plus intense.")
+        lecture(f"Pressing {DE_EQ}, du plus faible au plus intense.", "info")
 
     with g:
         bloc("Selon le moment du match", tranches, "PPDA par tranche de 15 minutes")
@@ -2113,14 +2376,13 @@ def page_6():
 
 # ------------------------------------------------------------------ PAGE 7
 def page_7():
-    entete(7)
-    rangee(["7.1", "7.2", "7.3"])
+    debut_page(7, ["7.1", "7.2", "7.3"])
     section("D'où vient le danger quand on les attaque", "Sans ballon")
     g, d = st.columns(2)
 
     def zones():
         z, pct = carte_zones_tir(TIRS_CONTRE, largeur=400)
-        lecture(f"Adversaires frappent surtout en **{z.lower()}** ({pct:.0f} %).")
+        lecture(f"Adversaires frappent surtout en **{z.lower()}** ({pct:.0f} %).", "faille", resume="Zone de tir")
 
     def cote_attaque():
         a = charger("t7_couloirs_adverses.csv")
@@ -2129,7 +2391,7 @@ def page_7():
                 "Demi-esp. D": f"Demi-esp. gauche {SIGLE}", "Couloir D": f"Couloir gauche {SIGLE}"}
         carte_couloirs(pct, etiquettes=etiq)
         top = max(pct, key=pct.get)
-        lecture(f"Côté le plus attaqué : **{etiq[top]}** ({pct[top]:.0f} %).")
+        lecture(f"Côté le plus attaqué : **{etiq[top]}** ({pct[top]:.0f} %).", "faille", resume="Côté faible")
 
     with g:
         bloc("Où frappent leurs adversaires", zones, "tirs concédés ; points orange = buts encaissés")
@@ -2142,34 +2404,43 @@ def page_7():
         s = TIRS_CONTRE.groupby("situation")["xg"].sum().sort_values(ascending=False)
         part = s / s.sum() * 100
         barres_h(part, ROUGE, " %", taille=(6, 2.4))
-        lecture(f"Danger concédé surtout en **{part.index[0].lower()}** ({part.iloc[0]:.0f} %).")
+        lecture(f"Danger concédé surtout en **{part.index[0].lower()}** ({part.iloc[0]:.0f} %).", "faille",
+                resume="Comment ils concèdent")
 
     section("Comment ils concèdent", "Sans ballon")
     g, d = st.columns(2)
     with g:
-        bloc("Comment ils concèdent le danger", comment, "part des xG concédés par type d'action")
+        bloc("Comment ils concèdent le danger", comment, "part des xG concédés par type d'action", fiab="approx")
     with d:
         bloc("Grosses occasions concédées : d'où ?", carte_occasions_concedees,
-             "1re mi-temps / 2e mi-temps / buts encaissés")
+             "1re mi-temps / 2e mi-temps / buts encaissés", fiab="approx")
 
 
 # ------------------------------------------------------------------ PAGE 8
 def page_8():
-    entete(8)
-    rangee(["8.1", "8.2", "8.3"])
+    debut_page(8, ["8.1", "8.2", "8.3"])
     corners, cfs = cpa(True, "corner"), cpa(True, "cf")
     for cote, couleur in (("Gauche", ORANGE), ("Droit", NAVY)):
         c, f = corners[corners["cote"] == cote], cfs[cfs["cote"] == cote]
         bandeau_cote(f"Côté {cote.lower()} · {fmt(len(c) / NB_MATCHS, 1)} corners et {fmt(len(f) / NB_MATCHS, 1)} "
-                     "coups francs par match", couleur)
+                     "coups francs / match", couleur)
+        items = []
+        for data, lib in ((c, "Corners"), (f, "Coups francs")):
+            zn, pz = zone_n1(data)
+            if zn:
+                items.append(("menace", f"{lib} : visent **{zn}** ({pz:.0f} %)."))
+        tout_ = pd.concat([c, f])
+        if len(tout_):
+            t1 = tout_["player"].value_counts().index[0]
+            tr_ = tout_[tout_["player"] == t1]["trajectoire"].mode()
+            items.append(("info", f"Tireur : {qui(t1, True)}, ballon **{tr_.iloc[0].lower() if len(tr_) else '?'}**."))
+        retenir(f"CPA côté {cote.lower()}", items, couleur)
         c1, c2, c3 = st.columns([1, 1, 1])
         for col, data, lib in ((c1, c, "Zones visées sur corner"), (c2, f, "Zones visées sur coup franc")):
             with col:
                 titre(lib, "", "ok")
                 if len(data):
                     z, courts = carte_cpa(data, cote, couleur)
-                    if len(z):
-                        lecture(f"Zone visée : **{z.idxmax().lower()}** ({z.max():.0f} %).")
                 else:
                     st.caption("Aucun.")
         with c3:
@@ -2180,6 +2451,7 @@ def page_8():
                                                    "Pied": ("pied", lambda s: s.mode().iloc[0]),
                                                    "Trajectoire": ("trajectoire", lambda s: s.mode().iloc[0])})
                 t["Par match"] = t["Par match"] / NB_MATCHS
+                t.index = [libelle_joueur(n_) for n_ in t.index]
                 t.index.name = "Tireur"
                 tableau(t.reset_index(), "Par match", "%.1f", n=4)
                 st.caption("Trajectoire déduite du pied : un droitier à gauche (ou un gaucher à droite) donne un "
@@ -2193,10 +2465,12 @@ def page_8():
         t["Total / match"] = t.sum(axis=1) / NB_MATCHS
         cpa_tirs = TIRS_POUR[TIRS_POUR["situation"].isin(SITUATIONS_CPA)]
         t["Tirs sur CPA"] = cpa_tirs["player"].value_counts().reindex(t.index).fillna(0)
+        cible_1 = t["Total / match"].idxmax()
+        t.index = [libelle_joueur(n_) for n_ in t.index]
         t.index.name = "Joueur"
         tableau(t.reset_index(), "Total / match", "%.2f",
                 {c: "%d" for c in t.columns if c != "Total / match"}, n=7)
-        lecture(f"Cible n° 1 sur CPA : **{t['Total / match'].idxmax()}**.")
+        lecture(f"Cible n° 1 sur CPA : {qui(cible_1, True)}.", "menace", resume="Cible sur CPA")
         st.caption(f"Joueur trouvé = 1er joueur {DE_EQ} à toucher le ballon après le corner ou le coup franc (≈).")
 
     def buteurs():
@@ -2206,15 +2480,18 @@ def page_8():
         for sit, lib in (("Corner", "Buts corner"), ("Coup franc direct", "Buts CF direct"), ("Autre CPA", "Buts autre CPA")):
             t[lib] = b[b["situation"] == sit]["player"].value_counts().reindex(t.index).fillna(0)
         t["Buts CPA"] = t[["Buts corner", "Buts CF direct", "Buts autre CPA"]].sum(axis=1)
+        danger_1 = t["xG CPA"].idxmax()
+        t.index = [libelle_joueur(n_) for n_ in t.index]
         t.index.name = "Joueur"
         tableau(t.reset_index(), "xG CPA", "%.2f", {k: "%d" for k in t.columns if k != "xG CPA"}, n=7)
-        lecture(f"{int(t['Buts CPA'].sum())} but(s) sur CPA · danger n° 1 : **{t['xG CPA'].idxmax()}**.")
+        lecture(f"{int(t['Buts CPA'].sum())} but(s) sur CPA · danger n° 1 : {qui(danger_1, True)}.", "menace",
+                resume="Danger sur CPA")
         st.caption("Autre CPA = coup franc indirect ou touche.")
 
     with g:
         bloc("Joueurs recherchés sur CPA", cibles, "nombre de fois où le joueur est trouvé", fiab="approx")
     with d:
-        bloc("Buteurs et tireurs sur CPA", buteurs, "classés par danger créé (xG)")
+        bloc("Buteurs et tireurs sur CPA", buteurs, "classés par danger créé (xG estimé)", fiab="approx")
 
     def surfaces():
         c = TIRS_POUR[TIRS_POUR["situation"].isin(SITUATIONS_CPA)]
@@ -2223,7 +2500,8 @@ def page_8():
         t["% des tirs"] = t["Tirs"] / t["Tirs"].sum() * 100
         t.index.name = "Surface"
         tableau(t.reset_index(), "% des tirs", "%.0f %%", {"Tirs": "%d", "Buts": "%d", "xG": "%.2f", "xG / tir": "%.2f"})
-        lecture(f"Sur CPA, ils frappent surtout **{t['% des tirs'].idxmax().lower()}**.")
+        lecture(f"Sur CPA, ils frappent surtout **{t['% des tirs'].idxmax().lower()}**.", "menace",
+                resume="Surface de frappe")
 
     bloc("Surface de frappe sur CPA", surfaces, "tête, pied droit, pied gauche")
 
@@ -2252,14 +2530,30 @@ def qui_repousse():
 
 
 def page_9():
-    entete(9)
-    rangee(["9.1", "9.2", "9.3"])
+    debut_page(9, ["9.1", "9.2", "9.3"])
     corners, cfs = cpa(False, "corner"), cpa(False, "cf")
     for cote, couleur in (("Gauche", ORANGE), ("Droit", NAVY)):
         c, f = corners[corners["cote"] == cote], cfs[cfs["cote"] == cote]
         cote_aja = "droit" if cote == "Gauche" else "gauche"
         bandeau_cote(f"CPA adverses depuis le côté {cote_aja} {DE_EQ} · {fmt(len(c) / NB_MATCHS, 1)} corners et "
-                     f"{fmt(len(f) / NB_MATCHS, 1)} coups francs subis par match", couleur)
+                     f"{fmt(len(f) / NB_MATCHS, 1)} coups francs subis / match", couleur)
+        items = []
+        for data, lib in ((c, "Corners"), (f, "Coups francs")):
+            zn, pz = zone_n1(data)
+            if zn:
+                items.append(("faille", f"{lib} adverses : visent **{zn}** ({pz:.0f} %)."))
+        pb_ = charger("t9_corners_subis.csv")
+        pb_ = pb_[(pb_["cote"] == cote) & (pb_["premier_ballon"] != "Indéterminé")] if pb_ is not None else None
+        if pb_ is not None and len(pb_):
+            part_ = (pb_["premier_ballon"] == "Défense").mean() * 100
+            items.append(("faille" if part_ < 70 else "info", f"1er ballon gagné : **{part_:.0f} %** des corners."))
+        retenir(f"CPA adverses depuis le côté {cote_aja} {DE_EQ}", items, couleur)
+        if cote == "Gauche" and "9.3" in IND.index and pd.notna(IND.loc["9.3", "valeur_num"]):
+            r93 = IND.loc["9.3"]
+            ETAT["graphique"] = "Premier ballon sur les corners de ce côté"
+            ETAT["resume"].append({"theme": "Premier ballon", "ton": "faille" if r93["statut"] == "Point faible" else "info",
+                                   "texte": f"1er ballon gagné sur **{r93['valeur']}** des corners subis "
+                                            f"({r93['rang']}).", "graphique": ETAT["graphique"], "prioritaire": True})
         c1, c2, c3 = st.columns([1, 1, 1])
         with c3:
             titre("Premier ballon sur les corners de ce côté", "qui gagne le 1er ballon dans les 4 s", "approx")
@@ -2270,17 +2564,15 @@ def page_9():
                 st.markdown(f'<div style="font-size:30px;font-weight:800;color:{VERT if part >= 70 else ROUGE}">'
                             f'{part:.0f} %</div><div class="sous">des premiers ballons gagnés par {EQUIPE} '
                             f'({len(cs_)} corners jugés)</div>', unsafe_allow_html=True)
-                qui = cs_[cs_["premier_ballon"] == "Défense"]["premier_ballon_joueur"].value_counts().head(4)
-                if len(qui):
-                    table_html(qui.rename("1ers ballons").rename_axis("Joueur").reset_index(), {"1ers ballons": "%d"},
+                gagneurs = cs_[cs_["premier_ballon"] == "Défense"]["premier_ballon_joueur"].value_counts().head(4)
+                if len(gagneurs):
+                    table_html(gagneurs.rename("1ers ballons").rename_axis("Joueur").reset_index(), {"1ers ballons": "%d"},
                                barre="1ers ballons", couleur_barre=couleur)
         for col, data, lib in ((c1, c, "Zones visées sur corner"), (c2, f, "Zones visées sur coup franc")):
             with col:
                 titre(lib, "", "ok")
                 if len(data):
                     z, courts = carte_cpa(data, cote, couleur)
-                    if len(z):
-                        lecture(f"Visent surtout **{z.idxmax().lower()}** ({z.max():.0f} %).")
                 else:
                     st.caption("Aucun.")
 
@@ -2291,15 +2583,18 @@ def page_9():
         if not len(t):
             st.info("Aucune intervention détectée.")
             return
+        r1 = t["Interventions / match"].idxmax()
+        t.index = [libelle_joueur(n_) for n_ in t.index]
+        t.index.name = "Joueur"
         tableau(t.reset_index(), "Interventions / match", "%.2f", {c: "%d" for c in t.columns if c != "Interventions / match"}, n=7)
-        lecture(f"Repousse le plus : **{t['Interventions / match'].idxmax()}**.")
+        lecture(f"Repousse le plus : {qui(r1, True)}.", "info")
 
     def tirs_concedes():
         cp = TIRS_CONTRE[TIRS_CONTRE["situation"].isin(SITUATIONS_CPA)]
         carte_zones_tir(cp, largeur=380, couleurs_points={"Corner": (ORANGE, "Corner"), "Coup franc direct": (NAVY, "Coup franc direct"),
                                              "Autre CPA": (VIOLET, "CF indirect / touche")})
         s = cp["situation"].value_counts()
-        lecture(f"{len(cp)} tirs concédés sur CPA, **{int(cp['but'].sum())} buts**.")
+        lecture(f"{len(cp)} tirs concédés sur CPA, **{int(cp['but'].sum())} buts**.", "info", resume="Tirs concédés")
 
     with g:
         bloc("Qui repousse le plus", repousse, "dans les 6 s après un corner ou un coup franc adverse")
@@ -2312,37 +2607,42 @@ def page_9():
         t["% des tirs"] = t["Tirs"] / t["Tirs"].sum() * 100
         t.index.name = "Surface"
         tableau(t.reset_index(), "% des tirs", "%.0f %%", {"Tirs": "%d", "Buts": "%d", "xG": "%.2f"})
-        lecture(f"Sur CPA, difficulté surtout **{t['xG'].idxmax().lower()}**.")
+        lecture(f"Sur CPA, difficulté surtout **{t['xG'].idxmax().lower()}**.", "faille", resume="Point faible")
 
-    bloc("Surface de frappe concédée sur CPA", surfaces, "où ça pêche : jeu de tête ou second ballon au pied")
+    bloc("Surface de frappe concédée sur CPA", surfaces, "où ça pêche : jeu de tête ou second ballon au pied",
+         fiab="approx")
 
 
 # ------------------------------------------------------------------ PAGE 10
 def page_10():
-    entete(10)
-    rangee(["10.1", "10.2", "10.3"])
+    debut_page(10, ["10.1", "10.2", "10.3"])
     js = stats_joueurs(cle_donnees()).copy()
     # Scores combinés (écarts à la moyenne de l'équipe) pour désigner les 3 premiers de chaque profil
     z = lambda c: (js[c] - js[c].mean()) / (js[c].std() or 1)
-    js["menace"] = (z("xg_90") + z("passes_cles_90")) / 2
+    if "grosses_occasions_90" not in js.columns:          # ancienne extraction : on compte depuis les tirs
+        go = TIRS_POUR[a_qualif(TIRS_POUR, "BigChance")]["player"].value_counts()
+        js["grosses_occasions"] = go.reindex(js.index).fillna(0)
+        js["grosses_occasions_90"] = js["grosses_occasions"] / js["minutes"] * 90
+    js["menace"] = (z("grosses_occasions_90") + z("passes_cles_90")) / 2
     js["createur"] = (z("ballons_touches_90") + z("metres_gagnes_90") + z("transitions_90")) / 3
     js["faible"] = (z("pertes_balle_90") + z("duels_perdus_90") + z("dribbles_subis_90")) / 3
     js["decisifs"] = js["buts"] + js["passes_dec"]
     pos, _ = schema_xi(cle_donnees())
-    roles = {r.nom: (pos.loc[n, "role"] if n in pos.index and bool(pos.loc[n, "dans_xi"]) else "Autre")
-             for n, r in js.iterrows()}
+    roles = {r.nom: (pos.loc[n, "ligne_poste"] if n in pos.index else "Autre") for n, r in js.iterrows()}
     roles = {k: ("Autre" if v == "Gardien" else v) for k, v in roles.items()}
-    section("Les joueurs à cibler", "Profil", "couleur = poste · contour noir = les 3 à cibler")
+    section("Les joueurs à cibler", "Profil", "couleur = poste · cercle noir = les 3 à cibler")
 
     g, d = st.columns(2)
     with g:
         bloc("Menace : finition et création",
-             lambda: nuage(js, "xg_90", "passes_cles_90", "xG / 90 (finit les actions)",
+             lambda: nuage(js, "grosses_occasions_90", "passes_cles_90", "Grosses occasions Opta / 90 (finit)",
                            "Passes qui amènent un tir / 90 (crée)", taille="decisifs",
                            lib_taille="buts + passes décisives", top="menace", roles=roles),
-             "qui va mettre en danger notre équipe dans le dernier geste", fiab="approx")
+             "comptages Opta uniquement (pas de modèle xG) : grosse occasion notée par Opta, passe reliée au tir",
+             fiab="ok")
         top = js.nlargest(3, "menace")
-        lecture("À neutraliser : " + ", ".join(f"**{r.nom}**" for r in top.itertuples()) + ".")
+        lecture("À neutraliser : " + ", ".join(qui(n_, True) for n_ in top.index[:2]) + ".", "menace",
+                resume="Menaces")
     with d:
         bloc("Créateur : sollicité et progression",
              lambda: nuage(js, "ballons_touches_90", "metres_gagnes_90", "Ballons touchés / 90 (sollicité)",
@@ -2350,7 +2650,8 @@ def page_10():
                            lib_taille="implication dans les transitions", top="createur", roles=roles),
              "celui qu'on cherche, qui fait avancer l'équipe et qu'on trouve vite en transition", fiab="approx")
         top = js.nlargest(3, "createur")
-        lecture("Moteurs du jeu : " + ", ".join(f"**{r.nom}**" for r in top.itertuples()) + ".")
+        lecture("Moteurs du jeu : " + ", ".join(qui(n_, True) for n_ in top.index[:2]) + ".", "menace",
+                resume="Créateurs")
 
     g, d = st.columns(2)
     with g:
@@ -2360,17 +2661,21 @@ def page_10():
                            lib_taille="dribbles subis", top="faible", quadrant="Cible prioritaire", roles=roles),
              "qui perd le ballon et ses duels : joueur à presser et à défier", fiab="approx")
         top = js.nlargest(3, "faible")
-        lecture("À attaquer : " + ", ".join(f"**{r.nom}**" for r in top.itertuples()) + ".")
+        lecture("À attaquer : " + ", ".join(qui(n_, True) for n_ in top.index[:2]) + ".", "faille",
+                resume="Maillons faibles")
     with d:
-        titre("Fiche rapide des joueurs", f"joueurs ayant joué au moins {MINUTES_MIN} minutes", "ok")
-        t = js[["minutes", "buts", "passes_dec", "xg_90", "passes_cles_90", "ballons_touches_90", "metres_gagnes_90",
-                "pertes_balle_90", "pct_duels_gagnes"]].sort_values("minutes", ascending=False)
-        t.index.name = "Joueur"
-        t.columns = ["Min.", "Buts", "P. déc.", "xG/90", "Passes→tir/90", "Ballons/90", "m gagnés/90", "Pertes/90",
-                     "% duels"]
+        titre("Fiche rapide des joueurs", f"joueurs ayant joué au moins {MINUTES_MIN} minutes · seule la colonne "
+              "xG est estimée (modèle maison), le reste est compté par Opta", "ok")
+        t = js[["minutes", "buts", "passes_dec", "grosses_occasions_90", "passes_cles_90", "xg_90", "ballons_touches_90",
+                "metres_gagnes_90", "pertes_balle_90", "pct_duels_gagnes"]].sort_values("minutes", ascending=False)
+        t.index = [libelle_joueur(n_).replace(" · ", " — ") for n_ in t.index]
+        t.index.name = "Joueur (poste, statut)"
+        t.columns = ["Min.", "Buts", "P. déc.", "Gr. occ./90", "Passes→tir/90", "xG/90 (estimé)", "Ballons/90",
+                     "m gagnés/90", "Pertes/90", "% duels"]
         formats = {c: "%.1f" for c in t.columns}
-        formats.update({"Min.": "%.0f", "Buts": "%.0f", "P. déc.": "%.0f", "xG/90": "%.2f", "% duels": "%.0f %%"})
-        table_html(t.reset_index(), formats, degrade={"xG/90": ("Oranges", None, None),
+        formats.update({"Min.": "%.0f", "Buts": "%.0f", "P. déc.": "%.0f", "Gr. occ./90": "%.2f",
+                        "xG/90 (estimé)": "%.2f", "% duels": "%.0f %%"})
+        table_html(t.reset_index(), formats, degrade={"Gr. occ./90": ("Oranges", None, None),
                                                       "Passes→tir/90": ("Oranges", None, None),
                                                       "Pertes/90": ("Reds", None, None)}, police=11.5)
 
@@ -2387,11 +2692,13 @@ def tranche_15(df):
                                default=TRANCHES_15[5]), index=df.index)
 
 
-def carte_occasions_concedees(seuil=None):
-    """Tirs concédés : 1re mi-temps (bleu), 2e mi-temps (orange), buts (étoiles rouges) ; taille = xG."""
-    t = TIRS_CONTRE[TIRS_CONTRE["situation"] != "Penalty"]
+def carte_occasions_concedees(seuil=None, camp="contre"):
+    """Tirs concédés (ou créés) : 1re mi-temps (bleu), 2e mi-temps (orange), buts (étoiles rouges) ; taille = xG.
+    Avec un seuil : occasions au-dessus du seuil d'xG, grosses occasions Opta et buts."""
+    base = TIRS_CONTRE if camp == "contre" else TIRS_POUR
+    t = base[base["situation"] != "Penalty"]
     if seuil:
-        t = t[(t["xg"] >= seuil) | t["but"]]
+        t = t[(t["xg"] >= seuil) | t["but"] | a_qualif(t, "BigChance")]
     p_, fig, ax = terrain(demi=True, taille=(5.4, 4.8))
     for per, coul, lib in (("FirstHalf", NAVY, "1re MT"), ("SecondHalf", ORANGE, "2e MT")):
         s_ = t[(t["period"] == per) & ~t["but"]]
@@ -2402,7 +2709,9 @@ def carte_occasions_concedees(seuil=None):
     ax.legend(loc="lower left", fontsize=8, frameon=True)
     afficher(fig, 430)
     mt = t.groupby("period")["xg"].sum()
-    lecture(f"xG concédés : **{fmt(mt.get('FirstHalf', 0) / NB_MATCHS, 2)}** en 1re MT, **{fmt(mt.get('SecondHalf', 0) / NB_MATCHS, 2)}** en 2e.")
+    quoi = "concédés" if camp == "contre" else "créés"
+    lecture(f"xG {quoi} : **{fmt(mt.get('FirstHalf', 0) / NB_MATCHS, 2)}** en 1re MT, "
+            f"**{fmt(mt.get('SecondHalf', 0) / NB_MATCHS, 2)}** en 2e.", "faille" if camp == "contre" else "menace")
 
 
 COUL_EQUIPE, COUL_NOUS = "#4A9EDB", "#0B1F3A"     # Celta = bleu ciel (barres) ; OM = bleu marine (points)
@@ -2441,10 +2750,10 @@ def graphique_tranches(camp="contre"):
 
 
 def page_temps():
-    entete(11)
+    debut_page(11, [])
     section("Quand concèdent-ils ? Quand créent-ils ?", "Sans ballon",
             f"{EQUIPE} en barres bleu ciel, {NOUS_EQ} en points bleu marine, médiane des clubs en pointillés")
-    titre("xG concédés par tranche de 15 minutes", "moyenne par match", "ok")
+    titre("xG concédés par tranche de 15 minutes", "moyenne / match", "approx")
     res = graphique_tranches("contre")
     if res:
         r, cols = res
@@ -2456,13 +2765,15 @@ def page_temps():
             o = r.loc[NOUS_EQ, cols]
             txt += (f" {NOUS_EQ} concède le plus entre **{TRANCHES_15[int(np.argmax(o.values))]}** "
                     f"({fmt(o.max(), 2)} xG/match).")
-        lecture(f"Ils concèdent surtout **{TRANCHES_15[int(np.argmax(c.values))]}**" + (f" ; {SIGLE_NOUS} surtout **{TRANCHES_15[int(np.argmax(r.loc[NOUS_EQ, cols].values))]}**." if NOUS_EQ in r.index else "."))
-    titre("xG créés par tranche de 15 minutes", "moyenne par match", "ok")
+        lecture(f"Ils concèdent surtout **{TRANCHES_15[int(np.argmax(c.values))]}**" + (f" ; {SIGLE_NOUS} surtout **{TRANCHES_15[int(np.argmax(r.loc[NOUS_EQ, cols].values))]}**." if NOUS_EQ in r.index else "."),
+                "faille", resume="Quand ils concèdent")
+    titre("xG créés par tranche de 15 minutes", "moyenne / match", "approx")
     res = graphique_tranches("pour")
     if res:
         r, cols = res
         p_ = r.loc[EQUIPE, cols]
-        lecture(f"Ils créent surtout **{TRANCHES_15[int(np.argmax(p_.values))]}** ({fmt(p_.max(), 2)} xG/match).")
+        lecture(f"Ils créent surtout **{TRANCHES_15[int(np.argmax(p_.values))]}** ({fmt(p_.max(), 2)} xG / match).",
+                "menace", resume="Quand ils créent")
 
     t = TIRS[TIRS["situation"] != "Penalty"].copy()
     t["tranche"] = tranche_15(t)
@@ -2481,43 +2792,60 @@ def page_temps():
                degrade={**{k: (cmap, 0, max(tab[TRANCHES_15].max().max(), 0.01)) for k in TRANCHES_15},
                         "Écart 2e − 1re": ("RdBu_r" if camp == "contre" else "RdBu", -1, 1)}, police=12)
     ecart = tab["Écart 2e − 1re"].mean()
-    lecture(f"2e MT : **{'+' if ecart >= 0 else '−'}{fmt(abs(ecart), 2)}** {quoi.lower()} par rapport à la 1re.")
+    lecture(f"2e MT : **{'+' if ecart >= 0 else '−'}{fmt(abs(ecart), 2)}** {quoi.lower()} / match vs la 1re.", "info")
 
-    section("Grosses occasions concédées", "Sans ballon", "pour l'équipe vidéo")
-    g, d = st.columns([1, 1.6])
-    with g:
-        bloc("D'où ?", lambda: carte_occasions_concedees(0.10), "occasions à 0,10 xG ou plus et buts · 1re / 2e MT")
-    with d:
-        titre("Listing vidéo", "xG ≥ 0,20 ou but, du plus dangereux au moins dangereux", "ok")
-        go = t[(t["camp"] == "contre") & ((t["xg"] >= 0.20) | t["but"])].sort_values("xg", ascending=False)
-        l = pd.DataFrame({"Match": [f"{str(dt)[:10]} · {adv}" for dt, adv in zip(go["date"], go["adversaire"])],
-                          "Minute": [f"{int(mn)}' ({'1re' if p_ == 'FirstHalf' else '2e'})"
-                                     for mn, p_ in zip(go["minute"], go["period"])],
-                          "Tireur adverse": go["player"].values, "Situation": go["situation"].values,
-                          "Comment": go["type_action"].values, "xG": go["xg"].values,
-                          "But": np.where(go["but"], "⚽", "")})
-        table_html(l, {"xG": "%.2f"}, degrade={"xG": ("Reds", None, None)}, police=12)
-        lecture(f"{len(go)} grosses occasions concédées, **{int(go['but'].sum())} buts**.")
-
+    for camp, titre_s, phase, ton in (("contre", "Grosses occasions concédées", "Sans ballon", "faille"),
+                                      ("pour", "Grosses occasions créées", "Avec ballon", "menace")):
+        section(f"{titre_s} : listing vidéo", phase,
+                "grosse occasion Opta, xG ≥ 0,20 ou but · du plus dangereux au moins dangereux")
+        g, d = st.columns([1, 1.6])
+        with g:
+            bloc("D'où ?", lambda c_=camp: carte_occasions_concedees(0.10, c_),
+                 "xG ≥ 0,10, grosses occasions Opta et buts · 1re / 2e MT", fiab="approx")
+        with d:
+            titre("Listing vidéo", "✓ Opta = grosse occasion notée par Opta (fiable) · xG = estimation maison", "ok")
+            tt = t[t["camp"] == camp].copy()
+            tt["go"] = a_qualif(tt, "BigChance")
+            go = tt[tt["go"] | (tt["xg"] >= 0.20) | tt["but"]].sort_values("xg", ascending=False)
+            tireur = "Tireur adverse" if camp == "contre" else f"Tireur {DE_EQ}"
+            l = pd.DataFrame({"Match": [f"{str(dt)[:10]} · {nom_club_court(adv)}" for dt, adv in zip(go["date"], go["adversaire"])],
+                              "Minute": [f"{int(mn)}' ({'1re' if p_ == 'FirstHalf' else '2e'})"
+                                         for mn, p_ in zip(go["minute"], go["period"])],
+                              tireur: go["player"].values if camp == "contre"
+                              else [libelle_joueur(n_) for n_ in go["player"]],
+                              "Comment": [f"{s_} · {c_}" for s_, c_ in zip(go["situation"], go["type_action"])],
+                              "Opta": np.where(go["go"], "✓", ""), "xG": go["xg"].values,
+                              "But": np.where(go["but"], "⚽", "")})
+            table_html(l.head(25), {"xG": "%.2f"}, degrade={"xG": ("Reds" if camp == "contre" else "Greens", None, None)},
+                       police=11.5)
+            if len(go) > 25:
+                st.caption(f"25 premières sur {len(go)} (les plus dangereuses).")
+            quoi = "concédées" if camp == "contre" else "créées"
+            lecture(f"**{len(go)}** grosses occasions {quoi}, **{int(go['but'].sum())} buts**.", ton,
+                    resume=f"Occasions {quoi}" if camp == "pour" else None)
 
 
 # ------------------------------------------------------------------ LISTE DES INDICATEURS
 INDICATEURS_LISTE = [
     # (indicateur, où dans le rapport, définition, source, fiabilité)
     ("xG (buts attendus)", "Partout", "Probabilité qu'un tir soit un but : modèle maison (distance, angle, tête, CPA, "
-     "contre) entraîné sur 18 404 tirs StatsBomb", "WhoScored + modèle maison", "≈ Modèle (bien calibré, sans position des défenseurs)"),
-    ("xG créés / concédés hors penalty", "Synthèse, 4, 7", "Somme des xG par match", "WhoScored + xG maison", "✅ Fiable"),
+     "contre) entraîné sur 18 404 tirs StatsBomb", "WhoScored + modèle maison", "≈ Estimé (bien calibré, voir le contrôle ci-dessus ; ignore la position des défenseurs)"),
+    ("Grosses occasions (Opta)", "4, 10, 11", "Qualificatif « BigChance » noté par l'opérateur Opta sur le tir",
+     "WhoScored (Opta)", "✅ Fiable (jugement de l'opérateur, pas un modèle)"),
+    ("xG créés / concédés hors penalty", "Synthèse, 1, 4, 7", "Somme des xG par match", "WhoScored + xG maison", "≈ Estimé (xG du modèle maison, contrôlé)"),
     ("Passes réussies dans la surface (pour / contre)", "Synthèse", "Passes réussies hors CPA qui arrivent dans la surface",
      "WhoScored (Opta)", "✅ Fiable"),
     ("xG sur centres", "Synthèse", "xG des tirs dans les 6 s après un centre de la même équipe (2e ballon compris)",
-     "WhoScored + xG maison", "≈ Approximatif (fenêtre de 6 s)"),
-    ("xG de la tête", "Synthèse", "xG des tirs de la tête (qualificatif Opta Head)", "WhoScored + xG maison", "✅ Fiable"),
+     "WhoScored + xG maison", "≈ Estimé (xG maison + fenêtre de 6 s)"),
+    ("xG de la tête", "Synthèse", "xG des tirs de la tête (qualificatif Opta Head) ; buts de la tête = comptés",
+     "WhoScored + xG maison", "≈ Estimé (xG du modèle maison, contrôlé)"),
     ("Duels aériens gagnés (dernier tiers / surface)", "Synthèse", "Duels aériens gagnés ÷ disputés dans la zone",
      "WhoScored (Opta)", "✅ Fiable"),
     ("xG après récupération / après perte (15 s)", "Synthèse, 5", "xG des tirs dans les 15 s après une récupération",
-     "WhoScored + xG maison", "≈ Approximatif (fenêtre de 15 s)"),
-    ("xG et buts dans l'axe du but", "Synthèse, 4", "Tirs pris dans la largeur des 6 mètres", "WhoScored", "✅ Fiable"),
-    ("xG sur CPA", "Synthèse, 8, 9", "Tirs sur corner, coup franc, touche", "WhoScored + xG maison", "✅ Fiable"),
+     "WhoScored + xG maison", "≈ Estimé (xG maison + fenêtre de 15 s)"),
+    ("xG et buts dans l'axe du but", "Synthèse, 4", "Tirs pris dans la largeur des 6 mètres ; les buts sont comptés",
+     "WhoScored + xG maison", "≈ Estimé (xG du modèle maison, contrôlé)"),
+    ("xG sur CPA", "Synthèse, 8, 9", "Tirs sur corner, coup franc, touche", "WhoScored + xG maison", "≈ Estimé (xG du modèle maison, contrôlé)"),
     ("Pertes dans le tiers défensif", "Synthèse", "Dépossessions, dribbles et passes courtes ratés dans son tiers",
      "WhoScored (Opta)", "≈ Approximatif (définition maison de la perte)"),
     ("Récupérations hautes", "Synthèse, 6", "Récupérations dans les 40 derniers mètres", "WhoScored (Opta)", "✅ Fiable"),
@@ -2528,7 +2856,7 @@ INDICATEURS_LISTE = [
     ("Possession / field tilt", "2", "Part des passes (totales / dans le dernier tiers)", "WhoScored (Opta)",
      "≈ Approximatif (possession estimée par les passes)"),
     ("xG par tranche de 15 min", "6, 11", "xG hors penalty par tranche (arrêts de jeu inclus en fin de mi-temps)",
-     "WhoScored + xG maison", "✅ Fiable"),
+     "WhoScored + xG maison", "≈ Estimé (xG du modèle maison, contrôlé)"),
     ("Relances du gardien (courtes / longues)", "2", "Passes du gardien ; longue = > 32 m ou ballon long Opta",
      "WhoScored (Opta)", "✅ Fiable"),
     ("Premier relais du gardien", "2", "Joueur de l'équipe qui touche le ballon dans les 6 s après la relance",
@@ -2548,10 +2876,16 @@ INDICATEURS_LISTE = [
     ("XI type et système", "1", "Joueurs les plus titularisés dans le système principal (formation Opta)",
      "WhoScored (Opta)", "✅ Fiable"),
     ("% de minutes jouées", "1", "Minutes jouées ÷ minutes possibles", "WhoScored (Opta)", "✅ Fiable"),
-    ("Poste pris par un entrant", "1 et cartes", "Joueur remplacé (lien entrée / sortie noté par Opta) ; l'entrant est "
-     "placé à son poste sur les cartes", "WhoScored (Opta)", "✅ Fiable (le joueur peut ensuite changer de poste)"),
-    ("Scores menace / créateur / maillon faible", "10", "Moyenne d'écarts à la moyenne de l'équipe sur 2-3 stats",
-     "Calcul maison", "⚠ Indicatif (aide au tri, pas une note)"),
+    ("Poste d'un joueur hors XI type", "1 et cartes", "Joueur du XI qu'il remplace en match (lien Opta) ou absent "
+     "quand il est titulaire, gardé seulement s'il colle à sa position moyenne", "WhoScored (Opta) + déduit",
+     "≈ Approximatif (un joueur peut changer de poste en cours de match)"),
+    ("Statut : titulaire / rotation / entrant habituel", "Toutes les pages joueurs", "XI type ; rotation = 3 "
+     "titularisations ou plus hors XI ; entrant habituel = 3 entrées ou plus, plus souvent remplaçant", "WhoScored (Opta)",
+     "✅ Fiable"),
+    ("Menace n° 1 (score)", "10", "Grosses occasions Opta / 90 + passes qui amènent un tir / 90 (écarts à la moyenne "
+     "de l'équipe) : aucun xG dans ce score", "WhoScored (Opta)", "✅ Fiable (comptages) · le classement reste une aide au tri"),
+    ("Scores créateur / maillon faible", "10", "Moyenne d'écarts à la moyenne de l'équipe sur 3 stats Opta",
+     "WhoScored (Opta) + calcul maison", "⚠ Indicatif (aide au tri, pas une note)"),
     ("Comparatif des 38 clubs (Liga + Ligue 1)", "Synthèse, cartouches", "Mêmes définitions et même xG pour tous",
      "WhoScored + calcul maison", "⚠ À interpréter (styles de championnat différents)"),
     ("Pertes qui coûtent un tir / un but", "5", "Dernier joueur à toucher le ballon avant la récupération adverse "
@@ -2559,18 +2893,60 @@ INDICATEURS_LISTE = [
 ]
 
 
+def controle_sources():
+    """Encadré « Peut-on se fier aux chiffres ? » : sources utilisées et contrôle du modèle xG."""
+    section("Peut-on se fier aux chiffres ?", "Détail", "sources utilisées et contrôle du modèle xG")
+    chemin = DOSSIER_DONNEES / "validation_xg.json"
+    v = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
+    c1, c2, c3 = st.columns(3, gap="medium")
+    cartes = [
+        ("ok", "Données Opta (WhoScored)", "Tous les événements du match : tirs, buts, passes, positions, "
+         "compositions, remplacements, <b>grosses occasions</b>. Saisis par les opérateurs Opta.",
+         "Comptages = <b>fiables</b> (rond vert)."),
+        ("approx", "xG : modèle maison", "Opta ne publie pas ses xG gratuitement. Modèle entraîné sur 18 404 tirs "
+         "StatsBomb (distance, angle, tête, CPA, contre).", "Estimation = <b>rond orange</b>."),
+        ("approx", "Déductions", "Receveur d'une passe, conduites, fenêtres de 6 ou 15 s, premier ballon : déduits "
+         "de l'ordre des événements.", "Bon ordre de grandeur, <b>à vérifier en vidéo</b>."),
+    ]
+    for col, (niv, t, txt, concl) in zip((c1, c2, c3), cartes):
+        coul = FIABILITE[niv][0]
+        with col:
+            st.markdown(f'<div style="border:2px solid {coul};border-radius:10px;padding:8px 12px;min-height:150px;'
+                        f'color:{TEXTE};font-size:13.5px"><div style="font-weight:800;font-size:15px;color:{coul}">'
+                        f'{point_fiab(niv)}{t}</div>{txt}<div style="margin-top:6px">→ {concl}</div></div>',
+                        unsafe_allow_html=True)
+    if v:
+        ecart = (v["xg"] - v["buts"]) / v["buts"] * 100
+        v["ligues"] = re.sub(r"(\d{2})(\d{2})$", r"20\1-\2", v["ligues"].replace("ESP-La Liga", "Liga")
+                             .replace("FRA-Ligue 1", "Ligue 1"))
+        lecture(f"Contrôle xG sur **{v['tirs']} tirs** ({v['ligues']}) : **{fmt(v['xg'], 0)} xG** prévus pour "
+                f"**{v['buts']} buts** réels ({'+' if ecart >= 0 else '−'}{abs(ecart):.0f} %).", "info")
+        lecture(f"Par club : corrélation buts / xG **{fmt(v['corr_equipes'], 2)}**, écart moyen "
+                f"**{fmt(v['ecart_equipe_buts'], 0)} buts** sur la saison.", "info")
+        if v.get("taux_but_grosses"):
+            lecture(f"**{v['grosses_occasions_opta']} grosses occasions Opta**, **{v['taux_but_grosses']} %** marquées : "
+                    "repère fiable pour la vidéo.", "info")
+    st.caption("Understat (xG public) ne répond pas depuis cet environnement ; s'il répond lors d'une extraction, "
+               "ses xG remplacent ceux du modèle pour l'équipe analysée. Pas de données de tracking (position des "
+               "joueurs sans ballon).")
+
+
 def page_indicateurs():
     entete(13)
+    controle_sources()
+    section("Liste des indicateurs", "Détail")
     d = pd.DataFrame(INDICATEURS_LISTE, columns=["Indicateur", "Onglet(s)", "Définition", "Source", "Fiabilité"])
-    filtre = st.radio("Fiabilité", ["Tous", "✅ Fiable", "≈ Approximatif", "⚠ À confirmer / indicatif"], horizontal=True)
+    filtre = st.radio("Fiabilité", ["Tous", "✅ Fiable", "≈ Estimé ou approximatif", "⚠ À confirmer / indicatif"],
+                      horizontal=True)
     if filtre != "Tous":
         d = d[d["Fiabilité"].str.startswith(filtre[0])]
     d = d.copy()
     d.insert(0, "", [point_fiab("ok" if f.startswith("✅") else "approx" if f.startswith("≈") else "doute", 11)
                      for f in d["Fiabilité"]])
     table_html(d, {"": lambda v: v}, police=12)
-    st.caption("✅ Fiable = compté directement dans les données Opta. ≈ Approximatif = déduit (receveur, conduite, "
-               "fenêtre de temps…) : bon ordre de grandeur, à vérifier en vidéo. ⚠ = à interpréter avec prudence. "
+    st.caption("✅ Fiable = compté directement dans les données Opta. ≈ Estimé = xG du modèle maison ou donnée "
+               "déduite (receveur, conduite, fenêtre de temps…) : bon ordre de grandeur, à vérifier en vidéo. "
+               "⚠ = à interpréter avec prudence. "
                "Source des événements : WhoScored (données Opta), gratuites ; pas de données de tracking.")
 
 
@@ -2608,7 +2984,7 @@ with st.sidebar:
     choix = st.radio("Pages", [p[0] for p in PAGES], label_visibility="collapsed")
     st.markdown("---")
     st.markdown("**Fiabilité des données**<br>" + point_fiab("ok") + "fiable<br>" + point_fiab("approx")
-                + "approximatif (déduit, bonne idée)<br>" + point_fiab("doute") + "à confirmer", unsafe_allow_html=True)
+                + "estimé (xG maison ou déduit)<br>" + point_fiab("doute") + "à confirmer", unsafe_allow_html=True)
     st.markdown("---")
     st.markdown('<span class="pill" style="background:#DCFCE7;color:#166534">Point fort</span>'
                 '<span class="pill" style="background:#FEE2E2;color:#991B1B">Point faible</span>'
@@ -2619,4 +2995,6 @@ with st.sidebar:
 
 PAGES_F = [page_synthese, page_1, page_2, page_3, page_4, page_5, page_6, page_7, page_8, page_9, page_10, page_temps,
            page_detail, page_indicateurs]
+ETAT["haut"] = None
 PAGES_F[[p[0] for p in PAGES].index(choix)]()
+fin_page()
