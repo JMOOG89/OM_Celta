@@ -245,6 +245,11 @@ def point_fiab(niveau, taille=12):
 def titre(texte, sous_titre="", fiab=None):
     """Titre court au-dessus d'un graphique, précédé du rond de fiabilité (+ ligne d'explication facultative)."""
     ETAT["graphique"] = re.sub(r"<[^>]+>", "", str(texte))
+    if ETAT.get("colonne") is not None:      # côte à côte : titre sur 1 ligne, sous-titre sur 2 lignes fixes
+        st.markdown(f'<div class="titre" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" '
+                    f'title="{re.sub(r"<[^>]+>", "", str(texte))}">{point_fiab(fiab)}{texte}</div>'
+                    f'<div class="sous" style="height:38px;overflow:hidden">{sous_titre}</div>', unsafe_allow_html=True)
+        return
     st.markdown(f'<div class="titre">{point_fiab(fiab)}{texte}</div>'
                 + (f'<div class="sous">{sous_titre}</div>' if sous_titre else ""), unsafe_allow_html=True)
 
@@ -253,9 +258,12 @@ COULEURS_SECTION = {"Profil": "#334155", "Avec ballon": "#4C3DB0", "Sans ballon"
                     "Détail": "#92400E"}
 
 
+COUL_BANDEAU = "#1E3A5F"     # tous les bandeaux sous le Résumé (doré) : même bleu nuit, sur toutes les pages
+
+
 def section(texte, phase="Profil", sous=""):
-    """Bandeau de couleur qui ouvre une partie de page : on voit tout de suite ce qu'on analyse."""
-    c = COULEURS_SECTION.get(phase, phase)
+    """Bandeau qui ouvre une partie de page (même couleur partout ; le Résumé, lui, est doré)."""
+    c = COUL_BANDEAU if ETAT.get("page") is not None else COULEURS_SECTION.get(phase, phase)
     st.markdown(f'<div class="cote" style="background:{c}">{texte}'
                 + (f'<span style="font-weight:400;font-size:13px;opacity:0.85"> · {sous}</span>' if sous else "")
                 + '</div>', unsafe_allow_html=True)
@@ -318,7 +326,7 @@ def table_html(df, formats=None, barre=None, degrade=None, couleur_barre=ORANGE,
 # bleu = à savoir (style, habitude). Même code couleur dans le résumé, les « à retenir » et la synthèse.
 TONS = {"menace": ("#B91C1C", "#FEF2F2", "À NEUTRALISER"), "faille": ("#15803D", "#F0FDF4", "À EXPLOITER"),
         "info": ("#1F3A5A", "#EFF4FA", "À SAVOIR")}
-ETAT = {"graphique": "", "resume": [], "haut": None, "ids": None, "page": None}
+ETAT = {"graphique": "", "resume": [], "haut": None, "ids": None, "page": None, "differe": None, "colonne": None}
 
 
 def en_gras(texte, couleur):
@@ -335,20 +343,27 @@ def lecture(texte, ton="info", resume=None):
     Ligne « À RETENIR » sous un graphique (**texte** = gras). Toujours la même couleur (bleu ciel foncé) :
     c'est une information de détail, différente du Résumé (cadre doré) en haut de page.
     """
+    ETAT["resume"].append({"theme": resume, "texte": texte, "ton": ton, "graphique": ETAT["graphique"],
+                           "prioritaire": resume is not None})
+    if ETAT.get("differe") is not None:
+        ETAT["differe"].append((texte,))
+        return
+    _lecture(texte)
+
+
+def _lecture(texte):
     c, fond = COUL_RETENIR, FOND_RETENIR
     st.markdown(f'<div class="lecture" style="border-left-color:{c};background:{fond}">'
                 f'<span class="ar" style="background:{c}">À RETENIR</span>{en_gras(texte, c)}</div>',
                 unsafe_allow_html=True)
-    ETAT["resume"].append({"theme": resume, "texte": texte, "ton": ton, "graphique": ETAT["graphique"],
-                           "prioritaire": resume is not None})
 
 
 def retenir(titre_, items, couleur=None):
     """Encadré « À retenir » d'une sous-partie (ex. un côté) : 2-3 puces courtes, chacune avec son ton."""
-    couleur = couleur or TEXTE
+    couleur = COUL_RETENIR      # même bleu que les « À retenir » des graphiques
     puces = "".join(f'<div style="margin:3px 0">• {en_gras(txt, couleur)}</div>' for ton, txt in items if txt)
     st.markdown(f'<div style="border:2px solid {couleur};border-radius:8px;padding:6px 12px;margin:0 0 10px 0;'
-                f'background:#fff;color:{TEXTE};font-size:14px"><div style="font-size:12px;font-weight:800;'
+                f'background:{FOND_RETENIR};color:{TEXTE};font-size:14px"><div style="font-size:12px;font-weight:800;'
                 f'color:{couleur};margin-bottom:2px">À RETENIR · {titre_}</div>{puces}</div>', unsafe_allow_html=True)
 
 
@@ -361,8 +376,96 @@ def bloc(titre_, fonction, sous_titre="", fiab="ok"):
         st.info(f"Visuel indisponible : {erreur}")
 
 
+class Colonne:
+    """Une colonne d'un groupe côte à côte : ses « À retenir » et son 1er graphique sont mis de côté."""
+    def __init__(self, groupe, k, col):
+        self.groupe, self.k, self.col = groupe, k, col
+
+    def __enter__(self):
+        self.col.__enter__()
+        self.avant = (ETAT.get("differe"), ETAT.get("colonne"))
+        ETAT["differe"], ETAT["colonne"] = self.groupe.lectures[self.k], self
+        return self
+
+    def __exit__(self, *exc):
+        sortie = self.col.__exit__(*exc)
+        ETAT["differe"], ETAT["colonne"] = self.avant
+        self.groupe.fin(self.k)
+        return sortie
+
+
+class Groupe:
+    """
+    Colonnes côte à côte harmonisées : même largeur, 1er graphique de chaque colonne à la même hauteur
+    (marges blanches ajoutées au plus haut), et « À retenir » réunis sur une même ligne en dessous.
+    """
+    def __init__(self, n, ratios=None):
+        self.cols = [Colonne(self, k, c) for k, c in enumerate(st.columns(ratios or [1] * n, gap="medium"))]
+        self.lectures = [[] for _ in range(n)]
+        self.images = [None] * n
+        self.ratios = ratios or [1] * n
+        self.sorties = set()
+
+    def __iter__(self):
+        return iter(self.cols)
+
+    def fin(self, k):
+        self.sorties.add(k)
+        if len(self.sorties) < len(self.cols):
+            return
+        imgs = [i for i in self.images if i is not None]
+        if len(imgs) == 1:                     # un seul graphique dans la rangée : affiché tel quel
+            ph, w, h, png, largeur = imgs[0]
+            ph.image(png, width=largeur or "stretch")
+        elif imgs:
+            from PIL import Image
+            # même hauteur à largeur égale : on prend le graphique le plus haut (plafonné à 0,85 × largeur) ;
+            # les plus bas reçoivent une marge blanche, les plus hauts des marges sur les côtés
+            rs = [i[2] / i[1] for i in imgs]
+            cible = max(rs) if min(rs) >= 0.85 else min(0.85, max(rs))   # demi-terrains entre eux : pas réduits
+            for k_, im in enumerate(self.images):
+                if im is None:
+                    continue
+                ph, w, h, png, _ = im
+                cible_k = cible * max(self.ratios) / self.ratios[k_]     # colonne plus étroite → un peu plus haute
+                pil = Image.open(BytesIO(png)).convert("RGB")
+                if h / w > cible_k:          # trop haut : marges blanches sur les côtés
+                    W, H = int(round(h / cible_k)), h
+                    fond = Image.new("RGB", (W, H), "white")
+                    fond.paste(pil, ((W - w) // 2, 0))
+                else:                        # trop bas : marge blanche en dessous
+                    W, H = w, int(round(w * cible_k))
+                    fond = Image.new("RGB", (W, H), "white")
+                    fond.paste(pil, (0, (H - h) // 2))
+                tampon = BytesIO()
+                fond.save(tampon, format="PNG")
+                ph.image(tampon.getvalue(), width="stretch")
+        if any(self.lectures):
+            for col, lst in zip(st.columns(self.ratios, gap="medium"), self.lectures):
+                with col:
+                    for args in lst:
+                        _lecture(*args)
+
+
+def colonnes(spec, ratios=None):
+    """Remplace st.columns pour des graphiques côte à côte (spec = nombre ou liste de largeurs, ignorée :
+    les colonnes ont la même largeur, sauf ratios imposés pour un tableau large)."""
+    n = spec if isinstance(spec, int) else len(spec)
+    return Groupe(n, ratios)
+
+
 def afficher(fig, largeur=None):
     """Affiche un graphique ; largeur (pixels) = taille fixe, plus petite que la colonne."""
+    col = ETAT.get("colonne")
+    if col is not None and col.groupe.images[col.k] is None:
+        # 1er graphique d'une colonne côte à côte : affiché à la fin, à la même hauteur que ses voisins
+        tampon = BytesIO()
+        fig.savefig(tampon, format="png", dpi=160, bbox_inches="tight", facecolor="white")
+        plt.close(fig)
+        from PIL import Image
+        w, h = Image.open(BytesIO(tampon.getvalue())).size
+        col.groupe.images[col.k] = (st.empty(), w, h, tampon.getvalue(), largeur)
+        return
     if largeur:
         tampon = BytesIO()
         fig.savefig(tampon, format="png", dpi=160, bbox_inches="tight", facecolor="white")
@@ -1168,20 +1271,26 @@ def frise_html(pos, sens, couleur):
             f'<span>{gauche}</span><span>médiane ┆</span><span>{droite}</span></div>')
 
 
-def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok", frise=""):
-    """Une colonne du Résumé : indicateur (valeur + rang) → conclusion → consigne."""
+def carte_resume(ton, valeur, rang, indicateur, conclusion, consigne, fiab="ok", frise="", haut_ind=34):
+    """
+    Une colonne du Résumé : indicateur (valeur + rang) → conclusion → consigne. Chaque étage a une hauteur
+    FIXE : les 3 cartes ont la même taille et la valeur, la conclusion et la consigne sont à la même hauteur.
+    """
     c, fond, lib = TON_RESUME[ton]
-    return (f'<div style="background:#fff;border:2px solid {c};border-radius:10px;overflow:hidden">'
-            f'<div style="background:{c};color:#fff;font-weight:800;font-size:12.5px;padding:3px 10px;letter-spacing:0.4px">'
-            f'{lib}</div><div style="padding:6px 10px 8px 10px">'
-            f'<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">'
-            f'<span style="font-size:27px;font-weight:800;color:{c};line-height:1.1">{valeur}</span>'
+    ligne = "display:flex;align-items:center;overflow:hidden"
+    return (f'<div style="background:#fff;border:2px solid {c};border-radius:10px;overflow:hidden;height:100%">'
+            f'<div style="background:{c};color:#fff;font-weight:800;font-size:12.5px;padding:3px 10px;letter-spacing:0.4px;'
+            f'height:24px;box-sizing:border-box">{lib}</div><div style="padding:6px 10px 8px 10px">'
+            f'<div style="{ligne};gap:8px;height:40px;white-space:nowrap">'
+            f'<span style="font-size:27px;font-weight:800;color:{c};line-height:1">{valeur}</span>'
             f'<span style="font-size:12px;font-weight:700;background:{fond};color:{c};padding:1px 7px;border-radius:999px">'
             f'{rang}</span></div>'
-            f'<div style="font-size:12px;color:#5B6573">{point_fiab(fiab, 9)}{indicateur}</div>{frise}'
-            f'<div style="font-size:15.5px;font-weight:800;color:{TEXTE};margin-top:6px">{conclusion}</div>'
-            f'<div style="font-size:14.5px;font-weight:700;color:{c};background:{fond};border-radius:6px;padding:4px 8px;'
-            f'margin-top:4px">→ {consigne}</div></div></div>')
+            f'<div style="font-size:12px;line-height:16px;color:#5B6573;height:{haut_ind}px;overflow:hidden">'
+            f'{point_fiab(fiab, 9)}{indicateur}</div>'
+            + (f'<div style="height:36px">{frise}</div>' if frise else "") +
+            f'<div style="{ligne};font-size:15.5px;line-height:19px;font-weight:800;color:{TEXTE};height:42px">{conclusion}</div>'
+            f'<div style="{ligne};font-size:14.5px;line-height:18px;font-weight:700;color:{c};background:{fond};'
+            f'border-radius:6px;padding:0 8px;height:46px;margin-top:2px">→ {consigne}</div></div></div>')
 
 
 def cartes_indicateurs(page):
@@ -1247,7 +1356,7 @@ def cartes_joueurs_cles():
         ligne, statut = poste_de(nom)
         detail = ", ".join(x_ for x_ in (NOMS_POSTE.get(ligne, ""), statut) if x_)
         fiab = "approx" if bool(r.get("approx", False)) else FIAB_IND.get(id_, "ok")
-        cartes.append(carte_resume(ton, nom_court(nom), detail, str(r["detail"]), concl, cons, fiab))
+        cartes.append(carte_resume(ton, nom_court(nom), detail, str(r["detail"]), concl, cons, fiab, haut_ind=48))
     return cartes
 
 
@@ -1286,8 +1395,9 @@ def zone_n1(c):
     return (z.index[0].lower(), z.iloc[0]) if len(z) else (None, 0)
 
 
-def bandeau_cote(texte, couleur):
-    st.markdown(f'<div class="cote" style="background:{couleur}">{texte}</div>', unsafe_allow_html=True)
+def bandeau_cote(texte, couleur=None):
+    """Bandeau d'une sous-partie (un côté, la dernière passe…) : même couleur que les autres bandeaux."""
+    st.markdown(f'<div class="cote" style="background:{COUL_BANDEAU}">{texte}</div>', unsafe_allow_html=True)
 
 
 # =====================================================================================
@@ -1831,7 +1941,7 @@ def page_1():
     pos["min_par_match"] = pos["minutes"] / joues
 
     section("Qui joue : le XI type et les entrants", "Profil")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def xi_type():
         xi = pos[pos["dans_xi"]]
@@ -1913,7 +2023,7 @@ def page_1():
              "% de minutes, titularisations, entrées et poste occupé")
 
     section("Systèmes et ajustements selon le score", "Profil")
-    g, d = st.columns([1, 1.3])
+    g, d = colonnes([1, 1.3])
 
     def systemes():
         s = dep["systeme"].value_counts()
@@ -1951,7 +2061,7 @@ def page_1():
         bloc("Ajustements selon le score", changements)
 
     section("L'effectif : entrants et joueurs de rotation", "Profil")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def tableau_entrants():
         d_ = t_ent.rename(columns={"entrees": "Entrées", "minute": "Minute moy.", "remplace": "Remplace surtout",
@@ -1968,8 +2078,7 @@ def page_1():
 
     def rotation():
         r = pos[~pos["dans_xi"] & (pos["minutes"] >= 150)].sort_values("minutes", ascending=False).copy()
-        r["Poste"] = [("Entrant" if e else ro) for e, ro in zip(r["entrant"], r["role"])]
-        r["Poste"] = [p_ if p_ != "Entrant" else "Entrant (banc)" for p_ in r["Poste"]]
+        r["Poste"] = [f"{NOMS_POSTE.get(l_, l_)} · {st_}" for l_, st_ in zip(r["ligne_poste"], r["statut"])]
         js_ = stats_joueurs(cle_donnees())
         r["xG / 90"] = js_["xg_90"].reindex(r.index)
         d_ = pd.DataFrame({"Joueur": r.index, "Poste": r["Poste"].values, "Titul.": r["titularisations"].values,
@@ -2013,7 +2122,7 @@ def page_1():
     bloc("xG pour / contre par match", colonnes_xg, "J = n° du match du Celta dans la saison (≈ journée)", fiab="approx")
 
     m = charger("t1_matchs.csv")
-    g, d = st.columns([1, 1.25])
+    g, d = colonnes([1, 1.25])
 
     def dom_ext():
         t = m.groupby("lieu").agg(Matchs=("game_id", "size"), Pts=("points", "mean"), BP=("buts_pour", "mean"),
@@ -2066,7 +2175,7 @@ def page_2():
     js = stats_joueurs(cle_donnees())
 
     section("Sortie de balle du gardien", "Avec ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def relances():
         zone, pct = carte_9(rel["end_x"], rel["end_y"])
@@ -2092,7 +2201,7 @@ def page_2():
              fiab="approx")
 
     section("Construction et progression", "Avec ballon")
-    g, d = st.columns([1.3, 1])
+    g, d = colonnes([1.3, 1])
 
     def construction_terrain():
         c = charger("t2_construction_touches.csv").dropna(subset=["player"])
@@ -2102,7 +2211,7 @@ def page_2():
         carte_joueurs(g_, "par90", lambda r_: [f"{r_['par90']:.0f} ballons / 90",
                                                f"{fmt(r_['metres_gagnes_90'], 0)} m gagnés / 90",
                                                f"{fmt(r_['passes_progressives_90'], 1)} passes prog. / 90"],
-                      n=9, taille=(8.6, 5.8))
+                      n=8, taille=(8.6, 6.2))
         top = g_.sort_values("par90", ascending=False)
         mg = g_["metres_gagnes_90"].idxmax()
         lecture(f"Couper {qui(top.index[0], True)} et {qui(mg, True)}." if mg != top.index[0]
@@ -2141,7 +2250,7 @@ def page_3():
     ent = charger("t3_entrees_surface.csv")
 
     section("Par où ils attaquent et qui entre dans la surface", "Avec ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def couloirs():
         if not moy:
@@ -2241,7 +2350,7 @@ def page_3():
         stats_c = c.groupby("player").agg(n=("reussi", "size"), reussis=("reussi", "mean"))
         stats_c["par90"] = par_90(stats_c["n"])
         stats_c = stats_c.dropna(subset=["par90"])
-        c1, c2 = st.columns([1, 1.25])
+        c1, c2 = colonnes([1, 1.25])
         with c1:
             titre("D'où et vers où ?", "choisir un centreur ou voir tous les centres", "ok")
             joueurs = ["Tous les centreurs"] + list(c["player"].value_counts().index)
@@ -2282,7 +2391,7 @@ def page_3():
     # ---- Dernier geste
     bandeau_cote("Dernière passe", VIOLET)
     cles = charger("t3_passes_cles.csv")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def derniere_passe():
         zone, pct = carte_9(cles["x"], cles["y"])
@@ -2371,7 +2480,7 @@ def page_4():
                 "menace", resume="Tireurs")
 
     section("Où et qui : les zones de tir, l'axe du but, les tireurs", "Avec ballon")
-    c0, c1, c2 = st.columns(3)
+    c0, c1, c2 = colonnes(3)
     with c0:
         bloc("D'où frappent-ils ?", zones, "% de tirs par zone ; orange = buts")
     with c1:
@@ -2380,7 +2489,7 @@ def page_4():
         bloc("Qui tire ?", tireurs_terrain, "à leur poste · tirs / match, buts et xG (estimé)")
 
     section(f"Comment ils marquent · {len(b)} buts ({fmt(len(b) / NB_MATCHS, 1)} / match)", "Avec ballon")
-    for col, (champ, lib, coul_) in zip(st.columns(3), (("situation", "Situation des buts", TEAL),
+    for col, (champ, lib, coul_) in zip(colonnes(3), (("situation", "Situation des buts", TEAL),
                                                         ("partie_corps", "Surface de frappe", NAVY),
                                                         ("type_action", "Comment ?", ORANGE))):
         with col:
@@ -2418,7 +2527,7 @@ def page_5():
                    for dt, adv, l in zip(cs["date"], cs["adversaire"], cs["lieu"])]
 
     section("Leurs transitions : quand ils récupèrent le ballon", "Avec ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def recup():
         zone, pct = carte_9(tr["recup_x"], tr["recup_y"])
@@ -2444,7 +2553,7 @@ def page_5():
              fiab="approx")
 
     section("Leurs pertes de balle : nos occasions de contre", "Sans ballon")
-    g, d = st.columns([1, 1.1])
+    g, d = colonnes(2, [1, 1.1])
     buts_ = cs[cs["but"]].sort_values(["date", "minute"])
 
     def pertes():
@@ -2485,7 +2594,7 @@ def page_5():
         bloc("Pertes qui ont coûté un but : listing vidéo", listing_buts, "numéros = croix rouges sur la carte",
              fiab="approx")
 
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def perdeurs():
         t = cs.groupby("perdu_par").agg(pertes=("xg", "size"), xg=("xg", "sum"), buts=("but", "sum"))
@@ -2529,7 +2638,7 @@ def page_6():
     h = IND.loc["6.3", "valeur_num"] if "6.3" in IND.index else np.nan
 
     section(f"Où et comment {EQUIPE} récupère le ballon", "Sans ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def ou_recup():
         zone, pct = carte_9(rec["x"], rec["y"], ligne_x=h / 1.05 if pd.notna(h) else None,
@@ -2557,7 +2666,7 @@ def page_6():
 
     section(f"Intensité du pressing {DE_EQ} : selon le moment et selon l'adversaire", "Sans ballon",
             "PPDA = passes laissées à l'adversaire avant une action défensive (bas = pressing intense)")
-    g, d = st.columns([1, 1.5])
+    g, d = colonnes([1, 1.5])
 
     def tranches():
         t = charger("t6_ppda_tranches.csv")
@@ -2604,7 +2713,7 @@ def page_6():
 def page_7():
     debut_page(7, ["7.1", "7.2", "7.3"])
     section("D'où vient le danger quand on les attaque", "Sans ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def zones():
         z, pct = carte_zones_tir(TIRS_CONTRE, largeur=400)
@@ -2624,8 +2733,6 @@ def page_7():
     with d:
         bloc("Côté attaqué par l'adversaire", cote_attaque, f"vu du côté {DE_EQ} ({SIGLE})")
 
-    g, d = st.columns(2)
-
     def comment():
         s = TIRS_CONTRE.groupby("situation")["xg"].sum().sort_values(ascending=False)
         part = s / s.sum() * 100
@@ -2634,7 +2741,7 @@ def page_7():
                 resume="Comment ils concèdent")
 
     section("Comment ils concèdent", "Sans ballon")
-    g, d = st.columns(2)
+    g, d = colonnes(2)
     with g:
         bloc("Comment ils concèdent le danger", comment, "part des xG concédés par type d'action", fiab="approx")
     with d:
@@ -2661,7 +2768,7 @@ def page_8():
             tr_ = tout_[tout_["player"] == t1]["trajectoire"].mode()
             items.append(("info", f"Tireur : {qui(t1, True)}, ballon **{tr_.iloc[0].lower() if len(tr_) else '?'}**."))
         retenir(f"CPA côté {cote.lower()}", items, couleur)
-        c1, c2, c3 = st.columns([1, 1, 1])
+        c1, c2, c3 = colonnes([1, 1, 1])
         for col, data, lib in ((c1, c, "Zones visées sur corner"), (c2, f, "Zones visées sur coup franc")):
             with col:
                 titre(lib, "", "ok")
@@ -2683,7 +2790,7 @@ def page_8():
                 st.caption("Trajectoire déduite du pied : un droitier à gauche (ou un gaucher à droite) donne un "
                            "ballon rentrant vers le but.")
 
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def cibles():
         tout = pd.concat([corners.assign(genre="Corner"), cfs.assign(genre="Coup franc")])
@@ -2780,7 +2887,7 @@ def page_9():
             ETAT["resume"].append({"theme": "Premier ballon", "ton": "faille" if r93["statut"] == "Point faible" else "info",
                                    "texte": f"1er ballon gagné sur **{r93['valeur']}** des corners subis "
                                             f"({r93['rang']}).", "graphique": ETAT["graphique"], "prioritaire": True})
-        c1, c2, c3 = st.columns([1, 1, 1])
+        c1, c2, c3 = colonnes([1, 1, 1])
         with c3:
             titre("Premier ballon sur les corners de ce côté", "qui gagne le 1er ballon dans les 4 s", "approx")
             cs_ = charger("t9_corners_subis.csv")
@@ -2802,7 +2909,7 @@ def page_9():
                 else:
                     st.caption("Aucun.")
 
-    g, d = st.columns(2)
+    g, d = colonnes(2)
 
     def repousse():
         t = qui_repousse()
@@ -2858,7 +2965,7 @@ def page_10():
     roles = {k: ("Autre" if v == "Gardien" else v) for k, v in roles.items()}
     section("Les joueurs à cibler", "Profil", "couleur = poste · cercle noir = les 3 à cibler")
 
-    g, d = st.columns(2)
+    g, d = colonnes(2)
     with g:
         bloc("Menace : finition et création",
              lambda: nuage(js, "grosses_occasions_90", "passes_cles_90", "Grosses occasions Opta / 90 (finit)",
@@ -2879,7 +2986,7 @@ def page_10():
         lecture("Moteurs du jeu : " + ", ".join(qui(n_, True) for n_ in top.index[:2]) + ".", "menace",
                 resume="Créateurs")
 
-    g, d = st.columns(2)
+    g, d = colonnes(2)
     with g:
         bloc("Maillons faibles à attaquer",
              lambda: nuage(js, "pertes_balle_90", "duels_perdus_90", "Pertes de balle / 90",
@@ -3024,7 +3131,7 @@ def page_temps():
                                       ("pour", "Grosses occasions créées", "Avec ballon", "menace")):
         section(f"{titre_s} : listing vidéo", phase,
                 "grosse occasion Opta, xG ≥ 0,20 ou but · du plus dangereux au moins dangereux")
-        g, d = st.columns([1, 1.6])
+        g, d = colonnes(2, [1, 1.6])
         with g:
             bloc("D'où ?", lambda c_=camp: carte_occasions_concedees(0.10, c_),
                  "xG ≥ 0,10, grosses occasions Opta et buts · 1re / 2e MT", fiab="approx")
