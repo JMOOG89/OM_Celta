@@ -1,0 +1,21 @@
+{
+  "mise_a_jour": "2026-12-07",
+  "match": "Ligue Europa, J6 : Marseille - Celta (jeudi 10/12)",
+  "competition_du_match": "Europe",
+  "calendrier": "Avant : Barcelone (sam. 5/12, Liga). Après : Espanyol (dim. 13/12, Liga).",
+  "a_lire": "Statuts possibles : absent, incertain, limite (temps de jeu limité), retour (revient de blessure), ok. Mettre à jour la veille du match (conférence de presse, liste des convoqués) : l'application recalcule la composition.",
+  "joueurs": {
+    "Miguel Román": {"statut": "absent", "motif": "genou (opéré), pas rejoué depuis le 28/09"},
+    "Borja Iglesias": {"statut": "limite", "motif": "soléaire : « pas encore prêt pour 45 minutes » (Giráldez, 04/12)"},
+    "Ferran Jutglà": {"statut": "limite", "motif": "fatigue accumulée : 45 à 60 minutes (Giráldez, 04/12)"},
+    "Williot Swedberg": {"statut": "limite", "motif": "fatigue accumulée : 45 à 60 minutes (Giráldez, 04/12)"},
+    "Hugo González": {"statut": "retour", "motif": "élongation à la cuisse, fin d'arrêt le 07/12"},
+    "Carl Starfelt": {"statut": "retour", "motif": "revient de blessure (cuisse), remplaçant à Barcelone"}
+  },
+  "sources": [
+    "rccelta.es : convocation pour Barcelone (04/12)",
+    "comuniate.com : conférence de Giráldez (04/12)",
+    "futbolfantasy.com : fin d'arrêt de Hugo González (07/12)",
+    "bolavip.com : composition à Barcelone (05/12)"
+  ]
+}
